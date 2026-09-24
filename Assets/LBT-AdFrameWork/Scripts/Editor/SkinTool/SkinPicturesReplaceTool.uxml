@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="SkinPicturesReplaceTool.uss" />
+    <ui:VisualElement class="skin-tool-root">
+        <ui:VisualElement name="empty-state" class="empty-state">
+            <ui:Label text="皮肤库未加载" class="empty-title" />
+            <ui:Label text="请创建或加载一个 SkinLibrary 资源文件。" class="empty-desc" />
+            <ui:VisualElement class="empty-button-row">
+                <ui:Button name="create-library-btn" text="创建新皮肤库" class="primary-button" />
+                <ui:Button name="load-library-btn" text="加载皮肤库" class="secondary-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="main-content" class="main-content">
+            <ui:VisualElement class="toolbar">
+                <ui:Button name="save-btn" text="保存存档" class="toolbar-button" />
+                <ui:Button name="reload-btn" text="重新加载" class="toolbar-button" />
+                <ui:Button name="new-library-btn" text="创建新皮肤库" class="toolbar-button" />
+            </ui:VisualElement>
+            <ui:Label name="library-title" text="" class="library-title" />
+            <ui:ScrollView class="content-scroll">
+                <ui:Foldout name="slots-foldout" text="原皮引用管理（保持原始引用）" value="false" class="section-foldout">
+                    <ui:VisualElement class="section-hint-box">
+                        <ui:Label text="在这里添加原皮的资源引用。这些引用将会被替换，但引用本身保持不变。" class="section-hint" />
+                    </ui:VisualElement>
+                    <ui:Button name="add-slot-btn" text="添加槽位" class="block-button" />
+                    <ui:VisualElement name="slots-list" class="dynamic-list" />
+                </ui:Foldout>
+                <ui:Foldout name="skins-foldout" text="皮肤列表管理" value="false" class="section-foldout">
+                    <ui:Button name="create-skin-btn" text="创建新皮肤" class="block-button" />
+                    <ui:VisualElement name="skins-empty-hint" class="section-hint-box">
+                        <ui:Label text="还没有皮肤，请点击「创建新皮肤」添加。" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="skins-editor" class="skins-editor">
+                        <ui:VisualElement class="skin-meta-row">
+                            <ui:DropdownField name="skin-dropdown" label="当前皮肤" class="skin-meta-field" />
+                            <ui:TextField name="skin-name-field" label="皮肤名称" class="skin-meta-field" />
+                            <ui:Button name="delete-skin-btn" text="删除当前皮肤" class="danger-button" />
+                            <ui:Button name="delete-all-skins-btn" text="删除全部皮肤" class="danger-button" />
+                        </ui:VisualElement>
+                        <ui:Label text="资源列表" class="subsection-title" />
+                        <ui:VisualElement name="skin-entries-list" class="dynamic-list" />
+                    </ui:VisualElement>
+                </ui:Foldout>
+                <ui:VisualElement name="apply-section" class="apply-section">
+                    <ui:Label text="执行操作" class="subsection-title" />
+                    <ui:VisualElement class="section-hint-box">
+                        <ui:Label text="应用皮肤：将替换资源文件拷贝到原资源路径，覆盖原资源。首次覆盖会自动生成 .bak 备份。" class="section-hint" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="apply-button-row">
+                        <ui:Button name="apply-current-btn" text="应用当前皮肤" class="apply-button apply-button--primary" />
+                        <ui:Button name="restore-btn" text="还原备份" class="restore-button" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

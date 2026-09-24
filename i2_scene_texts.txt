@@ -1,0 +1,137 @@
+﻿' & +10.000'
+'!'
+"1000\n"
+"Ball bounces 70% further\n"
+"Description\n"
+"Divide countdown by 2\n(New time = 01:56:12)"
+"Hope you don鈥檛 mind I shot some balls while you were away!\r Here is what I earned :\r"
+"Privacy Policy and\n Terms Of Use"
+"Score a hole after 200ft \nto unlock a new character"
+"x2\n"
+"x3 !\n"
+'& +10.000'
++
++ UNLOCK ALL VIP CONTENT
++100
++1000
++60000
+0
+0 ft
+00h00m
+01:56:12
+1.99 $
+1/6
+10
+100
+100,000
+130355100
+150
+1500
+19.99$
+250
+3 days free trial then {[WEEKLY_PRICE]} per week
+5 Exclusive Golfers
+600
+60000
+99.99$
+Already subscribed? Restore purchase now.
+Approaching new planet!
+Ball
+Ball flies 80% faster
+Bathtub of Ruby
+BONUS
+BOUNCE
+Bug Report
+Buy it !
+Cancel
+Chest of Gold
+Choose the new Golfer !
+clubhouse
+Collect
+Collect and Spin Again
+Daily reward !
+Do a perfect shot to reach a new planet!
+Do it again !
+Do you like Golf Orbit ?
+Earning Multiplier !
+EVERYDAY!
+Free Golden Ball
+Free Try
+Gold collected
+Gold Earning x3
+GOLDEN BALL X1
+GOLDEN BALL X10
+Golfer
+Golfer is 80% stronger
+Got it!
+Handful of Ruby
+Hey! Here is a free golden ball for your to try it!
+I give up ...
+If you don't want to leave the {[leaving_planet]} now you can go to the {[new_planet]} whenever you want by going into the World menu of the clubhouse.
+INFORMATION
+JACKPOT
+Keep the current golfer
+Launch
+Let's go !
+LUCKY WHEEL
+Maybe Later
+Monthly
+Most Popular !
+Multiply Coins!
+Multiply Gold x100!!
+Network error
+Nevermind ...
+New Character Unlocked !
+NO
+No Ads
+Ok
+Ok, thanks!
+Perfect !
+Play
+Please check your internet connection
+Politique de confidentialit茅 et conditions
+Privacy policy & Terms of use
+Purchase restored
+Quit Game?
+Reach <color=#FFDA3D>300 ft</color> to unlock a new golfer !
+Report a BUG
+Restore purchases
+RETRY?
+SETTINGS
+SHOP
+Sounds on
+SPEED
+Speed up
+Spin
+START
+Start over a new adventure on this planet?
+STRENGTH
+Submit
+Submitting Bug Report
+Subscription Terms
+Summary
+Sweet !
+Text
+Theme
+Triple
+UI Debug Panel
+Unlock Premium
+v1.11
+Vibrations on
+VIP Daily Reward !
+VIP GOLDEN BALL
+'VIP subscription offers a weekly subscription, you will have a 3-days FREE trial period, after this period you will be charged {[WEEKLY_PRICE]}. After buying the subscription, you will unlock the following features: 5 exclusive golfers, permanent golden ball multiplying your gold earning by 3 and NO ADS. This is an Auto-renewable subscription. The subscription is renewed unless you turn it off 24 hours before the period ends. Your account will be charged for renewal as well. Payment will be charged to iTunes Account at confirmation of purchase. Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal. Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user''s Account Settings after purchase. Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable. For more information, check the links below:'
+Want to go to the Lava world ?
+Welcome to Golf Orbit !
+Welcome to the {[new_planet]}!
+WORK IN PROGRESS
+World
+Would you like to rate Golf Orbit ?
+x100
+x3
+x3 Gold Earnings
+Yearly
+Yes!
+You can still choose this golfer whenever you want by going into the club house !
+You have already completed this planet, what do you want to do ?
+Your wheel is ready!

@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!300 &1
+RuntimeInitializeOnLoadManager:
+  m_ObjectHideFlags: 0
+  m_AssemblyNames:
+  - UnityEditor.Advertisements
+  - Assembly-CSharp-firstpass
+  - Assembly-CSharp
+  m_NamespaceNames:
+  - UnityEditor.Advertisements
+  - UnityEngine.Purchasing
+  - I2.Loc
+  m_ClassInfos:
+  - m_AssemblyNameIndex: 0
+    m_NamespaceIndex: 0
+    m_ClassName: UnityAdsEditor
+    m_NumOfMethods: 1
+    m_MethodIndex: 0
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 1
+    m_NamespaceIndex: 1
+    m_ClassName: CodelessIAPStoreListener
+    m_NumOfMethods: 1
+    m_MethodIndex: 1
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityUI_Text
+    m_NumOfMethods: 1
+    m_MethodIndex: 2
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityStandard_TextMesh
+    m_NumOfMethods: 1
+    m_MethodIndex: 3
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityStandard_Child
+    m_NumOfMethods: 1
+    m_MethodIndex: 4
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityStandard_Prefab
+    m_NumOfMethods: 1
+    m_MethodIndex: 5
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityStandard_AudioSource
+    m_NumOfMethods: 1
+    m_MethodIndex: 6
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_TextMeshPro_Label
+    m_NumOfMethods: 1
+    m_MethodIndex: 7
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityStandard_GUITexture
+    m_NumOfMethods: 1
+    m_MethodIndex: 8
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityStandard_GUIText
+    m_NumOfMethods: 1
+    m_MethodIndex: 9
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityUI_RawImage
+    m_NumOfMethods: 1
+    m_MethodIndex: 10
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_TextMeshPro_UGUI
+    m_NumOfMethods: 1
+    m_MethodIndex: 11
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityStandard_SpriteRenderer
+    m_NumOfMethods: 1
+    m_MethodIndex: 12
+    m_IsUnityClass: 0
+  - m_AssemblyNameIndex: 2
+    m_NamespaceIndex: 2
+    m_ClassName: LocalizeTarget_UnityUI_Image
+    m_NumOfMethods: 1
+    m_MethodIndex: 13
+    m_IsUnityClass: 0
+  m_ClassMethodInfos:
+  - m_ClassIndex: 0
+    m_MethodName: EditorOnLoad
+    m_OrderNumber: 0
+  - m_ClassIndex: 1
+    m_MethodName: InitializeCodelessPurchasingOnLoad
+    m_OrderNumber: 0
+  - m_ClassIndex: 2
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 3
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 4
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 5
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 6
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 7
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 8
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 9
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 10
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 11
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 12
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  - m_ClassIndex: 13
+    m_MethodName: AutoRegister
+    m_OrderNumber: 0
+  m_BeforeUnityMethodExecutionOrders: 00000000
+  m_AfterUnityMethodExecutionOrders: 01000000
+  m_BeforeMethodExecutionOrders: 020000000300000004000000050000000600000007000000090000000a0000000b0000000c0000000d000000
+  m_AfterMethodExecutionOrders: 08000000
+  m_FullClassNames: []

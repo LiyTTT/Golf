@@ -1,0 +1,190 @@
+import { hilog } from "@kit.PerformanceAnalysisKit";
+import { POST_MESSAGE_TO_HOST } from './workers/HostProxy'
+import { emitter } from "@kit.BasicServicesKit";
+import { Tuanjie } from './utils/TuanjieNative';
+
+export function RegisterOHKitLoginManager() {
+  const register: Record<string, Object> = {};
+  //登录
+  register["OHKitLoginManager"] = OHKitLoginManager;
+  return register;
+}
+
+export class OHKitLoginManager {
+
+  constructor() {
+    // 定义一个eventId为2的事件
+    let event: emitter.InnerEvent = { eventId: 2 };
+    // 收到eventId为2的事件后执行该回调
+    let callback = (eventData: emitter.EventData) => {
+      console.info('event callback')
+      const dataMap: Map<string, Object> = eventData.data as Map<string, Object>;
+      let ret: string = "{\"changedEvent\":\"" + dataMap.get('changedEvent') + "\"}"
+      hilog.info(0x0000, "SDKKit", ret)
+      hilog.info(0x0000, "SDKKit", 'changedEvent resultInfo :' +dataMap.get('resultInfo'))
+      Tuanjie.TuanjieSendMessage("SignalReceive", "ReceivePlayerChanged", ret)
+    };
+    // 订阅eventId为2的事件
+    emitter.on(event, callback);
+  }
+  /**
+   * 玩家登录-UI
+   */
+  LoginOnUI(_accountInfo: string, _showLoginDialog: boolean, _loginPanelType: number,_forceAuthorization:boolean,_forceLogin:boolean, callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'LoginOnUI Start!');
+    const param: Array<ESObject> = [
+      _accountInfo,
+      _showLoginDialog,
+      _loginPanelType,
+      _forceAuthorization,
+      _forceLogin,
+    ]
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.Login_SDK",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  /**
+   * 玩家登出-UI
+   */
+  LogoutOnUI(callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'LogoutOnUI Start!');
+    const param: Array<ESObject> = []
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.Logout_SDK",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  public GamePlayerInitOnUI(callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'GamePlayerInitOnUI Start!');
+    const param: Array<ESObject> = []
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.GamePlayer_Init",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  /**
+   * 玩家实名验证-UI
+   */
+  VerifyCheckOnUI(thirdUserInfoJson: string, callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'VerifyCheckOnUI Start!');
+    const param: Array<ESObject> = [
+      thirdUserInfoJson
+    ]
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.Login_Verify",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  /**
+   * 绑定hw账号-UI
+   */
+  BindPlayerOnUI(_thirdOpenId: string, _teamPlayerId: string, callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'BindPlayerOnUI Start!');
+    const param: Array<ESObject> = [
+      _thirdOpenId,
+      _teamPlayerId,
+    ]
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.Login_Bind",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  /**
+   * 解绑hw账号-UI
+   */
+  UnBindPlayerOnUI(_thirdOpenId: string, _teamPlayerId: string, callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'UnBindPlayerOnUI Start!');
+    const param: Array<ESObject> = [
+      _thirdOpenId,
+      _teamPlayerId,
+    ]
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.Login_UnBind",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  /**
+   * 存入玩家信息
+   */
+  public GamePlayerSavePlayerRoleOnUI(gSKPlayerRoleJson: string, callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'GamePlayerSavePlayerRoleOnUI Start!');
+    const param: Array<ESObject> = [
+      gSKPlayerRoleJson
+    ]
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.GamePlayer_SavePlayerRole",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  public EnablePlayerChangedEvent(callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'Enable PlayerChangedEvent!');
+    const param: Array<ESObject> = []
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.EnablePlayerChangedEvent",
+      args: param,
+      callback: callback,
+      timeoutMs: -1,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  public DisablePlayerChangedEvent(callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'Disable PlayerChangedEvent!');
+    const param: Array<ESObject> = []
+    let msg:ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.DisablePlayerChangedEvent",
+      args: param,
+      callback: callback,
+      timeoutMs: -1,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  static instance: OHKitLoginManager;
+
+  public static getInstance() {
+    if (!!OHKitLoginManager.instance) {
+      return OHKitLoginManager.instance;
+    }
+    OHKitLoginManager.instance = new OHKitLoginManager();
+    return OHKitLoginManager.instance;
+  }
+}

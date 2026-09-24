@@ -1,0 +1,140 @@
+import { hilog } from "@kit.PerformanceAnalysisKit";
+import { POST_MESSAGE_TO_HOST } from './workers/HostProxy'
+import { Tuanjie } from './utils/TuanjieNative';
+import emitter from "@ohos.events.emitter";
+import { abilityAccessCtrl } from "@kit.AbilityKit";
+import { identifier } from "@kit.AdsKit";
+import { BusinessError } from "@kit.BasicServicesKit";
+
+export function RegisterOHKitAdsManager() {
+  const register: Record<string, Object> = {};
+  register["OHKitAdsManager"] = OHKitAdsManager;
+  return register;
+}
+
+export class OHKitAdsManager {
+  constructor() {
+    // 定义一个eventId为1的事件
+    let event: emitter.InnerEvent = { eventId: 1 };
+    // 收到eventId为1的事件后执行该回调
+    let callback = (eventData: emitter.EventData) => {
+      console.info('event callback')
+      const dataMap: Map<string, Object> = eventData.data as Map<string, Object>;
+      let ret: string = "{\"AdType\":\"" + dataMap.get('AdType') + "\",\"AdStatus\":\"" + dataMap.get('AdStatus') + "\"}"
+      hilog.info(0x0000, "SDKKit", ret)
+      Tuanjie.TuanjieSendMessage("SignalReceive", "ReceiveAdsStatusChanged", ret)
+    };
+    // 订阅eventId为1的事件
+    emitter.on(event, callback);
+  }
+
+   LoadBannerOnUI(adParamJson: string, adOptionsJson: string, displayOptionsJson: string,
+    callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'LoadBannerOnUI Start!');
+    const param: Array<ESObject> = [adParamJson, adOptionsJson, displayOptionsJson]
+    let msg: ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.LoadBanner",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+
+  LoadAdsOnUI(adRequestParamsJson: string, adOptionsJson: string, callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'LoadAdsOnUI Start!');
+    const param: Array<ESObject> = [adRequestParamsJson, adOptionsJson]
+    let msg: ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.AdsLoad",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+
+  ShowAdsOnUI(advertisementJson: string, adDisplayOptionsJson: string,
+    callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'ShowAdsOnUI Start!');
+    const param: Array<ESObject> = [advertisementJson, adDisplayOptionsJson]
+    let msg: ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.AdsShow",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+   ShowSplashAdsOnUI(advertisementJson: string, displayOptionsJson: string, text: string, subText: string,
+    callback: (...args: Array<ESObject>) => ESObject) {
+    hilog.info(0x0000, "SDKKit", 'ShowSplashAdsOnUI Start!');
+    const param: Array<ESObject> = [advertisementJson, displayOptionsJson, text, subText];
+    let msg: ESObject = {
+      modulePath: "OHKitSdk",
+      funcName: "SDKManager.ShowSplashAd",
+      args: param,
+      callback: callback,
+      timeoutMs: 100000,
+    }
+    POST_MESSAGE_TO_HOST(msg);
+  }
+
+  public OaidInit(){
+    if(oaid == ""){
+      emitter.emit("OaidInit",null);
+    }
+  }
+  public static getOAID() : string{
+    return oaid;
+  }
+
+  static instance: OHKitAdsManager;
+  public static getInstance() {
+    if (!!OHKitAdsManager.instance) {
+      return OHKitAdsManager.instance;
+    }
+    OHKitAdsManager.instance = new OHKitAdsManager();
+    return OHKitAdsManager.instance;
+  }
+
+  static  async requestOAID(context: Context,cb:Function){
+    if (oaid) {
+      cb();
+      return;
+    }
+    // 进入页面时，向用户请求授权广告跨应用关联访问权限
+    const atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
+    try {
+      atManager.requestPermissionsFromUser(context, ['ohos.permission.APP_TRACKING_CONSENT']).then((data) => {
+        if (data.authResults[0] === 0) {
+          console.info('Succeeded in requesting permission');
+          identifier.getOAID().then((data: string) => {
+            oaid = data;
+            console.info('成功获取 OAID by promise : ' + data);
+            let ret: string = "{\"oaid\":\"" + oaid + "\"}"
+            Tuanjie.TuanjieSendMessage("SignalReceive", "ReceiveOAID", ret);
+            cb();
+          }).catch((error: BusinessError) => {
+            console.error(`Failed to get AdsIdentifierInfo, message: ${error.message}`);
+          })
+        } else {
+          console.info('user rejected');
+        }
+      }).catch((err: BusinessError) => {
+        hilog.error(0x0000, 'APP_TRACKING_CONSENT', '%{public}s',
+          `request permission failed, error: ${err.code} ${err.message}`);
+      })
+    } catch (err) {
+      hilog.error(0x0000, 'APP_TRACKING_CONSENT', '%{public}s', `catch err->${err.code}, ${err.message}`);
+    }
+  }
+
+}
+let oaid:string="";
+

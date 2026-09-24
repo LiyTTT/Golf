@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: DayTimeController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 673.95593, y: 381.38046, z: -26.387709}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3502916721483d095e3216cb291ed70, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  bgEarthMat: {fileID: 2100000, guid: f8bb68ae85f62694799480e481b90ba2, type: 2}
+  bgfloorMat: {fileID: 2100000, guid: f05064adb66084548b89e2521a22a670, type: 2}
+  hillsMat: {fileID: 2100000, guid: 8bb187bd8aff8e84dbd33fa861f7864f, type: 2}
+  seaMat: {fileID: 2100000, guid: 582c83f2d7285bd46bea7bf29c54643c, type: 2}
+  montainsMat: {fileID: 2100000, guid: f51b5ba3536584f4b892d1b052d83551, type: 2}
+  skyMat: {fileID: 2100000, guid: 81268d7c31038c444bf02e6aebaaee26, type: 2}
+  cloudsMat: {fileID: 2100000, guid: d066ca34187c4af41be6c00c3eecdd4c, type: 2}
+  fairMat: {fileID: 2100000, guid: 4f4968b231b13134cbd3cc56e2b2e2d0, type: 2}
+  obstacleWaterMat: {fileID: 2100000, guid: 8a7c3e72bd02ac746aba9af28e9af4d2, type: 2}
+  obstacleSandMat: {fileID: 2100000, guid: 06aa60b348a692249bc32e92daf336ec, type: 2}
+  obstacleGreenMat: {fileID: 2100000, guid: dd9b04af9ad7b4749a3af0a6d180de4c, type: 2}
+  poundSparkleMat: {fileID: 2100000, guid: 3ec9a47a5d48f544e8c5e51e0b91c46e, type: 2}
+  sandSparkleMat: {fileID: 2100000, guid: 5e1866aefe24b8d4f956f6e0b84a6008, type: 2}
+  universeBorderMat: {fileID: 2100000, guid: 802eb897d633f8649bb10e0da755d573, type: 2}
+  rocksMat: {fileID: 2100000, guid: fa1cbc804d805f646bfad69705a1383d, type: 2}
+  dayEarthColor: {r: 0.08627451, g: 0.4784314, b: 0.10196079, a: 1}
+  dayFloorColor: {r: 0.04705883, g: 0.5529412, b: 0.07450981, a: 1}
+  dayHills: {fileID: 2800000, guid: f5b799accc2a8164b9b796050dd505df, type: 3}
+  daySea: {fileID: 2800000, guid: d848d38aabd65a74487b3ebea71844da, type: 3}
+  daySkyRepeat: {fileID: 2800000, guid: 5c6dd87be863c9746977ea4325a49ab2, type: 3}
+  dayFair: {fileID: 2800000, guid: 514e8335a45a371499499d4c7fe0a030, type: 3}
+  dayObstacleWater: {fileID: 2800000, guid: da6ef98be98bef945ac82ecd1c37fbc5, type: 3}
+  dayObstacleSand: {fileID: 2800000, guid: a1f4ea8484945254ea03ab9bd6683ee5, type: 3}
+  dayObstacleGreen: {fileID: 2800000, guid: 78430289c9bb8f841a052b4a7d5beb4f, type: 3}
+  dayPoundSparkleColor: {r: 0, g: 0.5137255, b: 0.7372549, a: 1}
+  daySandSparkleColor: {r: 0.8509804, g: 0.7490196, b: 0.32156864, a: 1}
+  dayUniverseBorder: {fileID: 2800000, guid: 7327a9ef1afba7f4fa1a1fabdc7373d4, type: 3}
+  dayRocks: {fileID: 2800000, guid: b26c5f167c1481041a2bdc800d76bb15, type: 3}
+  nightEarthColor: {r: 0.050980397, g: 0.28235295, b: 0.0627451, a: 1}
+  nightFloorColor: {r: 0.08235294, g: 0.454902, b: 0.10196079, a: 1}
+  nightHills: {fileID: 2800000, guid: 62b8c50a8ad94dc448218e8c394fd8bf, type: 3}
+  nightSea: {fileID: 2800000, guid: 17e7654889f079e42a754de37f8e04f2, type: 3}
+  nightSkyRepeat: {fileID: 2800000, guid: bb901b25f02685c4ba55c6fc90bf6c9e, type: 3}
+  nightFair: {fileID: 2800000, guid: 6bf685a9d7ea6f94b9ee28859363ae91, type: 3}
+  nightObstacleWater: {fileID: 2800000, guid: a45d51a7cac16ed4099a4ac3d5c901a2, type: 3}
+  nightObstacleSand: {fileID: 2800000, guid: 9249fdf6de3c64e4f89b196e1d519ce7, type: 3}
+  nightObstacleGreen: {fileID: 2800000, guid: 659aa5c1687cfca45853d25736e79aa7, type: 3}
+  nightPoundSparkleColor: {r: 0, g: 0.7137255, b: 1, a: 1}
+  nightSandSparkleColor: {r: 0.6392157, g: 0.5882353, b: 0.3803922, a: 1}
+  nightUniverseBorder: {fileID: 2800000, guid: b72429dfe653b2343ad6c3b38c3ae81f, type: 3}
+  nightRocks: {fileID: 2800000, guid: b26c5f167c1481041a2bdc800d76bb15, type: 3}
+  sunsetEarthColor: {r: 0.56078434, g: 0.13725491, b: 0.13725491, a: 1}
+  sunsetFloorColor: {r: 0.8313726, g: 0.32941177, b: 0.19215688, a: 1}
+  sunsetHills: {fileID: 2800000, guid: d187661853575014fb709109898fc276, type: 3}
+  sunsetSea: {fileID: 2800000, guid: 5bf882d3ed4ddf94291e4bc6c2498d23, type: 3}
+  sunsetSkyRepeat: {fileID: 2800000, guid: 00c4b981b9aac894ab95a232e0619f70, type: 3}
+  sunsetFair: {fileID: 2800000, guid: 976e9099d04c0ad48996e305bbbc213e, type: 3}
+  sunsetObstacleWater: {fileID: 2800000, guid: 85afd3cacd47fec4ca32af8da7246439, type: 3}
+  sunsetObstacleSand: {fileID: 2800000, guid: a1f4ea8484945254ea03ab9bd6683ee5, type: 3}
+  sunsetObstacleGreen: {fileID: 2800000, guid: e3af8661d70294543b1652e8401d98b5, type: 3}
+  sunsetPoundSparkleColor: {r: 1, g: 0.73333335, b: 0, a: 1}
+  sunsetSandSparkleColor: {r: 0.8509804, g: 0.7490196, b: 0.32156864, a: 1}
+  sunsetUniverseBorder: {fileID: 2800000, guid: fd8bed8316df42b4dba47357b7f85eef, type: 3}
+  sunsetRocks: {fileID: 2800000, guid: b26c5f167c1481041a2bdc800d76bb15, type: 3}
+  greyEarthColor: {r: 0.49803925, g: 0.49803925, b: 0.49803925, a: 1}
+  greyFloorColor: {r: 0.56078434, g: 0.56078434, b: 0.56078434, a: 1}
+  greyHills: {fileID: 2800000, guid: 7787fd9fb43e7b843895eef035c306e9, type: 3}
+  greySea: {fileID: 2800000, guid: 7f9db09f50c93404d828ee0b40bf31c5, type: 3}
+  greySkyRepeat: {fileID: 2800000, guid: 1aa23581b8d87874691b3157bf3ffe3e, type: 3}
+  greyFair: {fileID: 2800000, guid: 928ad8ef632e2ac448481271143c0f2d, type: 3}
+  greyObstacleWater: {fileID: 2800000, guid: 955aa24f452f45c4e9042d88bd2e5589, type: 3}
+  greyObstacleSand: {fileID: 2800000, guid: cc4d819fdcbe8634fbdcfa458830b83a, type: 3}
+  greyObstacleGreen: {fileID: 2800000, guid: d56e86888d5e77e4d9ef3e223b6380fa, type: 3}
+  greyPoundSparkleColor: {r: 0.69803923, g: 0.69803923, b: 0.69803923, a: 1}
+  greySandSparkleColor: {r: 0.5058824, g: 0.5058824, b: 0.5058824, a: 1}
+  greyUniverseBorder: {fileID: 2800000, guid: 7aa939b86a6880942a9e3e2a956a00d1, type: 3}
+  greyRocks: {fileID: 2800000, guid: 660ad285fa539934baa2d668d104c800, type: 3}
+  greyScaleMat: {fileID: 2100000, guid: 4f28696b907f2da409543c2b68117071, type: 2}
+  spriteDefault: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1709254077376921}
+  m_IsPrefabAsset: 1

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 14a6fc3f9e452f34aa0688dc53943c73
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - ZiZhiQuXiMaiTi
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: d9d7b0a1aebf3a84eb6236454a5f2fbe, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

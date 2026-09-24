@@ -1,0 +1,58 @@
+{
+    "packages": [
+        {
+            "id": "vivo",
+            "fileName": "vivo-minigame-v31_Release.unitypackage",
+            "version": "v31",
+            "releaseNotes": "VIVO 快游戏 SDK，导入后包含 VIVO-GAME-SDK 目录"
+        },
+        {
+            "id": "oppo",
+            "fileName": "unity_webgl_rpk_oppo_v8.3.1.unitypackage",
+            "version": "8.3.1",
+            "releaseNotes": "OPPO 快游戏 SDK，导入后包含 OPPO-GAME-SDK 目录"
+        },
+        {
+            "id": "huawei",
+            "fileName": "hw-minigame-sdk.unitypackage",
+            "version": "latest",
+            "releaseNotes": "华为快游戏 SDK，导入后包含 HW-WASM-SDK 目录"
+        },
+        {
+            "id": "xiaomi",
+            "fileName": "xiaomi-minigame-sdk.unitypackage",
+            "version": "1.5.9",
+            "releaseNotes": "小米快游戏 SDK，导入后包含 XIAOMI-minigame 目录"
+        },
+        {
+            "id": "honor",
+            "fileName": "honor-minigame-sdk.unitypackage",
+            "version": "latest",
+            "releaseNotes": "荣耀快游戏 SDK，导入后包含 QG-GAME-SDK 目录"
+        },
+        {
+            "id": "kuaishou",
+            "fileName": "ks-minigame-sdk.unitypackage",
+            "version": "latest",
+            "releaseNotes": "快手小游戏 SDK"
+        },
+        {
+            "id": "tt",
+            "fileName": "tt-minigame-sdk.unitypackage",
+            "version": "latest",
+            "releaseNotes": "抖音小游戏 SDK（字节 StarkSDK）"
+        },
+        {
+            "id": "weixin",
+            "fileName": "wx-minigame-sdk.unitypackage",
+            "version": "latest",
+            "releaseNotes": "微信小游戏 SDK"
+        },
+        {
+            "id": "blibli",
+            "fileName": "blibli-minigame-sdk.unitypackage",
+            "version": "latest",
+            "releaseNotes": "Blibli SDK（字节 StarkSDK）"
+        }
+    ]
+}

@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e3888b3e55134eb6124778f83ddd09e, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  application:
+    version: 1.0.0
+    targetFrameRate: 60
+    splashScreenDuration: 0
+    enableRemoteSettings: 0
+    enablePurchasing: 0
+    enableAnalytics: 0
+    enableAds: 0
+    enableFacebook: 0
+    enableAmplitude: 0
+  ads:
+    delayFirstInterstitial: 60
+    delayBetweenInterstitials: 30
+    lifeTimeShotBeforeInterstitial: 9999
+    isFirstInterstitial: 1
+    banner: 0
+    useSmartBanner: 0
+  game:
+    baseCoinMultiplier: 0.2
+    ballCosts:
+    - coinsPrice: 0
+      gemPrice: 0
+      useVideo: 0
+    - coinsPrice: 0
+      gemPrice: 0
+      useVideo: 0
+    - coinsPrice: 0
+      gemPrice: 50
+      useVideo: 0
+    - coinsPrice: 0
+      gemPrice: 50
+      useVideo: 0
+    - coinsPrice: 0
+      gemPrice: 50
+      useVideo: 0
+    - coinsPrice: 0
+      gemPrice: 50
+      useVideo: 0
+    worldDifficultyMultiplier: 1.25
+    worldEndedGoldMultiplier: 3
+    characterUnlockDistance:
+    - 500
+    - 1500
+    - 3000
+    - 5000
+    - 8000
+    upgradeBasePrice: 50
+    priceMultipliers:
+    - startLevel: 0
+      multiplier: 1.15
+    - startLevel: 10
+      multiplier: 1.2
+    - startLevel: 20
+      multiplier: 1.25
+    powerBase: 75
+    powerPerLevel: 2.5
+    powerLevelMultiplier: 0.8
+    powerBonuses:
+    - startLevel: 0
+      bonus: 0
+    - startLevel: 10
+      bonus: 5
+    - startLevel: 20
+      bonus: 10
+    minBounciness: 0.1
+    maxBounciness: 0.8
+    gamesForJackpot: 10
+    jackpotMultipliers:
+    - chance: 50
+      multiplier: 2
+    - chance: 30
+      multiplier: 3
+    - chance: 20
+      multiplier: 5
+    holescoreMultipliers:
+    - 1
+    - 2
+    - 3
+    - 5
+    puttType: 0
+    planetDifficulty: 0
+    moneyMultiplier: 1
+    upgradePriceMultiplier: 1
+    upgradeValueMultiplier: 1
+    ballSqrSpeedToDestroyObstacles: 100
+    minPerfectAngle: 28
+    maxPerfectAngle: 34
+    iap:
+      handfullOfGemsAmount: 200
+      pileOfGems: 600
+      cupOfGemsAmount: 1500
+      chestOfGemsAmount: 10000
+    wheelGifts:
+    - type: 1
+      amount: 500
+    - type: 0
+      amount: 5
+    - type: 2
+      amount: 1
+    - type: 1
+      amount: 1000
+    - type: 3
+      amount: 1
+    - type: 0
+      amount: 10
+    - type: 4
+      amount: 1
+    - type: 1
+      amount: 2000
+    enableStartAnimation: 1
+    testOldUI: 0

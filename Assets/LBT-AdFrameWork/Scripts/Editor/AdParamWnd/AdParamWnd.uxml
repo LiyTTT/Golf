@@ -1,0 +1,61 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="AdParamWndEditor.uss" />
+    <ui:VisualElement name="main-container" class="main-container">
+        <ui:VisualElement class="top-toolbar">
+            <ui:VisualElement class="tool-group tool-group--left">
+                <ui:Label text="参数库" class="toolbar-section-label" />
+                <ui:Button name="add-button" text="新建参数" class="top-button add-button" tooltip="创建一条新的广告参数" />
+                <ui:Button name="clear-button" text="清除全部" class="top-button clear-button" tooltip="删除所有参数（不可撤销）" />
+            </ui:VisualElement>
+            <ui:VisualElement class="toolbar-divider" />
+            <ui:VisualElement class="tool-group tool-group--center">
+                <ui:Label name="param-title" text="未选择参数" class="param-title no-param-selected" />
+                <ui:Button name="set-current-button" text="设为当前" class="top-button set-current-button" tooltip="同步到 Resources/广告参数SO" />
+                <ui:Button name="set-platform-button" text="设置平台参数" class="top-button set-platform-button" tooltip="同步 PlayerSettings、Web 宏、平台 SDK 配置，并创建导出目录" />
+				<ui:Button name="apply-skin-button" text="应用换皮" class="top-button apply-skin-button" tooltip="按当前参数的广告名称从皮肤库快速换皮" />
+                <ui:Button name="copy-param-button" text="复制" class="top-button copy-button" tooltip="Ctrl+Shift+C" />
+                <ui:Button name="paste-param-button" text="粘贴" class="top-button paste-button" tooltip="Ctrl+Shift+V" />
+                <ui:Button name="save-button" text="保存" class="top-button save-button" tooltip="Ctrl+S" />
+                <ui:Button name="delete-button" text="删除" class="top-button delete-button" tooltip="删除当前选中的参数" />
+            </ui:VisualElement>
+            <ui:VisualElement class="toolbar-divider" />
+            <ui:VisualElement class="tool-group tool-group--right">
+                <ui:Label name="version-label" text="v12.0" class="version-label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:TwoPaneSplitView name="content-split" fixed-pane-index="0" fixed-pane-initial-dimension="400" class="content-container">
+            <ui:VisualElement class="left-container">
+                <ui:VisualElement class="panel-header-row">
+                    <ui:Label text="参数列表" class="panel-header" />
+                    <ui:Label text="粉=查看 · 绿=当前" class="panel-header-hint" />
+                </ui:VisualElement>
+                <ui:VisualElement class="list-container">
+                    <uie:ToolbarSearchField name="list-search" class="list-search" />
+                    <ui:TwoPaneSplitView name="columns-split" fixed-pane-index="0" fixed-pane-initial-dimension="200" class="columns-container">
+                        <ui:VisualElement class="column-wrapper">
+                            <ui:Label text="名称" class="column-caption" />
+                            <ui:ScrollView name="name-column" class="name-column" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="column-wrapper column-wrapper--grow">
+                            <ui:Label text="平台" class="column-caption" />
+                            <ui:ScrollView name="platform-column" class="platform-column" />
+                        </ui:VisualElement>
+                    </ui:TwoPaneSplitView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="right-panel">
+                <ui:VisualElement class="panel-header-row">
+                    <ui:Label text="参数详情" class="panel-header" />
+                    <ui:Label text="编辑后请保存" class="panel-header-hint" />
+                </ui:VisualElement>
+                <ui:ScrollView name="right-scroll-view" class="right-scroll-view">
+                    <ui:VisualElement name="welcome-container" class="welcome-container">
+                        <ui:VisualElement class="welcome-icon" />
+                        <ui:Label text="请在左侧选择或创建参数" class="welcome-title" />
+                        <ui:Label text="支持搜索过滤、复制粘贴与设为当前运行时参数" class="welcome-desc" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:TwoPaneSplitView>
+    </ui:VisualElement>
+</ui:UXML>

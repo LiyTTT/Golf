@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 316a6d0c6450f7070d60b2b062d955a9, type: 3}
+  m_Name: GameAssets
+  m_EditorClassIdentifier: 
+  audioMixer: {fileID: 24100000, guid: 45f855cc0a909d346ad7639828171013, type: 2}
+  golfers:
+  - name: Golfer
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 64300bda84d40784b94b20ff602e226c, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 0a8dcd7dfa62d79499aae12a618b7c30, type: 3}
+    shopHead: {fileID: 21300000, guid: 2d8d42678c53a5548ae3345764f97f56, type: 2}
+  - name: Golfeuse
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: b2ea80cb436a83345a2eff85a2255bcd, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 2ccf15f906df5d94c8a9bab0d7490d29, type: 3}
+    shopHead: {fileID: 21300000, guid: 4ccab754a2fdb424b8bdbc2e52fbd3c2, type: 2}
+  - name: Alien
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 4a332697d37cb804b93084eb9ecb00f4, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 0ef7587509acf6c48a24fa81d2ee9335, type: 3}
+    shopHead: {fileID: 21300000, guid: 79d5192bb3de9f4428b18d5c58f7bcc9, type: 2}
+  - name: Baywatch
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: fa286b6cc0d423547bab1891c462f7e9, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 320fad3e96cca404a9cf92f9305ef272, type: 3}
+    shopHead: {fileID: 21300000, guid: ec75365e8c0693041a3662af1d529fa6, type: 2}
+  - name: Chicken
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: e8f9e8b221148d04793adee09d97eb73, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 2400ce14bf0e0794bb970827080ca2a4, type: 3}
+    shopHead: {fileID: 21300000, guid: 99439bbe088954d45a74e2072a40cff0, type: 2}
+  - name: Clown
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 6fc255e9bb79bb0418ba076727e0da9e, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 21c5daace151f6341ade607059b7e5e3, type: 3}
+    shopHead: {fileID: 21300000, guid: eb9baa8f68b7c794386224289799e64c, type: 2}
+  - name: Cosmonaut
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 699ee8265aabdf5419b03ea2e790e6f3, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 44a25c8336c001c439198d8fc61392bb, type: 3}
+    shopHead: {fileID: 21300000, guid: 08ab9d743ac266a4aae9fef65ac9a389, type: 2}
+  - name: Dancer
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 8e7300958cdfa2b4aa6b0c0bba76ef49, type: 2}
+    prefab: {fileID: 114336590748365959, guid: d93cf2ef3f035ee429f4d371b69e2013, type: 3}
+    shopHead: {fileID: 21300000, guid: ce58cd6c5c2bf1c48979859dfe8d1921, type: 2}
+  - name: French
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 7f6cf8fb067b85f498af2504619957cd, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 30290748d01ee584fb5dbff7a0a5400f, type: 3}
+    shopHead: {fileID: 21300000, guid: 8cde552facde5c44b83e5a53c770ba0f, type: 2}
+  - name: Gym
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 1b6cf9209bb8477488ded9c7a81eb117, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 237bf4291ab6eb540a016bdb1e5a422a, type: 3}
+    shopHead: {fileID: 21300000, guid: 14897dc41fa9aa84f8e800cd23f35c7b, type: 2}
+  - name: Jedi
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: ec9878cf8de0a324787a488459f3ebb7, type: 2}
+    prefab: {fileID: 114336590748365959, guid: b98394e1a98ffe143b796abc2cfe2fb3, type: 3}
+    shopHead: {fileID: 21300000, guid: 83c7923e3bea05e4bb6d4c017bd906e7, type: 2}
+  - name: Kitty
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 4ee2886aba5d796489c7d45e81bbba13, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 95a86cafc7d23eb44b79db2991cb1390, type: 3}
+    shopHead: {fileID: 21300000, guid: f0e4f704291563a41ba3c3b3610c7cae, type: 2}
+  - name: Lion
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 634abdb908f5758419399db8d952cb44, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 9930f214eef5fe74089ae9cf02ca0313, type: 3}
+    shopHead: {fileID: 21300000, guid: f70ea1b83e06eb94ca7e619a8b1ca04c, type: 2}
+  - name: Mamy
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 094fcf4ba922eda4b813170e2fe062b5, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 607396ef3504057428609ae26d154f29, type: 3}
+    shopHead: {fileID: 21300000, guid: 24dda081aa1d1724399d427987d93594, type: 2}
+  - name: Marius
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 3b30f380bb9464245af7cfb4e21f1e1f, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 755aa23e23248584583c7fc9d384d4c3, type: 3}
+    shopHead: {fileID: 21300000, guid: 66e3cba2da18e80488589d945a01ae4d, type: 2}
+  - name: Papy
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 84bf897855e875547960575a46fc74c8, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 152a7d3bc71ad4b488db890463da0bad, type: 3}
+    shopHead: {fileID: 21300000, guid: b4d094e3582893c4488254c6fd2d8636, type: 2}
+  - name: Pirate
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 4d18d52764f002f4a96e382167e76005, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 3b5cf46d2dd557944bcf5f9608cae9c7, type: 3}
+    shopHead: {fileID: 21300000, guid: 3cd4a4232025b1149a0e27b28cab858f, type: 2}
+  - name: Santa
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 9ad729d2c6456f84a9fceca584115727, type: 2}
+    prefab: {fileID: 114336590748365959, guid: fe968b95cd680274baf1d2502aaaf65c, type: 3}
+    shopHead: {fileID: 21300000, guid: 38fb10d21521c1e47986d669d7f3cd5b, type: 2}
+  - name: Tiger
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 90c3c9980ac13d14b91d3161f5681955, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 13ce848cd08ae7743b02035c3bf1aae5, type: 3}
+    shopHead: {fileID: 21300000, guid: f9f078ac4e7c767499b070c2876ac777, type: 2}
+  - name: Trump
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: a3468ff30879db84d83a2aa88c92de2b, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 5f5746b325b19f24c9bb26adc84ad02a, type: 3}
+    shopHead: {fileID: 21300000, guid: c32b7c6da8e45144a972aff740a9e5cd, type: 2}
+  - name: Unicorn
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 59a446af2d4daa84082f7897b0f6a194, type: 2}
+    prefab: {fileID: 114336590748365959, guid: fdcd3c71ee9729e47a049666e86ac316, type: 3}
+    shopHead: {fileID: 21300000, guid: 241eb9dc20ac1274abbd6ce95745b6e5, type: 2}
+  - name: Viking
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 99651a2ad645edf4dadc005b36319c05, type: 2}
+    prefab: {fileID: 114336590748365959, guid: b92f0c7585f6bd84f9c6dcff2116427c, type: 3}
+    shopHead: {fileID: 21300000, guid: 3c647a2a8a27bc748927c9de15716d2e, type: 2}
+  - name: Zombie
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 6d35a28da6e244147829d5559bd4d469, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 5c2e6f86a9b4c2c4e9fa2daab1e1f996, type: 3}
+    shopHead: {fileID: 21300000, guid: 4401ad15aa33c2d47b174830a66e727f, type: 2}
+  premiumGolfers:
+  - name: Panda
+    enabled: 1
+    shopPreview: {fileID: 21300000, guid: 003f0a7199c34ea49aa2357ef8bf76ea, type: 2}
+    prefab: {fileID: 114336590748365959, guid: 029ebfa9e63f58148a84cd7d620b4966, type: 3}
+    shopHead: {fileID: 21300000, guid: 6117970beeecb194d8f58b528fd30fa9, type: 2}
+  planets:
+  - name: earth_planet
+    shopPreview: {fileID: 21300000, guid: 62931e9c5cd93f74cbe99ddc106ec3b6, type: 2}
+    shopButtonPreview: {fileID: 21300000, guid: be760be44888b7c40ab067781a8ee12c, type: 2}
+    prefabs:
+    - {fileID: 114096947965704001, guid: e120bc551baac1543be40eb8b17c6176, type: 3}
+    - {fileID: 114217506889278756, guid: 7f772e8e2b126d54dbc259fff412448f, type: 3}
+    - {fileID: 114098446784426217, guid: 83224890a4bb0ee49bc6cbe96e4c05a7, type: 3}
+    orbitButtonSprite: {fileID: 0}
+    orbitImage: {fileID: 21300000, guid: 62931e9c5cd93f74cbe99ddc106ec3b6, type: 2}
+    dayTimeController: {fileID: 114724804207875695, guid: 7f58de8bf434ba44c9a548235fb2f5f9, type: 3}
+    landParticlesColor: []
+    birdsColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    backgroundMusic: {fileID: 0}
+    waterName: Water
+  - name: lava_planet
+    shopPreview: {fileID: 21300000, guid: 29eb74a132054f54086bf3a9bd8c0fcf, type: 2}
+    shopButtonPreview: {fileID: 21300000, guid: 7d12151732ef6ff4487193a39aaa75dd, type: 2}
+    prefabs:
+    - {fileID: 114141022892344887, guid: 44b8b1c97eb1dea48b3e405b6d7c9b3f, type: 3}
+    - {fileID: 114141022892344887, guid: 44b8b1c97eb1dea48b3e405b6d7c9b3f, type: 3}
+    - {fileID: 114141022892344887, guid: 44b8b1c97eb1dea48b3e405b6d7c9b3f, type: 3}
+    orbitButtonSprite: {fileID: 21300000, guid: 6790365374958e047b3368143d2236e3, type: 2}
+    orbitImage: {fileID: 21300000, guid: 29eb74a132054f54086bf3a9bd8c0fcf, type: 2}
+    dayTimeController: {fileID: 114724804207875695, guid: 7f58de8bf434ba44c9a548235fb2f5f9, type: 3}
+    landParticlesColor: []
+    birdsColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.4, b: 0.1, a: 1}
+      key1: {r: 1, g: 0.2, b: 0, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    backgroundMusic: {fileID: 0}
+    waterName: Lava
+  - name: rainbow_planet
+    shopPreview: {fileID: 21300000, guid: a023753f2a203d54ba8a677125c69aa4, type: 2}
+    shopButtonPreview: {fileID: 21300000, guid: a023753f2a203d54ba8a677125c69aa4, type: 2}
+    prefabs:
+    - {fileID: 114555560523574011, guid: 691dd01dd8be26d41b15472530e55516, type: 3}
+    - {fileID: 114555560523574011, guid: 691dd01dd8be26d41b15472530e55516, type: 3}
+    - {fileID: 114555560523574011, guid: 691dd01dd8be26d41b15472530e55516, type: 3}
+    orbitButtonSprite: {fileID: 21300000, guid: db188f16d4c8cee4085815b5eba0228a, type: 2}
+    orbitImage: {fileID: 21300000, guid: 7c0e0ac3417a20c4580d3034734b3af2, type: 2}
+    dayTimeController: {fileID: 114724804207875695, guid: 7f58de8bf434ba44c9a548235fb2f5f9, type: 3}
+    landParticlesColor: []
+    birdsColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.6, b: 1, a: 1}
+      key1: {r: 0.6, g: 0.8, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    backgroundMusic: {fileID: 0}
+    waterName: Water
+  balls:
+  - name: Default
+    ballColor: {r: 1, g: 1, b: 1, a: 1}
+    ballSprite: {fileID: 21300000, guid: 712dbf2a8539fac428f1e6c9c0abbdfc, type: 2}
+    ballTooltip: ball_default
+    cost: 0
+  - name: Golden
+    ballColor: {r: 1, g: 0.84, b: 0, a: 1}
+    ballSprite: {fileID: 21300000, guid: 0ee8d2047c99f4b47b3999280c58729d, type: 2}
+    ballTooltip: ball_golden
+    cost: 0
+  - name: Red
+    ballColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+    ballSprite: {fileID: 21300000, guid: da39b4a008e7c89488055a454cb3cf0e, type: 2}
+    ballTooltip: ball_red
+    cost: 50
+  - name: Violet
+    ballColor: {r: 0.7, g: 0.2, b: 1, a: 1}
+    ballSprite: {fileID: 21300000, guid: d17af15f7a7d11e42bbec89b05e7fa6e, type: 2}
+    ballTooltip: ball_violet
+    cost: 50
+  - name: Blue
+    ballColor: {r: 0.2, g: 0.5, b: 1, a: 1}
+    ballSprite: {fileID: 21300000, guid: 6573cb970c04e2943bad1b60a0dc28fe, type: 2}
+    ballTooltip: ball_blue
+    cost: 50
+  - name: Orange
+    ballColor: {r: 1, g: 0.5, b: 0, a: 1}
+    ballSprite: {fileID: 21300000, guid: f548bf5743bccca4488a797ab7d9f101, type: 2}
+    ballTooltip: ball_orange
+    cost: 50
+  inAppProducts:
+  - name: Handfull Of Gems
+    description: 
+    productId: com.gpp.gosmalliap
+    hardCurrencyAmount: 200
+    removeAds: 0
+    isMostpopular: 0
+    isBestOffer: 0
+    fakeEUPrice: "\u20AC1,99"
+    fakeUSPrice: $1.99
+  - name: Bag Of Gems
+    description: 
+    productId: com.gpp.gomediumiap
+    hardCurrencyAmount: 600
+    removeAds: 0
+    isMostpopular: 0
+    isBestOffer: 0
+    fakeEUPrice: "\u20AC4,99"
+    fakeUSPrice: $4.99
+  - name: Cup Of Gems
+    description: 
+    productId: com.gpp.gobigiap
+    hardCurrencyAmount: 1500
+    removeAds: 0
+    isMostpopular: 1
+    isBestOffer: 0
+    fakeEUPrice: "\u20AC9,99"
+    fakeUSPrice: $9.99
+  - name: Chest Of Gems
+    description: 
+    productId: com.gpp.gohugeiap
+    hardCurrencyAmount: 10000
+    removeAds: 0
+    isMostpopular: 0
+    isBestOffer: 1
+    fakeEUPrice: "\u20AC49,99"
+    fakeUSPrice: $49.99
+  - name: Weekly VIP
+    description: 
+    productId: com.gpp.golforbit.weeklypremiumsubscription2
+    hardCurrencyAmount: 0
+    removeAds: 1
+    isMostpopular: 0
+    isBestOffer: 0
+    fakeEUPrice: "\u20AC8,49"
+    fakeUSPrice: $7.99
+  - name: Monthly VIP
+    description: 
+    productId: com.gpp.golforbit.monthlypremiumsubscription2
+    hardCurrencyAmount: 0
+    removeAds: 1
+    isMostpopular: 0
+    isBestOffer: 0
+    fakeEUPrice: "\u20AC19,99"
+    fakeUSPrice: $19.99
+  - name: Yearly VIP
+    description: 
+    productId: com.gpp.golforbit.yearlypremiumsubscription2
+    hardCurrencyAmount: 0
+    removeAds: 1
+    isMostpopular: 0
+    isBestOffer: 0
+    fakeEUPrice: "\u20AC99,99"
+    fakeUSPrice: $99.99
+  shopItems: []

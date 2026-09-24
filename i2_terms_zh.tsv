@@ -1,0 +1,144 @@
+ad_loading	广告加载中...
+albatros	信天翁！
+already_completed_planet	你已经通关这颗星球了，接下来想做什么？
+already_subscribed	已经订阅过了？立即恢复购买。
+animation_intro	畅游宇宙中的每一片果岭！
+back_to_shop	返回商店
+ball	球
+ball_blue_tooltip	速度球：速度 x2
+ball_golden_tooltip	金球：金币收益 x3
+ball_orange_tooltip	弹力球：弹跳 x2
+ball_red_tooltip	力量球：力量 x2
+ball_violet_tooltip	特制球：收益与力量 x3
+best_offer	超值优惠！
+birdie	小鸟球！
+bonus	奖励
+bounce	弹跳
+bounce_upgrade_tooltip	球体弹跳距离增加 {0}%
+buy	立即购买！
+check_connection_tooltip	请检查网络连接
+choose_new_golfer	选择新高尔夫球手！
+club_house	俱乐部
+collect	领取
+cool	酷！
+daily_reward	每日奖励！
+distance_unit_abrevation	英尺
+divide_countdown_tooltip	倒计时减半（新时间 =
+do_it_again	再来一次！
+do_you_like	你喜欢 Golf Orbit 吗？
+eagle	老鹰球！
+earning_multiplier	收益加成！
+earth_planet	地球
+exclusive_golfers_tooltip	5 位专属球手
+free	免费！
+free_golden_ball	免费金球
+free_play	免费畅玩！
+free_try	免费试用
+gdpr_update	我们已更新隐私政策和服务条款，以符合欧盟《通用数据保护条例》(GDPR)。\n更多信息请见：
+general	通用
+gold_earning_x3	金币收益 x3
+gold_earnings_tooltip	金币收益 x3
+golden_ball_description	嘿！送你一个免费金球，快来试试吧！
+golden_ball_x1	金球 x1
+golden_ball_x10	金球 x10
+golfer	球手
+got_it	知道了！
+graphics	画质
+great	太棒了！
+hit_the_ball	用力击球，让它进入轨道，前往这颗新星球！
+hope_you_dont	你不在时我替你打了几杆，希望你不介意！
+i_give_up	我放弃了……
+important_policy_updates	重要政策更新
+in_the_lava	掉进岩浆了！
+in_the_water	掉进水里了！
+jackpot	大奖
+jackpot_popup_collected	已领取金币
+jackpot_popup_title	大奖
+keep_current_golfer	保留当前球手
+launch	发射
+lava_planet	熔岩星球
+lets_go	出发！
+lucky_wheel_ready	转盘已就绪！
+maybe_later	稍后再说
+mission_new_golfer	达到 <color=#FFDA3D>{0} 英尺</color> 解锁新球手！
+mission_new_planet	达到 <color=#FFDA3D>{0} 英尺</color> 解锁新星球！
+mission_orbit	打出 <color=#FFDA3D>完美一击</color> 前往新星球！
+mission_orbit_clubhouse	把球送入轨道！
+mission_planet_ended	打开俱乐部前往其他星球！
+monthly	每月
+most_popular	最受欢迎！
+multiply_coins	金币翻倍！
+multiply_gold	金币 x100！！
+network_error	网络错误
+nevermind	算了……
+new_character	解锁新角色！
+new_planet	解锁新星球！
+new_planet_popup_title	正在接近新星球！
+new_planet_popup_tooltip	打出完美一击前往新星球！
+no	否
+no_ads_tooltip	无广告
+ok	好的
+on_bunker	沙坑！
+on_fairway	球道！
+on_green	果岭！
+on_obstacle	碰到障碍！
+on_orbit	进入轨道！
+orbit_panel_title	欢迎来到 {[new_planet]}！
+orbit_panel_tootip	如果现在不想离开 {[leaving_planet]}，之后可随时在俱乐部的世界菜单前往 {[new_planet]}。
+orbit_shot_completed	要在这颗星球重新开始冒险吗？
+perfect	完美！
+policy_and_terms	隐私政策与条款
+processing	处理中
+purchase_restored	购买已恢复
+rainbow_planet	彩虹星球
+ready	准备好！
+remove_ads	+ 去除广告！
+remove_ads_title	免费去除广告 3 天
+restore_purchases	恢复购买
+restoring_purchases_loading	正在恢复购买...
+retry	再试一次？
+scored_albatros	打出信天翁！
+scored_birdie	打出小鸟球！
+scored_eagle	打出老鹰球！
+settings	设置
+shop	商店
+shop_loading	商店加载中...
+sounds_off	关闭音效
+sounds_on	开启音效
+speed	速度
+speed_up	加速
+speed_upgrade_tooltip	球飞行速度提高 {0}%
+spin	旋转
+spin_again	领取并再转一次
+start	开始
+strength	力量
+strength_upgrade_tooltip	球手力量提升 {0}%
+subscription_terms	订阅条款
+sweet	漂亮！
+thanks	好的，谢谢！
+theme	主题
+travelling_loading	正在前往
+triple	三倍
+unlimited_golden_ball_title	免费试用无限金球 3 天！
+unlock_all_vip_content	+ 解锁全部 VIP 内容
+unlock_forever	永久解锁
+unlock_premium	解锁高级版
+vibrations_off	关闭震动
+vibrations_on	开启震动
+vip_advantages_title	畅享专属 VIP 特权！
+vip_character_title	免费解锁 5 位 VIP 角色 3 天！
+vip_daily_reward	VIP 每日奖励！
+vip_golden_ball	VIP 金球
+vip_terms	VIP 订阅为每周订阅，含 3 天免费试用；试用结束后将按 {[WEEKLY_PRICE]} 收费。订阅后可解锁：5 位专属球手、永久金球（金币收益 x3）以及无广告。订阅自动续订，除非在周期结束前 24 小时关闭。购买确认后将从 iTunes 账户扣款。续订将在当前周期结束前 24 小时内扣款。可在账户设置中管理订阅并关闭自动续订。若购买订阅，免费试用剩余时间将被作废。更多信息请查看下方链接：
+want_to_go_tooltip	想前往
+weekly_sub_description	免费试用 3 天，之后每周 {[WEEKLY_PRICE]}
+welcome_title	欢迎来到 Golf Orbit！
+wheel_popup_title	幸运转盘
+world	世界
+would_you_like	愿意给 Golf Orbit 评分吗？
+yearly	每年
+yes	是！
+you_can_still_choose_golfer	之后可随时在俱乐部选择这位球手！
+you_can_still_go	之后可随时在俱乐部前往熔岩星球！
+'Here is what I earned :'	这是我赚到的：
+'Vous trouverez plus d''informations ici:'	更多信息请见：

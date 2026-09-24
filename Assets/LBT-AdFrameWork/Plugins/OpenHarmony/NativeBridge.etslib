@@ -1,0 +1,29 @@
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { Callback, emitter } from '@kit.BasicServicesKit';
+import { Tuanjie } from './utils/TuanjieNative';
+
+export function RegisterNativeBridge(): ESObject {
+  const register: Record<string, Object> = {};
+  //登录
+  register["NativeBridge"] = NativeBridge;
+  return register;
+}
+
+interface CallBackInterface {
+  value: number;
+}
+
+export class NativeBridge {
+  async IntFunc(code:number,data: string,callback: Callback<CallBackInterface>) {
+    emitter.emit("ysShow",null);
+  }
+  static instance: NativeBridge;
+
+  public static getInstance() {
+    if (!!NativeBridge.instance) {
+      return NativeBridge.instance;
+    }
+    NativeBridge.instance = new NativeBridge();
+    return NativeBridge.instance;
+  }
+}
