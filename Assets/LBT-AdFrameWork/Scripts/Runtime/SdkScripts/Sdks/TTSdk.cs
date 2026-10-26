@@ -184,10 +184,18 @@ namespace LBT.AdFrame {
 #endif
 			rewardedVideoAd = TT.CreateRewardedVideoAd(RewardVideoId, (bool end, int code) => {
 				if (end) {
+					Debug.Log("激励视频看完，发放奖励");
+					AdMgr.InvokeOnRewardFinish();
 					_rewardSuccess?.Invoke();
+				}
+				else {
+					// 未看完关闭：必须通知 Close，否则结算页 Loading（ProcessingPopup）会一直卡住
+					Debug.Log("激励视频未看完关闭，不发放奖励");
+					AdMgr.InvokeOnRewardClose();
 				}
 			}, (int code, string err) => {
 				Debug.LogError("激励广告 错误 ： " + code + "  " + err);
+				AdMgr.InvokeOnRewardError();
 				Toast.MakeToast(new ToastObj() { text = "广告尚未准备好，请稍后再试！" });
 			});
 			rewardedVideoAd.Load();
@@ -319,8 +327,8 @@ namespace LBT.AdFrame {
 					Fail = (ErrorInfo) => { Debug.LogWarning($"[TTSdk] GetFeedData fail: {ErrorInfo.ErrorCode} {ErrorInfo.ErrMsg}"); },
 				};
 				TT.GetFeedData(getFeedParam);
-				StoreFeedData();
 			}
+			StoreFeedData();
 		}
 
 		public static void StoreFeedData() {
@@ -403,6 +411,11 @@ namespace LBT.AdFrame {
 		/// <param name="sceneId">场景ID</param>
 		/// <param name="callback">回调, int: 0成功, -1失败</param>
 		public static void RequestFeedSubscribe(int sceneId, Action<int> callback) {
+#if UNITY_EDITOR
+			Debug.Log("编辑器不支持 RequestFeedSubscribe，跳过");
+			callback?.Invoke(-1);
+			return;
+#endif
 #if UNITY_WEBGL && WEB_TT
 			JsonData optionJson = new JsonData();
 			optionJson["type"] = "play";
@@ -509,6 +522,12 @@ namespace LBT.AdFrame {
 		}
 
 		public static void CheckFeedSub(int sceneId, Action<int> callback) {
+#if UNITY_EDITOR
+			// Feed 订阅依赖 UNBridge，仅抖音宿主支持，Editor 会抛 NotSupportedException
+			Debug.Log("编辑器不支持 CheckFeedSubscribeStatus，跳过");
+			callback?.Invoke(-1);
+			return;
+#endif
 #if UNITY_WEBGL && WEB_TT
 			JsonData optionJson = new JsonData();
 			optionJson["type"] = "play";

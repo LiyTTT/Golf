@@ -1,15 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using LBT.AdFrame;
 using UnityEngine;
 
 public class LiveText : MonoBehaviour {
-	public void Start() {
-		if (WebGLPlatformChecker.IsBrowser) {
-			gameObject.SetActive(true);
-		}
-		else {
-			gameObject.SetActive(false);
-		}
+	void Start() {
+		// 不依赖 AdMgr 时序：先确保平台已检测，再决定显隐
+		WebGLPlatformChecker.OnInit();
+		gameObject.SetActive(WebGLPlatformChecker.IsBrowser);
 	}
 }

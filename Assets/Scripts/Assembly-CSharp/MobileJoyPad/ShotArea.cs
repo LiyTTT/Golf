@@ -8,7 +8,7 @@ namespace MobileJoyPad
 {
 	[DisallowMultipleComponent]
 	[RequireComponent(typeof(CanvasRenderer))]
-	public class ShotArea : Graphic, IPointerDownHandler, IDragHandler, IPointerUpHandler, IEventSystemHandler
+	public class ShotArea : Graphic, IPointerDownHandler, IDragHandler, IPointerUpHandler, ICancelHandler, IEventSystemHandler
 	{
 		[Serializable]
 		public class MoveEvent : UnityEvent<Vector2>
@@ -24,6 +24,8 @@ namespace MobileJoyPad
 		public MoveEvent onValueChangeScreen = new MoveEvent();
 
 		private int _touches;
+
+		private int _activePointerId = -1;
 
 		private Vector2 _startPos;
 
@@ -77,19 +79,41 @@ namespace MobileJoyPad
 			}
 		}
 
+		/// <summary>
+		/// 复位触摸状态。抖音/WebGL 等宿主可能丢失 PointerUp，导致第二次挥杆无效。
+		/// </summary>
+		public void ResetTouchState(bool invokeRelease = false)
+		{
+			_touches = 0;
+			_activePointerId = -1;
+			axis = Vector2.zero;
+			axisScreen = Vector2.zero;
+			if (invokeRelease)
+			{
+				onRelease.Invoke();
+			}
+		}
+
 		public void OnPointerDown(PointerEventData ped)
 		{
-			_touches++;
-			if (_touches <= 1)
+			// 宿主丢 Up / 多指干扰时 _touches 会卡住，新按下前强制复位
+			if (_touches > 0 || _activePointerId != -1)
 			{
-				_startPos = ped.position;
-				_startPosScreen = new Vector2(ped.position.x / (float)Screen.width, ped.position.y / (float)Screen.height);
-				onPress.Invoke();
+				ResetTouchState(false);
 			}
+			_touches = 1;
+			_activePointerId = ped.pointerId;
+			_startPos = ped.position;
+			_startPosScreen = new Vector2(ped.position.x / (float)Screen.width, ped.position.y / (float)Screen.height);
+			onPress.Invoke();
 		}
 
 		public void OnDrag(PointerEventData ped)
 		{
+			if (_activePointerId != -1 && ped.pointerId != _activePointerId)
+			{
+				return;
+			}
 			_lastPos = ped.position;
 			_lastPosScreen = new Vector2(ped.position.x / (float)Screen.width, ped.position.y / (float)Screen.height);
 			axis = _startPos - _lastPos;
@@ -100,26 +124,42 @@ namespace MobileJoyPad
 
 		public void OnPointerUp(PointerEventData ped)
 		{
-			_touches--;
-			if (_touches < 0)
+			if (_activePointerId != -1 && ped.pointerId != _activePointerId)
 			{
-				_touches = 0;
+				return;
 			}
 			if (_touches <= 0)
 			{
-				_lastPos = ped.position;
-				_lastPosScreen = new Vector2(ped.position.x / (float)Screen.width, ped.position.y / (float)Screen.height);
-				axis = Vector2.zero;
-				axisScreen = Vector2.zero;
-				onRelease.Invoke();
+				return;
 			}
+			_lastPos = ped.position;
+			_lastPosScreen = new Vector2(ped.position.x / (float)Screen.width, ped.position.y / (float)Screen.height);
+			ResetTouchState(true);
+		}
+
+		public void OnCancel(BaseEventData eventData)
+		{
+			ResetTouchState(false);
+		}
+
+		private void OnDisable()
+		{
+			ResetTouchState(false);
 		}
 
 		private void OnApplicationPause(bool pause)
 		{
 			if (!pause)
 			{
-				_touches = 0;
+				ResetTouchState(false);
+			}
+		}
+
+		private void OnApplicationFocus(bool hasFocus)
+		{
+			if (!hasFocus)
+			{
+				ResetTouchState(false);
 			}
 		}
 	}

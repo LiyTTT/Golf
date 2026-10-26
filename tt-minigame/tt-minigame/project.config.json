@@ -1,0 +1,11 @@
+{
+  "appid": "tte31395ae7d762df807",
+  "projectname": "发泄解压大作战",
+
+   "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "native" },
+      { "type": "folder", "value": "__MACOSX" }
+    ]
+  }
+}

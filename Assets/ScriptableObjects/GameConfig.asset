@@ -18,7 +18,7 @@ MonoBehaviour:
     enableRemoteSettings: 0
     enablePurchasing: 0
     enableAnalytics: 0
-    enableAds: 0
+    enableAds: 1
     enableFacebook: 0
     enableAmplitude: 0
   ads:

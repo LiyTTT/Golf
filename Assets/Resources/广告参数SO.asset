@@ -13,46 +13,46 @@ MonoBehaviour:
   m_Name: "\u5E7F\u544A\u53C2\u6570SO"
   m_EditorClassIdentifier: 
   adParams:
-  - projectName: "\u5E7F\u544A\u540D\u79F0"
-    platform: 100
-    VersionCode: 100
+  - projectName: "\u53D1\u6CC4\u89E3\u538B\u5927\u4F5C\u6218"
+    platform: 11
+    VersionCode: 1
     VersionName: 1.0.0
     PackageName: 
-    Icon: {fileID: 0}
-    AppId: AppId
+    Icon: {fileID: 2800000, guid: 0eb65ee15eaf1f34295da2d6c1ffa0e1, type: 3}
+    AppId: tte31395ae7d762df807
     ClientId: ClientId
     UsingTextArea: 0
     YSCompany: "\u53A6\u95E8\u683C\u62C7\u79D1\u6280\u6709\u9650\u516C\u53F8"
     YSCompanyTextArea: 
     startAllData:
-      company: "\u8457\u4F5C\u6743\u4EBA\uFF1A\u5317\u4EAC\u4E50\u6770\u8F6E\u79D1\u6280\u6709\u9650\u516C\u53F8"
-      accession: "\u767B\u8BB0\u53F7\uFF1A2024SR0509290"
+      company: 
+      accession: 
       age: 1
     UsingAdviseImg: 0
     AdviseImg: {fileID: 0}
-    SplashId: SplashId
-    BannerId: BannerId
-    RewardVideoId: RewardVideoId
-    TreasureRewardVideoId: TreasureRewardVideoId
-    LoopNativeId: LoopNativeId
-    OtherNativeId: OtherNativeId
-    PauseNativeId: PauseNativeId
-    ResultNativeId: ResultNativeId
-    InsertId: InsertId
-    SubscribeString: 
+    SplashId: 
+    BannerId: 
+    RewardVideoId: 7gkk8f22l49f1sw03o
+    TreasureRewardVideoId: 
+    LoopNativeId: 8927osmp5dj9i63f3q
+    OtherNativeId: 8927osmp5dj9i63f3q
+    PauseNativeId: 8927osmp5dj9i63f3q
+    ResultNativeId: 8927osmp5dj9i63f3q
+    InsertId: 8927osmp5dj9i63f3q
+    SubscribeString: MSG21980012137157686296481724188962
     ImgUrl: 
-    FeedGameIds: CONTENT13183949314
-    CustomFeedIds: CONTENT13265210370
+    FeedGameIds: CONTENT14868792066
+    CustomFeedIds: CONTENT14759734018
     AdLimitPara:
       useLimitTime: 1
       limitTime:
         year: 2026
-        month: 1
-        day: 1
+        month: 9
+        day: 29
         hour: 19
         minute: 0
         second: 0
-      useWorkingTime: 1
+      useWorkingTime: 0
       limitStrategy:
         start:
           hour: 7
@@ -63,7 +63,63 @@ MonoBehaviour:
       useLocation: 0
       limitLocationType: 1
       useGgType: 0
-      slotRules: []
+      slotRules:
+      - slotType: 0
+        useBlackWhite: 1
+        blackWhiteOpen: 1
+        useLimitTime: 1
+        useWorkingTime: 0
+        useLocation: 0
+        useGgType: 1
+        indexOfGG: 0
+        useGgTierSettings: 1
+        ggTierSettings:
+        - ggLevel: 1
+          allowShow: 0
+          slotCdSeconds: 0
+          useLoopInterval: 0
+          loopIntervalSeconds: 30
+        - ggLevel: 2
+          allowShow: 1
+          slotCdSeconds: 0
+          useLoopInterval: 0
+          loopIntervalSeconds: 30
+        - ggLevel: 3
+          allowShow: 1
+          slotCdSeconds: 0
+          useLoopInterval: 0
+          loopIntervalSeconds: 30
+        slotCdSeconds: 0
+        useLoopInterval: 0
+        loopIntervalSeconds: 30
+      - slotType: 3
+        useBlackWhite: 1
+        blackWhiteOpen: 1
+        useLimitTime: 1
+        useWorkingTime: 0
+        useLocation: 0
+        useGgType: 1
+        indexOfGG: 0
+        useGgTierSettings: 1
+        ggTierSettings:
+        - ggLevel: 1
+          allowShow: 0
+          slotCdSeconds: 0
+          useLoopInterval: 0
+          loopIntervalSeconds: 30
+        - ggLevel: 2
+          allowShow: 1
+          slotCdSeconds: 0
+          useLoopInterval: 0
+          loopIntervalSeconds: 30
+        - ggLevel: 3
+          allowShow: 1
+          slotCdSeconds: 0
+          useLoopInterval: 0
+          loopIntervalSeconds: 30
+        slotCdSeconds: 0
+        useLoopInterval: 0
+        loopIntervalSeconds: 30
     playTiming:
       loopNativeInterval: 30
       loopBannerInterval: 30
@@ -80,7 +136,7 @@ MonoBehaviour:
     PackType: 0
     PuryingPackName: com.sjf.jklsd.xyx.huawei
     PuryingAppID: C109429909
-    appliedPresetId: 
-    appliedPresetGroup: -1
+    appliedPresetId: __no_platform_match__
+    appliedPresetGroup: 5
     appliedPresetSnapshot: 
   currentParamIndex: 0

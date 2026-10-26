@@ -500,6 +500,10 @@ namespace Game
 				m_predictionWorldPivot.gameObject.SetActive(true);
 				m_predictionWorldPivot.position = m_ball.transform.position;
 				m_predictionWorldPivot.rotation = Quaternion.Euler(0f, 0f, m_camera.targetAngle);
+				if (m_shotArea != null)
+				{
+					m_shotArea.ResetTouchState(false);
+				}
 				m_shotArea.onRelease.AddListener(PlayPuttAnimation);
 				m_shotArea.onValueChangeScreen.AddListener(PrepareGreenShotTouch);
 				PrepareGreenShot(Vector2.zero, false);
@@ -689,6 +693,10 @@ namespace Game
 		private IEnumerator WaitForInput()
 		{
 			yield return new WaitForSeconds(0.2f);
+			if (m_shotArea != null)
+			{
+				m_shotArea.ResetTouchState(false);
+			}
 			m_shotArea.onRelease.AddListener(PlayPuttAnimation);
 			m_shotArea.onValueChangeScreen.AddListener(PrepareGreenShotTouch);
 			yield return false;
@@ -891,6 +899,10 @@ namespace Game
 		private IEnumerator ActivateInputAfterDelay(float time)
 		{
 			yield return new WaitForSeconds(time);
+			if (m_shotArea != null)
+			{
+				m_shotArea.ResetTouchState(false);
+			}
 			m_shotArea.onPress.AddListener(PrepareShot);
 		}
 
