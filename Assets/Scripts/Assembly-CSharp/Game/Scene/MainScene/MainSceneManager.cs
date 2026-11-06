@@ -4,6 +4,7 @@ using AdsManagement;
 using Game.Scene.MainScene.UI;
 using Game.UI;
 using I2.Loc;
+using LBT.AdFrame;
 using PaperPlaneTools;
 using UnityEngine;
 
@@ -131,6 +132,8 @@ namespace Game.Scene.MainScene
 		public void OnGameOver()
 		{
 			AddDiamonds();
+			// 击球结束、奖励页出现时播原生插屏（抖音 TTSdk 原生走插屏）
+			AdsManager.ShowNative(NativeType.Result);
 			EndGamePanel endGamePanel = UI.OpenPanel<EndGamePanel>();
 			endGamePanel.SetScore(m_gameManager.GetScore(), m_gameManager.lastEarnedCoins, m_gameManager.lastEarnedDiamonds, m_holeScore, m_landingElementType);
 		}
@@ -152,8 +155,19 @@ namespace Game.Scene.MainScene
 
 		public const int RewardedDiamondAmount = 500;
 
+		private PopWin m_popWin;
+
+		private PopWin GetPopWin()
+		{
+			if (m_popWin == null)
+			{
+				m_popWin = UnityEngine.Object.FindObjectOfType<PopWin>(true);
+			}
+			return m_popWin;
+		}
+
 		/// <summary>
-		/// 使用 LBT HUDMgr 模态框，确认后播放激励视频并发奖。
+		/// 通用激励领取（如角色免费试用），仍走 HUD。
 		/// </summary>
 		public void ShowRewardedClaim(string title, string content, Action onRewarded, string successMessage = "奖励已发放")
 		{
@@ -210,7 +224,17 @@ namespace Game.Scene.MainScene
 
 		public void ClaimCoinsByRewarded()
 		{
-			ShowRewardedClaim("获取金币", "观看激励视频获取 " + RewardedCoinAmount + " 金币", delegate
+			PopWin popWin = GetPopWin();
+			if (popWin == null)
+			{
+				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
+				ShowRewardedClaim("获取金币", "观看激励视频获取 " + RewardedCoinAmount + " 金币", delegate
+				{
+					ApplicationManager.datas.coins += RewardedCoinAmount;
+				});
+				return;
+			}
+			popWin.Show(PopWin.RewardType.Coins, "获取金币", "观看激励视频获取 " + RewardedCoinAmount + " 金币", delegate
 			{
 				ApplicationManager.datas.coins += RewardedCoinAmount;
 			});
@@ -218,7 +242,17 @@ namespace Game.Scene.MainScene
 
 		public void ClaimDiamondsByRewarded()
 		{
-			ShowRewardedClaim("获取钻石", "观看激励视频获取 " + RewardedDiamondAmount + " 钻石", delegate
+			PopWin popWin = GetPopWin();
+			if (popWin == null)
+			{
+				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
+				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + RewardedDiamondAmount + " 钻石", delegate
+				{
+					ApplicationManager.datas.diamonds += RewardedDiamondAmount;
+				});
+				return;
+			}
+			popWin.Show(PopWin.RewardType.Diamonds, "获取钻石", "观看激励视频获取 " + RewardedDiamondAmount + " 钻石", delegate
 			{
 				ApplicationManager.datas.diamonds += RewardedDiamondAmount;
 			});
@@ -227,6 +261,74 @@ namespace Game.Scene.MainScene
 		public void ClaimFreeGiftByRewarded()
 		{
 			UI.OpenPanel<GiftWheelPanel>();
+		}
+
+		/// <summary>
+		/// 激励视频解锁 VIP（替代订阅界面）。
+		/// </summary>
+		public void ClaimVipByRewarded(string title = "免费试用 VIP", string content = "观看激励视频可解锁全部 VIP 内容")
+		{
+			ShowRewardedClaim(title, content, delegate
+			{
+				ApplicationManager.GrantVipFromRewarded();
+				UpdateBall();
+				UpdateGolfer();
+			}, "VIP 已解锁");
+		}
+
+		/// <summary>
+		/// 激励视频发放原内购商品（钻石包 / VIP 订阅）。
+		/// </summary>
+		public void ClaimIapProductByRewarded(GameAssets.IAPAsset.Id productId)
+		{
+			switch (productId)
+			{
+			case GameAssets.IAPAsset.Id.HandfullOfGems:
+				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.handfullOfGemsAmount + " 钻石", delegate
+				{
+					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.handfullOfGemsAmount;
+				}, "钻石已发放");
+				break;
+			case GameAssets.IAPAsset.Id.BagOfGems:
+				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.pileOfGems + " 钻石", delegate
+				{
+					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.pileOfGems;
+				}, "钻石已发放");
+				break;
+			case GameAssets.IAPAsset.Id.CupOfGems:
+				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.cupOfGemsAmount + " 钻石", delegate
+				{
+					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.cupOfGemsAmount;
+				}, "钻石已发放");
+				break;
+			case GameAssets.IAPAsset.Id.ChestOfGems:
+				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.chestOfGemsAmount + " 钻石", delegate
+				{
+					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.chestOfGemsAmount;
+				}, "钻石已发放");
+				break;
+			case GameAssets.IAPAsset.Id.WeeklyVIP:
+			case GameAssets.IAPAsset.Id.MonthlyVIP:
+			case GameAssets.IAPAsset.Id.yearlyVIP:
+				ClaimVipByRewarded();
+				break;
+			default:
+				ClaimDiamondsByRewarded();
+				break;
+			}
+		}
+
+		/// <summary>
+		/// 激励视频永久解锁金球（替代「免费试用无限金球」订阅页）。
+		/// </summary>
+		public void ClaimGoldenBallByRewarded()
+		{
+			ShowRewardedClaim("获取金球", "观看激励视频可永久解锁金球", delegate
+			{
+				ApplicationManager.datas.UnlockBall(1);
+				ApplicationManager.datas.selectedBallId = 1;
+				UpdateBall();
+			}, "金球已解锁");
 		}
 
 		public void WorldLanding(WorldElement.WorldElementType elementType)
@@ -258,6 +360,8 @@ namespace Game.Scene.MainScene
 			UI.ClosePanel<EndGamePanel>();
 			UI.OpenPanel<FakeMainPanel>();
 			UI.SetCurrentPanelAsRoot();
+			// 每 3~6 轮弹出添加桌面 HUD（弹出后重置轮数），并播原生插屏
+			DesktopShortcutPrompt.OnRoundCompleted(DesktopShortcutPrompt.ShowPrompt);
 			if (!ApplicationManager.datas.alreadyUsedAGoldenBall && ApplicationManager.datas.sessionCount > 1 && ++m_sessionShotCount > 3)
 			{
 				ApplicationManager.datas.AddBalls(1, 1);
@@ -385,6 +489,8 @@ namespace Game.Scene.MainScene
 
 		public void OpenSettingsPanel()
 		{
+			// 点击设置：播原生插屏（抖音 TTSdk 原生走插屏）
+			AdsManager.ShowNative(NativeType.Pause);
 			UI.OpenPanel<SettingsPanel>();
 		}
 

@@ -46,6 +46,9 @@ namespace Game.UI
 
 		private Sequence m_bounceSequence;
 
+		/// <summary>业务强制显示禁用遮罩（可点击但仍显示遮罩，如金币不足）。</summary>
+		private bool m_disableOverlayForced;
+
 		[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 		private UnityAction onClick__BackingField;
 
@@ -158,6 +161,11 @@ namespace Game.UI
 		protected override void OnEnable()
 		{
 			OnInteractableChange(base.interactable);
+			// OnInteractableChange 在 interactable=true 时会隐藏遮罩；若业务已要求显示，需再盖回去
+			if (m_disableOverlayForced)
+			{
+				ApplyDisableOverlayVisible(true);
+			}
 			base.OnEnable();
 		}
 
@@ -218,7 +226,7 @@ namespace Game.UI
 				{
 					StartBouncing();
 				}
-				if (m_disableImage != null)
+				if (m_disableImage != null && !m_disableOverlayForced)
 				{
 					m_disableImage.gameObject.SetActive(false);
 				}
@@ -238,6 +246,31 @@ namespace Game.UI
 					m_disableImage.gameObject.SetActive(true);
 				}
 			}
+		}
+
+		/// <summary>
+		/// 显示/隐藏禁用遮罩，不改变 interactable（用于金币不足仍可点击播激励）。
+		/// </summary>
+		public void SetDisableOverlay(bool show)
+		{
+			m_disableOverlayForced = show;
+			ApplyDisableOverlayVisible(show);
+		}
+
+		private void ApplyDisableOverlayVisible(bool show)
+		{
+			if (m_disableImage == null)
+			{
+				return;
+			}
+			if (show)
+			{
+				Color color = m_disableImage.color;
+				color.a = 0.5f;
+				m_disableImage.color = color;
+				m_disableImage.raycastTarget = false;
+			}
+			m_disableImage.gameObject.SetActive(show);
 		}
 
 		protected override void DoStateTransition(SelectionState state, bool instant)

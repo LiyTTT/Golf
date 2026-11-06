@@ -1,5 +1,6 @@
 using System;
 using AdsManagement;
+using LBT.AdFrame;
 
 namespace Game
 {
@@ -81,6 +82,11 @@ namespace Game
 			AdsManagement.AdsManager.Initialize();
 			ApplicationManager.config.ads.isFirstInterstitial = true;
 			AdsManagement.AdsManager.onBannerEvent += OnBannerEvent;
+		}
+
+		public static void ShowNative(NativeType nativeType = NativeType.Other)
+		{
+			AdsManagement.AdsManager.ShowNative(nativeType);
 		}
 
 		public static void ShowInterstitial(Action<InterstitialEvent> onEvent)

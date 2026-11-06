@@ -41,7 +41,7 @@ MonoBehaviour:
     InsertId: 8927osmp5dj9i63f3q
     SubscribeString: MSG21980012137157686296481724188962
     ImgUrl: 
-    FeedGameIds: CONTENT14868792066
+    FeedGameIds: CONTENT15825735938
     CustomFeedIds: CONTENT14759734018
     AdLimitPara:
       useLimitTime: 1
@@ -120,11 +120,37 @@ MonoBehaviour:
         slotCdSeconds: 0
         useLoopInterval: 0
         loopIntervalSeconds: 30
+      - slotType: 2
+        useBlackWhite: 1
+        blackWhiteOpen: 1
+        useLimitTime: 1
+        useWorkingTime: 0
+        useLocation: 0
+        useGgType: 0
+        indexOfGG: 0
+        useGgTierSettings: 1
+        ggTierSettings: []
+        slotCdSeconds: 0
+        useLoopInterval: 1
+        loopIntervalSeconds: 75
+      - slotType: 8
+        useBlackWhite: 1
+        blackWhiteOpen: 1
+        useLimitTime: 1
+        useWorkingTime: 0
+        useLocation: 0
+        useGgType: 0
+        indexOfGG: 0
+        useGgTierSettings: 1
+        ggTierSettings: []
+        slotCdSeconds: 0
+        useLoopInterval: 0
+        loopIntervalSeconds: 30
     playTiming:
-      loopNativeInterval: 30
+      loopNativeInterval: 75
       loopBannerInterval: 30
-      useInsertCd: 1
-      insertCdSeconds: 60
+      useInsertCd: 0
+      insertCdSeconds: 0
       shareInsertLoopNativeCd: 0
       sharedCdSeconds: 60
       useLoopCd: 0

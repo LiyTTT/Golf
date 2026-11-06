@@ -178,31 +178,18 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnBuyIAP(GameAssets.IAPAsset.Id IAPProductId)
 		{
-			if (ApplicationManager.assets.inAppProducts == null || (int)IAPProductId >= ApplicationManager.assets.inAppProducts.Count)
-			{
-				Debug.LogWarning("SubscriptionPanel: IAP product missing " + IAPProductId);
-				return;
-			}
-			pendingIAPProduct = ApplicationManager.assets.inAppProducts[(int)IAPProductId];
-			BuyIAP();
+			// 不再走真实内购，改为 HUD + 激励视频发奖
+			UIManager.sceneManager.ClaimIapProductByRewarded(IAPProductId);
 		}
 
 		private void BuyIAP()
 		{
-			UIManager.OpenPopup<ProcessingPopup>().message = ScriptLocalization.shop_loading;
-			PurchasingManager.PurchaseProduct(pendingIAPProduct.productId, OnIAPPurchaseComplete);
-			AnalyticsManager.NewDesignEvent("Shop:IAP:StartPurchase:" + pendingIAPProduct.productId);
+			UIManager.sceneManager.ClaimVipByRewarded();
 		}
 
 		private void OnIAPPurchaseComplete(PurchaseEvent IAPEvent)
 		{
 			UIManager.CloseActivePopup(true);
-			if (IAPEvent.type == PurchaseEvent.Status.Fail)
-			{
-				AnalyticsManager.NewDesignEvent("Shop:IAP:PurchaseFailed:" + pendingIAPProduct.productId);
-				return;
-			}
-			AnalyticsManager.NewDesignEvent("Shop:IAP:PurchaseSuccess:" + pendingIAPProduct.productId);
 			UIManager.sceneManager.UpdateBall();
 			UIManager.Back();
 		}

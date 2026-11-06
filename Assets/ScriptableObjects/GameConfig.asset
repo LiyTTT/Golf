@@ -22,9 +22,9 @@ MonoBehaviour:
     enableFacebook: 0
     enableAmplitude: 0
   ads:
-    delayFirstInterstitial: 60
+    delayFirstInterstitial: 0
     delayBetweenInterstitials: 30
-    lifeTimeShotBeforeInterstitial: 9999
+    lifeTimeShotBeforeInterstitial: 2
     isFirstInterstitial: 1
     banner: 0
     useSmartBanner: 0

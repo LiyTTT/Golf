@@ -233,6 +233,8 @@ namespace Game.Scene.MainScene.UI
 			{
 				UIShopButton obj = m_upgradeButtons[i];
 				obj.onPurchase = (Action)Delegate.Combine(obj.onPurchase, new Action(CoinPurchase));
+				// 进主界面时按当前金币刷新力量/速度/弹跳遮罩
+				obj.RefreshUpgradeState();
 			}
 			m_clubHouseBoutton.onClick += OpenClubHouse;
 			m_freeGiftButton.onClick += OnClickFreeGiftButton;
@@ -272,6 +274,16 @@ namespace Game.Scene.MainScene.UI
 			m_shotArrow.GetComponent<Animator>().SetFloat("ShotArrowSpeed", m_shotArrowSpeed);
 			coins = ApplicationManager.datas.coins;
 			diamonds = ApplicationManager.datas.diamonds;
+			if (m_upgradeButtons != null)
+			{
+				for (int i = 0; i < m_upgradeButtons.Length; i++)
+				{
+					if (m_upgradeButtons[i] != null)
+					{
+						m_upgradeButtons[i].RefreshUpgradeState();
+					}
+				}
+			}
 			bestDistance = ApplicationManager.datas.GetWorldBestScore(ApplicationManager.datas.selectedWorldId);
 			if (ApplicationManager.datas.vip)
 			{
@@ -489,8 +501,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnGoldenBallVIPButtonPressed()
 		{
-			SubscriptionPanel subscriptionPanel = UIManager.OpenPanel<SubscriptionPanel>();
-			subscriptionPanel.Setup(1, 1, 0);
+			UIManager.sceneManager.ClaimGoldenBallByRewarded();
 		}
 
 		private void OnBonusGoldenBallAdEnd(RewardedVideoEvent adEvent)

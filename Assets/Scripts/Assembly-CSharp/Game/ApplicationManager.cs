@@ -737,6 +737,14 @@ namespace Game
 			AnalyticsManager.NewDesignEvent("IAP", "type", subscriptionDuration);
 		}
 
+		/// <summary>
+		/// 激励视频替代订阅内购：解锁 VIP（金球、去广告、VIP 角色等）。
+		/// </summary>
+		public static void GrantVipFromRewarded()
+		{
+			UnlockVIP("rewarded_video");
+		}
+
 		private static void OnFacebookInitialized()
 		{
 		}

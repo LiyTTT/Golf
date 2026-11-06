@@ -780,8 +780,31 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnFreeTryBallButtonPressed()
 		{
-			SubscriptionPanel subscriptionPanel = UIManager.OpenPanel<SubscriptionPanel>();
-			subscriptionPanel.Setup(1, 1, 0);
+			UIManager.sceneManager.ShowRewardedClaim(
+				"获取金球",
+				"观看激励视频可永久解锁金球",
+				delegate
+				{
+					ApplicationManager.datas.UnlockBall(1);
+					ApplicationManager.datas.selectedBallId = 1;
+					ApplicationManager.SaveGameDatas();
+					m_tryButton.gameObject.SetActive(false);
+					m_buyButton.gameObject.SetActive(false);
+					if (m_ballSelectedCard >= 0 && m_ballSelectedCard < m_ballCards.Count)
+					{
+						m_ballCards[m_ballSelectedCard].SetState(AShopCard.State.Unlocked);
+					}
+					if (1 < m_ballCards.Count)
+					{
+						m_ballCards[1].SetState(AShopCard.State.Selected);
+						m_ballSelectedCard = 1;
+						m_ballSelectedImage.sprite = ApplicationManager.assets.balls[1].ballSprite;
+						m_missionText.text = LocalizationManager.GetTermTranslation(ApplicationManager.assets.balls[1].ballTooltip);
+						m_missionText.color = ApplicationManager.assets.balls[1].ballColor;
+					}
+					UIManager.sceneManager.UpdateBall();
+				},
+				"金球已解锁");
 		}
 
 		private void OnBuyBallClick()

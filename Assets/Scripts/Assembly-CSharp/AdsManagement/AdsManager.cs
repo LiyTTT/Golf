@@ -9,7 +9,7 @@ namespace AdsManagement
 	/// </summary>
 	public static class AdsManager
 	{
-		private static float s_timeSinceLastInterstitial = -1f;
+		private static float s_lastInterstitialRealtime = -1f;
 
 		private static float s_timeSinceLastRewardedVideo = -1f;
 
@@ -26,7 +26,14 @@ namespace AdsManagement
 
 		public static float timeSinceLastInterstitial
 		{
-			get { return s_timeSinceLastInterstitial; }
+			get
+			{
+				if (s_lastInterstitialRealtime < 0f)
+				{
+					return -1f;
+				}
+				return Time.realtimeSinceStartup - s_lastInterstitialRealtime;
+			}
 		}
 
 		public static float timeSinceLastRewardedVideo
@@ -107,6 +114,14 @@ namespace AdsManagement
 				{
 					isInitialized = true;
 					Debug.Log("[AdsManager] LBT AdMgr initialized, platform=" + mgr.Platform);
+#if WEB_TT
+					// 抖音：启动循环插屏（LoopNative → TTSdk 插屏）
+					if (!AdMgr.HasLoopNative)
+					{
+						mgr.LoopNative();
+						Debug.Log("[AdsManager] WEB_TT LoopNative started");
+					}
+#endif
 				}
 				else
 				{
@@ -141,8 +156,9 @@ namespace AdsManagement
 				{
 					onEvent(InterstitialEvent.Opened);
 				}
+				Debug.Log("[AdsManager] ShowInterstitial → AdMgr.ShowInsert");
 				AdMgr.Instance.ShowInsert();
-				s_timeSinceLastInterstitial = 0f;
+				s_lastInterstitialRealtime = Time.realtimeSinceStartup;
 				// LBT 插屏多数平台无统一关闭回调，结束后通知 Closed 以延续游戏流程
 				if (onEvent != null)
 				{
@@ -317,6 +333,27 @@ namespace AdsManagement
 			return false;
 		}
 
+		/// <summary>
+		/// 展示原生广告（抖音等平台会落到插屏）。
+		/// </summary>
+		public static void ShowNative(NativeType nativeType = NativeType.Other)
+		{
+			Initialize();
+			if (!isInitialized || AdMgr.Instance == null)
+			{
+				return;
+			}
+			try
+			{
+				Debug.Log("[AdsManager] ShowNative type=" + nativeType);
+				AdMgr.Instance.ShowNative(nativeType);
+			}
+			catch (Exception ex)
+			{
+				Debug.LogError("[AdsManager] ShowNative failed: " + ex);
+			}
+		}
+
 		public static void ShowBannerBottom(bool smartBanner = false)
 		{
 			ShowBannerBottom("default", smartBanner);
@@ -373,7 +410,7 @@ namespace AdsManagement
 
 		public static void ResetTimer()
 		{
-			s_timeSinceLastInterstitial = 0f;
+			s_lastInterstitialRealtime = Time.realtimeSinceStartup;
 		}
 	}
 }

@@ -34,4 +34,12 @@ MonoBehaviour:
       asset: {fileID: 2800000, guid: eb912a3de7f03614a8417481f3459cb5, type: 3}
     - slotName: ksyx
       asset: {fileID: 2800000, guid: 38784cb70a7a6674ba7da29671ec2d4f, type: 3}
-  selectedSkinIndex: 0
+  - name: "\u6311\u6218\u6700\u75AF\u72C2"
+    entries:
+    - slotName: bg
+      asset: {fileID: 2800000, guid: 03d72fe1a1277ff4fad17fb0beed9642, type: 3}
+    - slotName: title
+      asset: {fileID: 2800000, guid: a092352c0dc3ed74a87bf94f661d21cf, type: 3}
+    - slotName: ksyx
+      asset: {fileID: 2800000, guid: 1aaa7af81872e5642b73fdd9f77214b7, type: 3}
+  selectedSkinIndex: 1

@@ -131,6 +131,9 @@ namespace LBT.AdFrame {
 					case AdSlotType.PauseNative:
 					case AdSlotType.ResultNative:
 					case AdSlotType.Splash:
+					case AdSlotType.Insert:
+					case AdSlotType.LoopNative:
+						// 无单独规则时默认放行：抖音等小游戏结算插屏 / 循环插屏依赖此路径
 						return true;
 					default:
 						return false;

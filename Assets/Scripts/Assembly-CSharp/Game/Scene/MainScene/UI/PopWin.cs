@@ -1,0 +1,187 @@
+using System;
+using AdsManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Game.Scene.MainScene.UI
+{
+	/// <summary>
+	/// MainScene 激励领取弹窗：按类型切换 jinbi/zuanshi，freeGet 播激励视频后发奖。
+	/// </summary>
+	public class PopWin : MonoBehaviour
+	{
+		public enum RewardType
+		{
+			Coins,
+			Diamonds
+		}
+
+		[SerializeField]
+		private GameObject m_jinbi;
+
+		[SerializeField]
+		private GameObject m_zuanshi;
+
+		[SerializeField]
+		private Text m_title;
+
+		[SerializeField]
+		private Text m_getText;
+
+		[SerializeField]
+		private Button m_freeGet;
+
+		private RewardType m_rewardType;
+
+		private Action m_onRewarded;
+
+		private bool m_watching;
+
+		private void Awake()
+		{
+			BindRefs();
+			if (m_freeGet != null)
+			{
+				m_freeGet.onClick.AddListener(OnFreeGetClick);
+			}
+		}
+
+		private void OnDestroy()
+		{
+			if (m_freeGet != null)
+			{
+				m_freeGet.onClick.RemoveListener(OnFreeGetClick);
+			}
+		}
+
+		private void BindRefs()
+		{
+			Transform bg = transform.Find("bg");
+			if (bg == null)
+			{
+				bg = transform;
+			}
+			if (m_jinbi == null)
+			{
+				Transform t = bg.Find("tag/jinbi");
+				if (t != null)
+				{
+					m_jinbi = t.gameObject;
+				}
+			}
+			if (m_zuanshi == null)
+			{
+				Transform t = bg.Find("tag/zuanshi");
+				if (t != null)
+				{
+					m_zuanshi = t.gameObject;
+				}
+			}
+			if (m_title == null)
+			{
+				Transform t = bg.Find("titleBG/title");
+				if (t != null)
+				{
+					m_title = t.GetComponent<Text>();
+				}
+			}
+			if (m_getText == null)
+			{
+				Transform t = bg.Find("getText");
+				if (t != null)
+				{
+					m_getText = t.GetComponent<Text>();
+				}
+			}
+			if (m_freeGet == null)
+			{
+				Transform t = bg.Find("freeGet");
+				if (t != null)
+				{
+					m_freeGet = t.GetComponent<Button>();
+				}
+			}
+		}
+
+		public void Show(RewardType type, string title, string content, Action onRewarded)
+		{
+			BindRefs();
+			m_rewardType = type;
+			m_onRewarded = onRewarded;
+			m_watching = false;
+			if (m_jinbi != null)
+			{
+				m_jinbi.SetActive(type == RewardType.Coins);
+			}
+			if (m_zuanshi != null)
+			{
+				m_zuanshi.SetActive(type == RewardType.Diamonds);
+			}
+			if (m_title != null)
+			{
+				m_title.text = title;
+			}
+			if (m_getText != null)
+			{
+				m_getText.text = content;
+			}
+			if (m_freeGet != null)
+			{
+				m_freeGet.interactable = true;
+			}
+			gameObject.SetActive(true);
+		}
+
+		public void Hide()
+		{
+			gameObject.SetActive(false);
+		}
+
+		private void OnFreeGetClick()
+		{
+			if (m_watching)
+			{
+				return;
+			}
+			MainSceneManager sceneManager = ApplicationManager.currentSceneManager as MainSceneManager;
+			if (sceneManager == null)
+			{
+				Debug.LogWarning("[PopWin] MainSceneManager not found");
+				return;
+			}
+			if (!ApplicationManager.canWatchRewardedVideo)
+			{
+				Debug.LogWarning("[PopWin] rewarded video unavailable");
+				return;
+			}
+			m_watching = true;
+			if (m_freeGet != null)
+			{
+				m_freeGet.interactable = false;
+			}
+			sceneManager.ShowRewarded(delegate(RewardedVideoEvent adEvent)
+			{
+				switch (adEvent)
+				{
+				case RewardedVideoEvent.Rewarded:
+					if (m_onRewarded != null)
+					{
+						m_onRewarded();
+					}
+					ApplicationManager.SaveGameDatas();
+					sceneManager.UpdateCurrencies();
+					Hide();
+					break;
+				case RewardedVideoEvent.Closed:
+				case RewardedVideoEvent.Failed:
+					m_watching = false;
+					if (m_freeGet != null)
+					{
+						m_freeGet.interactable = true;
+					}
+					break;
+				}
+			}, false);
+		}
+	}
+}

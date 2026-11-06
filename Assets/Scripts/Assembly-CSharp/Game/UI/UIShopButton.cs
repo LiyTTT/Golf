@@ -1,5 +1,7 @@
 using System;
+using AdsManagement;
 using DG.Tweening;
+using Game.Scene.MainScene;
 using I2.Loc;
 using UnityEngine;
 using UnityEngine.UI;
@@ -63,6 +65,8 @@ namespace Game.UI
 
 		public Action onPurchase;
 
+		private bool m_watchingRewarded;
+
 		[SerializeField]
 		private int m_cost;
 
@@ -83,8 +87,10 @@ namespace Game.UI
 
 		private void Start()
 		{
-			SetState();
+			RefreshUpgradeState();
 			m_button.onClick += OnClick;
+			// 再刷一次：避免 PushButton.OnEnable 时序把遮罩关掉，或 datas 稍晚才就绪
+			StartCoroutine(RefreshUpgradeStateNextFrame());
 		}
 
 		private void OnDestroy()
@@ -92,8 +98,41 @@ namespace Game.UI
 			m_button.onClick -= OnClick;
 		}
 
+		private System.Collections.IEnumerator RefreshUpgradeStateNextFrame()
+		{
+			yield return null;
+			RefreshUpgradeState();
+		}
+
+		/// <summary>根据当前金币/价格刷新可点状态与遮罩。</summary>
+		public void RefreshUpgradeState()
+		{
+			if (m_upgradeType != UpgradeType.GoldenBall)
+			{
+				if (ApplicationManager.datas != null && ApplicationManager.config != null)
+				{
+					level = ApplicationManager.datas.GetUpgradeLevel(m_upgradeType);
+					cost = ApplicationManager.config.game.GetUpgradePrice(level);
+					if (m_progression != null)
+					{
+						m_progression.text = GetProgressionText();
+					}
+				}
+			}
+			else if (m_costText != null)
+			{
+				cost = m_cost;
+			}
+			SetState();
+		}
+
 		private void OnClick()
 		{
+			if (m_upgradeType != UpgradeType.GoldenBall && GetCurrencyAmount() < cost)
+			{
+				TryRewardedUpgrade();
+				return;
+			}
 			bool flag = false;
 			flag = ((m_upgradeType != UpgradeType.GoldenBall) ? OnUpgradePurchase() : OnBonusPurchase());
 			if (flag && onPurchase != null)
@@ -104,17 +143,7 @@ namespace Game.UI
 
 		private void OnEnable()
 		{
-			if (m_upgradeType != UpgradeType.GoldenBall)
-			{
-				level = ApplicationManager.datas.GetUpgradeLevel(m_upgradeType);
-				cost = ApplicationManager.config.game.GetUpgradePrice(level);
-				m_progression.text = GetProgressionText();
-			}
-			else
-			{
-				cost = m_cost;
-			}
-			SetState();
+			RefreshUpgradeState();
 		}
 
 		private void OnDisable()
@@ -161,8 +190,16 @@ namespace Game.UI
 
 		private void DisableButton()
 		{
-			m_button.isInteractable = false;
-			m_button.Fade(0.5f, 0f);
+			if (IsAttributeUpgrade())
+			{
+				// 金币不足：仍可点击，走激励视频升级；只显示半透明遮罩
+				m_button.isInteractable = true;
+				m_button.SetDisableOverlay(true);
+			}
+			else
+			{
+				m_button.isInteractable = false;
+			}
 			if (m_enableNotifications)
 			{
 				StopNotificationAnimation();
@@ -172,7 +209,10 @@ namespace Game.UI
 		private void EnableButton()
 		{
 			m_button.isInteractable = true;
-			m_button.Fade(1f, 0f);
+			if (IsAttributeUpgrade())
+			{
+				m_button.SetDisableOverlay(false);
+			}
 			if (m_enableNotifications)
 			{
 				m_notificationImage.gameObject.SetActive(true);
@@ -206,14 +246,28 @@ namespace Game.UI
 
 		private void StopNotificationAnimation()
 		{
-			m_notificationImage.gameObject.SetActive(false);
-			m_notificationShineSequence.Complete();
-			m_notificationShineSequence.Kill();
-			m_notificationShineImage.color = new Color(1f, 1f, 1f, 0f);
+			if (m_notificationImage != null)
+			{
+				m_notificationImage.gameObject.SetActive(false);
+			}
+			if (m_notificationShineSequence != null)
+			{
+				m_notificationShineSequence.Complete();
+				m_notificationShineSequence.Kill();
+				m_notificationShineSequence = null;
+			}
+			if (m_notificationShineImage != null)
+			{
+				m_notificationShineImage.color = new Color(1f, 1f, 1f, 0f);
+			}
 		}
 
 		private int GetCurrencyAmount()
 		{
+			if (ApplicationManager.datas == null)
+			{
+				return 0;
+			}
 			switch (m_currencyType)
 			{
 			case CurrencyType.Coins:
@@ -238,6 +292,85 @@ namespace Game.UI
 				return string.Format(ScriptLocalization.bounce_upgrade_tooltip, num);
 			default:
 				return string.Format(ScriptLocalization.bounce_upgrade_tooltip, num);
+			}
+		}
+
+		private bool IsAttributeUpgrade()
+		{
+			return m_upgradeType == UpgradeType.Strength
+				|| m_upgradeType == UpgradeType.Speed
+				|| m_upgradeType == UpgradeType.Bounce;
+		}
+
+		private string GetUpgradeAttributeName()
+		{
+			switch (m_upgradeType)
+			{
+			case UpgradeType.Strength:
+				return "力量";
+			case UpgradeType.Speed:
+				return "速度";
+			case UpgradeType.Bounce:
+				return "弹跳";
+			default:
+				return "属性";
+			}
+		}
+
+		private void TryRewardedUpgrade()
+		{
+			if (m_watchingRewarded || !IsAttributeUpgrade())
+			{
+				return;
+			}
+			if (!ApplicationManager.canWatchRewardedVideo)
+			{
+				Toast.ShowToast("当前无法播放激励视频", ToastLength.LENGTH_SHORT);
+				return;
+			}
+			MainSceneManager sceneManager = ApplicationManager.currentSceneManager as MainSceneManager;
+			if (sceneManager == null)
+			{
+				return;
+			}
+			m_watchingRewarded = true;
+			sceneManager.ShowRewarded(OnRewardedUpgradeEnd, false);
+		}
+
+		private void OnRewardedUpgradeEnd(RewardedVideoEvent adEvent)
+		{
+			switch (adEvent)
+			{
+			case RewardedVideoEvent.Opened:
+				break;
+			case RewardedVideoEvent.Closed:
+			case RewardedVideoEvent.Failed:
+				m_watchingRewarded = false;
+				break;
+			case RewardedVideoEvent.Rewarded:
+				m_watchingRewarded = false;
+				ApplyFreeUpgrade();
+				Toast.ShowToast("激励视频升级" + GetUpgradeAttributeName(), ToastLength.LENGTH_SHORT);
+				break;
+			}
+		}
+
+		private void ApplyFreeUpgrade()
+		{
+			level++;
+			ApplicationManager.datas.SetUpgradeLevel(m_upgradeType, level);
+			cost = ApplicationManager.config.game.GetUpgradePrice(level);
+			m_progression.text = GetProgressionText();
+			ApplicationManager.SaveGameDatas();
+			SetState();
+			if (onPurchase != null)
+			{
+				onPurchase();
+			}
+			MainSceneManager sceneManager = ApplicationManager.currentSceneManager as MainSceneManager;
+			if (sceneManager != null)
+			{
+				sceneManager.UpdateCurrencies();
 			}
 		}
 	}

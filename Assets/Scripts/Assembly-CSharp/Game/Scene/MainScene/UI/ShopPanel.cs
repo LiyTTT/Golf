@@ -91,12 +91,88 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnBuyIAP(GameAssets.IAPAsset.Id IAPProductId)
 		{
-			UIManager.sceneManager.ClaimDiamondsByRewarded();
+			// 不再打开内购，改为 HUD + 激励视频发放对应商品
+			int diamondsBefore = ApplicationManager.datas.diamonds;
+			UIManager.sceneManager.ShowRewardedClaim(
+				GetIapTitle(IAPProductId),
+				GetIapContent(IAPProductId),
+				delegate
+				{
+					GrantIapReward(IAPProductId);
+					UpdateDiamonds();
+					UpdateCoins();
+					if (ApplicationManager.datas.diamonds > diamondsBefore)
+					{
+						m_gemParticles.Play();
+						m_explosionParticles.Play();
+						UISounds.PlayCoinGainSound();
+					}
+					UIManager.sceneManager.UpdateBall();
+					UIManager.sceneManager.UpdateGolfer();
+				},
+				"奖励已发放");
+		}
+
+		private static string GetIapTitle(GameAssets.IAPAsset.Id productId)
+		{
+			switch (productId)
+			{
+			case GameAssets.IAPAsset.Id.WeeklyVIP:
+			case GameAssets.IAPAsset.Id.MonthlyVIP:
+			case GameAssets.IAPAsset.Id.yearlyVIP:
+				return "免费试用 VIP";
+			default:
+				return "获取钻石";
+			}
+		}
+
+		private static string GetIapContent(GameAssets.IAPAsset.Id productId)
+		{
+			switch (productId)
+			{
+			case GameAssets.IAPAsset.Id.HandfullOfGems:
+				return "观看激励视频获取 " + ApplicationManager.config.game.iap.handfullOfGemsAmount + " 钻石";
+			case GameAssets.IAPAsset.Id.BagOfGems:
+				return "观看激励视频获取 " + ApplicationManager.config.game.iap.pileOfGems + " 钻石";
+			case GameAssets.IAPAsset.Id.CupOfGems:
+				return "观看激励视频获取 " + ApplicationManager.config.game.iap.cupOfGemsAmount + " 钻石";
+			case GameAssets.IAPAsset.Id.ChestOfGems:
+				return "观看激励视频获取 " + ApplicationManager.config.game.iap.chestOfGemsAmount + " 钻石";
+			case GameAssets.IAPAsset.Id.WeeklyVIP:
+			case GameAssets.IAPAsset.Id.MonthlyVIP:
+			case GameAssets.IAPAsset.Id.yearlyVIP:
+				return "观看激励视频可解锁全部 VIP 内容";
+			default:
+				return "观看激励视频获取奖励";
+			}
+		}
+
+		private static void GrantIapReward(GameAssets.IAPAsset.Id productId)
+		{
+			switch (productId)
+			{
+			case GameAssets.IAPAsset.Id.HandfullOfGems:
+				ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.handfullOfGemsAmount;
+				break;
+			case GameAssets.IAPAsset.Id.BagOfGems:
+				ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.pileOfGems;
+				break;
+			case GameAssets.IAPAsset.Id.CupOfGems:
+				ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.cupOfGemsAmount;
+				break;
+			case GameAssets.IAPAsset.Id.ChestOfGems:
+				ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.chestOfGemsAmount;
+				break;
+			case GameAssets.IAPAsset.Id.WeeklyVIP:
+			case GameAssets.IAPAsset.Id.MonthlyVIP:
+			case GameAssets.IAPAsset.Id.yearlyVIP:
+				ApplicationManager.GrantVipFromRewarded();
+				break;
+			}
 		}
 
 		private void OnDiamondsRewarded()
 		{
-			ApplicationManager.datas.diamonds += 500;
 			UpdateDiamonds();
 			m_gemParticles.Play();
 			m_explosionParticles.Play();

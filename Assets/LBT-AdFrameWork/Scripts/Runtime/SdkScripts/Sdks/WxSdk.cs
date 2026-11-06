@@ -119,18 +119,8 @@ namespace LBT.AdFrame {
 		}
 
 		public override void ShowNativeAd(NativeType _nativeType) {
+			// 微信原生入口统一走插屏
 			ShowInsertAd();
-			if (string.IsNullOrEmpty(curNativeId)) return;
-
-			if (_isNativeShow) {
-				// 隐藏广告
-				_nativeAd.Hide();
-			}
-			else {
-				// 展示广告
-				_nativeAd.Show();
-				_isNativeShow = true;
-			}
 		}
 
 		// 销毁广告
@@ -146,6 +136,13 @@ namespace LBT.AdFrame {
 		#region 插屏广告
 		public void CreateInterstitialAd() {
 			base.ShowInsertAd();
+			if (string.IsNullOrEmpty(curInsertId)) {
+				Debug.LogWarning("[WxSdk] InsertId 为空，无法创建插屏");
+				return;
+			}
+			if (_interstitialAd != null) {
+				return;
+			}
 			// 创建插屏广告
 			_interstitialAd = WX.CreateInterstitialAd(
 				new WXCreateInterstitialAdParam() {
@@ -153,6 +150,10 @@ namespace LBT.AdFrame {
 					adUnitId = curInsertId
 				}
 			);
+			if (_interstitialAd == null) {
+				Debug.LogWarning("[WxSdk] CreateInterstitialAd 返回 null");
+				return;
+			}
 
 			_interstitialAd.OnLoad(
 				(res) => {
@@ -173,8 +174,33 @@ namespace LBT.AdFrame {
 
 		public override void ShowInsertAd() {
 			base.ShowInsertAd();
-			if (string.IsNullOrEmpty(curInsertId)) return;
-			_interstitialAd.Show();
+#if UNITY_EDITOR
+			Debug.Log("[WxSdk] 编辑器跳过插屏 Show");
+			return;
+#endif
+			if (string.IsNullOrEmpty(curInsertId)) {
+				Debug.LogWarning("[WxSdk] ShowInsertAd: InsertId 为空");
+				return;
+			}
+			// InitSDK 异步未完成时实例可能尚未创建，按需补建
+			if (_interstitialAd == null) {
+				Debug.Log("[WxSdk] 插屏未创建，尝试懒创建后展示");
+				CreateInterstitialAd();
+			}
+			if (_interstitialAd == null) {
+				Debug.LogWarning("[WxSdk] ShowInsertAd: _interstitialAd 仍为 null，跳过");
+				return;
+			}
+			_interstitialAd.Show(
+				(res) => {
+					Debug.Log("InterstitialAd Show success");
+				},
+				(res) => {
+					Debug.LogWarning("InterstitialAd Show fail: " + JsonUtility.ToJson(res));
+					// 展示失败时重新加载，便于下次再试
+					_interstitialAd.Load();
+				}
+			);
 		}
 
 		// 销毁广告
@@ -195,6 +221,10 @@ namespace LBT.AdFrame {
 #if UNITY_EDITOR
 			return;
 #endif
+			if (_rewardedVideoAd != null) {
+				_rewardedVideoAd.Load();
+				return;
+			}
 			// 创建激励视频广告组件
 			_rewardedVideoAd = WX.CreateRewardedVideoAd(
 				new WXCreateRewardedVideoAdParam() {
@@ -202,6 +232,10 @@ namespace LBT.AdFrame {
 					adUnitId = RewardVideoId
 				}
 			);
+			if (_rewardedVideoAd == null) {
+				Debug.LogWarning("[WxSdk] CreateRewardedVideoAd 返回 null");
+				return;
+			}
 
 			_rewardedVideoAd.OnLoad(
 				(res) => {
@@ -211,7 +245,8 @@ namespace LBT.AdFrame {
 			);
 			_rewardedVideoAd.OnError(
 				(res) => {
-					Debug.Log("RewardedVideoAd onError Result:" + JsonUtility.ToJson(res));
+					_isRewardLoaded = false;
+					Debug.LogWarning("RewardedVideoAd onError Result:" + JsonUtility.ToJson(res));
 				}
 			);
 			_rewardedVideoAd.Load();
@@ -230,29 +265,71 @@ namespace LBT.AdFrame {
 #endif
 
 #if UNITY_WEBGL && WEB_WEIXIN
-
-			if (!_isRewardLoaded) {
-				_rewardedVideoAd.Load();
+			if (_rewardedVideoAd == null) {
+				CreateVideoAd();
+			}
+			if (_rewardedVideoAd == null) {
+				Debug.LogWarning("[WxSdk] 激励视频实例为空");
+				AdMgr.InvokeOnRewardError();
 				HUDMgr.ShowHUD(new HUDMessage("提示", "暂无广告，请稍后重试！"));
 				return;
 			}
-			_rewardedVideoAd.OffClose(rewardAction);
+
+			if (!_isRewardLoaded) {
+				_rewardedVideoAd.Load();
+				// 必须通知上层结束本次请求，否则 s_rewardInFlight 卡住导致第二次调不起
+				AdMgr.InvokeOnRewardError();
+				HUDMgr.ShowHUD(new HUDMessage("提示", "暂无广告，请稍后重试！"));
+				return;
+			}
+
+			if (rewardAction != null) {
+				_rewardedVideoAd.OffClose(rewardAction);
+			}
 
 			rewardAction = (res) => {
 				Debug.Log("RewardedVideoAd onClose Result:" + JsonUtility.ToJson(res));
-
-				if (res.isEnded) {
-					_rewardSuccess?.Invoke();
-				}
-				// else {
-				//     _rewardFailed?.Invoke();
-				// }
 				_isRewardLoaded = false;
-				_rewardedVideoAd.Load();
+				try {
+					_rewardedVideoAd.Load();
+				}
+				catch (Exception e) {
+					Debug.LogWarning("[WxSdk] 激励视频重新 Load 失败: " + e.Message);
+				}
+
+				if (res != null && res.isEnded) {
+					Debug.Log("激励视频看完，发放奖励");
+					AdMgr.InvokeOnRewardFinish();
+					_rewardSuccess?.Invoke();
+					// AdsManager 主要靠 success/Close 清 s_rewardInFlight；再补 Close 防只监听事件的路径
+					AdMgr.InvokeOnRewardClose();
+				}
+				else {
+					// 未看完关闭：必须通知 Close，否则第二次无法调起激励视频
+					Debug.Log("激励视频未看完关闭，不发放奖励");
+					AdMgr.InvokeOnRewardClose();
+				}
 			};
 
 			_rewardedVideoAd.OnClose(rewardAction);
-			_rewardedVideoAd.Show();
+			AdMgr.InvokeOnRewardShow();
+			_rewardedVideoAd.Show(
+				(ok) => {
+					Debug.Log("RewardedVideoAd Show success");
+				},
+				(err) => {
+					Debug.LogWarning("RewardedVideoAd Show fail: " + JsonUtility.ToJson(err));
+					_isRewardLoaded = false;
+					try {
+						_rewardedVideoAd.Load();
+					}
+					catch (Exception e) {
+						Debug.LogWarning("[WxSdk] Show fail 后 Load 失败: " + e.Message);
+					}
+					AdMgr.InvokeOnRewardError();
+					HUDMgr.ShowHUD(new HUDMessage("提示", "广告播放失败，请稍后重试！"));
+				}
+			);
 #endif
 		}
 
@@ -282,15 +359,54 @@ namespace LBT.AdFrame {
 		public void CheckCommonUse() {
 		}
 
-		public void AddShortcut() {
-		}
-
-		public void CheckShortcut() {
-		}
-
 		public void GetSystemInfo() {
 		}
 #endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+		[System.Runtime.InteropServices.DllImport("__Internal")]
+		private static extern void WxAddShortcut();
+
+		[System.Runtime.InteropServices.DllImport("__Internal")]
+		private static extern int WxCheckShortcut();
+#endif
+
+		public override void AddShortcut() {
+			Debug.Log("[WxSdk] AddShortcut");
+#if UNITY_EDITOR
+			Toast.ShowToast("编辑器模式：添加到桌面", ToastLength.LENGTH_SHORT);
+			return;
+#endif
+#if UNITY_WEBGL && WEB_WEIXIN && !UNITY_EDITOR
+			try {
+				WxAddShortcut();
+			}
+			catch (Exception e) {
+				Debug.LogWarning("[WxSdk] AddShortcut 异常: " + e.Message);
+				Toast.ShowToast("请从右上角菜单添加到桌面", ToastLength.LENGTH_LONG);
+			}
+#endif
+		}
+
+		public override void CheckShortcut(Action<bool> onResult = null) {
+			Debug.Log("[WxSdk] CheckShortcut");
+#if UNITY_EDITOR
+			onResult?.Invoke(false);
+			return;
+#endif
+#if UNITY_WEBGL && WEB_WEIXIN && !UNITY_EDITOR
+			bool exist = false;
+			try {
+				exist = WxCheckShortcut() == 1;
+			}
+			catch (Exception e) {
+				Debug.LogWarning("[WxSdk] CheckShortcut 异常: " + e.Message);
+			}
+			onResult?.Invoke(exist);
+#else
+			onResult?.Invoke(false);
+#endif
+		}
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         // 在类的开头添加这行代码来声明外部JavaScript方法

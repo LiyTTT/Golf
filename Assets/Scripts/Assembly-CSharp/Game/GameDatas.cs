@@ -260,11 +260,32 @@ namespace Game
 
 			public static void LoadCloudDatas(Action<SavedDatas> callback)
 			{
-				callback(null);
+#if UNITY_EDITOR || WEB_TT || WEB_WEIXIN
+				// Editor / 抖音 / 微信：登录服务器后拉取云存档
+				Game.Net.MiniGameAccountService.Instance.LoginAndFetchSave(delegate(SavedDatas cloud)
+				{
+					if (callback != null)
+					{
+						callback(cloud);
+					}
+				});
+#else
+				if (callback != null)
+				{
+					callback(null);
+				}
+#endif
 			}
 
 			public static void SaveCloudDatas(SavedDatas data)
 			{
+#if UNITY_EDITOR || WEB_TT || WEB_WEIXIN
+				if (data == null)
+				{
+					return;
+				}
+				Game.Net.MiniGameAccountService.Instance.UploadSave(data);
+#endif
 			}
 		}
 
@@ -967,15 +988,25 @@ namespace Game
 
 		private void OnCloudDatasLoaded(SavedDatas savedDatas)
 		{
-			m_savedDatas = savedDatas;
-			if (m_savedDatas == null)
+			if (savedDatas != null)
 			{
-				m_savedDatas = SavedDatas.LoadDatas();
+				// 服务器有档：覆盖本地并落盘
+				m_savedDatas = savedDatas;
+				SavedDatas.SaveDatas(m_savedDatas);
+				UnityEngine.Debug.Log("[GameDatas] 已应用服务器存档");
 			}
 			else
 			{
-				SavedDatas.SaveDatas(m_savedDatas);
+				// 无云档：读本地；若已登录则把本地档上传作为首存
+				m_savedDatas = SavedDatas.LoadDatas();
+#if UNITY_EDITOR || WEB_TT || WEB_WEIXIN
+				if (Game.Net.MiniGameAccountService.IsLoggedIn)
+				{
+					Game.Net.MiniGameAccountService.Instance.UploadSave(m_savedDatas, true);
+				}
+#endif
 			}
+			dirty = false;
 			if (onLoadComplete__BackingField != null)
 			{
 				onLoadComplete__BackingField();
@@ -991,6 +1022,13 @@ namespace Game
 				m_playerPrefDatas.SaveDatas();
 				dirty = false;
 			}
+		}
+
+		/// <summary>强制本地+云端立即保存（忽略 dirty）。</summary>
+		public void ForceSaveDatas()
+		{
+			dirty = true;
+			SaveDatas();
 		}
 	}
 }

@@ -49,14 +49,42 @@ namespace LBT.AdFrame {
 			if (LoginSuccess) return;
 		}
 		public void TTLogin(Action<int> loginCallBack) {
+			TTLoginForServer((success, code) => {
+				if (success) {
+					loginCallBack?.Invoke(1);
+				}
+				else {
+					Toast.MakeToast(new ToastObj() { text = "当前游戏暂未登录可能会影响到某些功能", pos = ToastPos.CENTER });
+					loginCallBack?.Invoke(0);
+				}
+			});
+		}
+
+		/// <summary>
+		/// 抖音登录并回传 code，供服务器 MiniGame/login 换 openid。
+		/// </summary>
+		public void TTLoginForServer(Action<bool, string> loginCallBack) {
+#if UNITY_EDITOR
+			// Editor 无真实抖音 code，传空给服务器
+			Debug.Log("[TTSdk] Editor 联调，code 传空");
+			loginCallBack?.Invoke(true, string.Empty);
+			return;
+#endif
+#if UNITY_WEBGL && WEB_TT
 			TTAccount.OnLoginSuccessCallback loginSuccessCallback = (string code, string msg, bool isLogin) => {
-				loginCallBack(1);
+				Debug.Log("[TTSdk] Login success isLogin=" + isLogin + " codeLen=" + (code != null ? code.Length : 0));
+				LoginSuccess = true;
+				loginCallBack?.Invoke(true, code);
 			};
 			TTAccount.OnLoginFailedCallback loginFailedCallback = (string errmsg) => {
+				Debug.LogWarning("[TTSdk] Login fail: " + errmsg);
 				Toast.MakeToast(new ToastObj() { text = "当前游戏暂未登录可能会影响到某些功能", pos = ToastPos.CENTER });
+				loginCallBack?.Invoke(false, null);
 			};
 			TT.Login(loginSuccessCallback, loginFailedCallback);
-
+#else
+			loginCallBack?.Invoke(false, null);
+#endif
 		}
 
 		#region Banner广告
@@ -217,14 +245,31 @@ namespace LBT.AdFrame {
 			Debug.Log("调用TT.CheckCommonUse");
 		}
 
-		public void AddShortcut() {
+		public override void AddShortcut() {
 			Debug.Log("调用TT.AddShortcut");
-			TT.AddShortcut((bool install) => { Debug.Log("调用S.AddShortcut结果" + install); });
+#if UNITY_EDITOR
+			Toast.ShowToast("编辑器模式：添加到桌面", ToastLength.LENGTH_SHORT);
+			return;
+#endif
+#if UNITY_WEBGL && WEB_TT
+			TT.AddShortcut((bool install) => { Debug.Log("调用TT.AddShortcut结果" + install); });
+#endif
 		}
 
-		public void CheckShortcut() {
+		public override void CheckShortcut(Action<bool> onResult = null) {
 			Debug.Log("调用TT.CheckShortcut");
-			TT.CheckShortcut((bool install) => { Debug.Log("调用当前桌面是否添加icon结果" + install); });
+#if UNITY_EDITOR
+			onResult?.Invoke(false);
+			return;
+#endif
+#if UNITY_WEBGL && WEB_TT
+			TT.CheckShortcut((bool install) => {
+				Debug.Log("调用当前桌面是否添加icon结果" + install);
+				onResult?.Invoke(install);
+			});
+#else
+			onResult?.Invoke(false);
+#endif
 		}
 
 		public void GetSystemInfo() {

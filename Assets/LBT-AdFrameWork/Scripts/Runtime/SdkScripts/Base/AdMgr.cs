@@ -30,7 +30,7 @@ namespace LBT.AdFrame {
 		public static PackType CurPackType = PackType.正常包;
 		public Platform Platform = Platform.VivoApk;
 		private SelectedDatesScriptObject selectedDatesSO;
-		public static float LoopNativeTime = 30f;
+		public static float LoopNativeTime = 75f;
 		public static float LoopBannerTime = 30f;
 		public static Action OnLoginSuccess;
 		public static Action OnLoginFail;
@@ -304,7 +304,7 @@ namespace LBT.AdFrame {
 
 		private static bool hasEyeTip = false;
 		public void LoopNative() {
-#if WEB_TT || WEB_WEIXIN// 不支持LoopNative的平台
+#if WEB_WEIXIN // 微信仍不支持 LoopNative；抖音 WEB_TT 已开启
 			return;
 #endif
 			if (!hasEyeTip && Time.time > 3 * 60) {
@@ -414,6 +414,7 @@ namespace LBT.AdFrame {
 		}
 		public void ShowInsert() {
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Insert)) {
+				Debug.Log($"{Const.AdFrameName} ShowInsert 被限制策略拦截，跳过展示");
 				return;
 			}
 			if (CurLimit != null) {
@@ -481,6 +482,24 @@ namespace LBT.AdFrame {
 				return CurLimit.CanShowSlot(slot);
 			}
 			return false;
+		}
+
+		/// <summary>添加桌面快捷方式。</summary>
+		public void AddShortcut() {
+			if (CurSdk == null) {
+				Debug.LogWarning($"{Const.AdFrameName} AddShortcut: CurSdk 为空");
+				return;
+			}
+			CurSdk.AddShortcut();
+		}
+
+		/// <summary>检查是否已添加桌面。</summary>
+		public void CheckShortcut(Action<bool> onResult = null) {
+			if (CurSdk == null) {
+				onResult?.Invoke(false);
+				return;
+			}
+			CurSdk.CheckShortcut(onResult);
 		}
 	}
 }
