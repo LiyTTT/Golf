@@ -56,7 +56,7 @@ namespace Game
 				// 弹窗出现时播插屏（原生）
 				AdsManager.ShowNative(NativeType.Other);
 
-				HUDMessage message = new HUDMessage("添加桌面", "方便你快速找到游戏，是否添加桌面")
+				HUDMessage message = new HUDMessage("添加桌面", "添加桌面后能方便快速游玩此游戏并能防止游戏进度丢失")
 				{
 					BtnShow = true,
 					MiddleBtnShow = false,

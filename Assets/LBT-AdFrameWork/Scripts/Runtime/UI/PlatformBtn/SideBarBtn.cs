@@ -32,12 +32,20 @@ public class SideBarBtn : MonoBehaviour {
 			btn.onClick.AddListener(ShowSiderBar);
 		}
 
-		SidebarWnd.OnSidebarReward += this.CheckScene;
+		SidebarWnd.OnSidebarReward += OnSidebarRewardClaimed;
 
 		this.CheckScene();
 	}
 	private void OnDestroy() {
-		SidebarWnd.OnSidebarReward -= this.CheckScene;
+		SidebarWnd.OnSidebarReward -= OnSidebarRewardClaimed;
+	}
+
+	/// <summary>侧边栏完成后领取：标记已领并隐藏入口（具体发奖由游戏侧监听 OnSidebarReward）。</summary>
+	private void OnSidebarRewardClaimed() {
+		PlayerPrefs.SetInt(siderBarString, 1);
+		PlayerPrefs.Save();
+		gameObject.SetActive(false);
+		Debug.Log("[SideBarBtn] 侧边栏奖励已领取，隐藏入口");
 	}
 
 	public void CheckScene() {

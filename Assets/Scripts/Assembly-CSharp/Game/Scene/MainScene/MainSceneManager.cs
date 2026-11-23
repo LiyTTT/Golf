@@ -85,11 +85,16 @@ namespace Game.Scene.MainScene
 			UI.GetPanel<ClubHousePanel>().Init();
 			UI.GetPopup<CharacterUnlockPopup>().Init();
 			SetSceneReady();
+			// 侧边栏 / 订阅有奖完成后发 50 钻石
+			SidebarWnd.OnSidebarReward += OnSidebarReward;
+			FeedSubWnd.FeedSubWndCallBack += OnFeedSubReward;
 			// Auto VIP/subscription popup disabled (IAP stub / not needed for local play).
 		}
 
 		public override void OnQuit()
 		{
+			SidebarWnd.OnSidebarReward -= OnSidebarReward;
+			FeedSubWnd.FeedSubWndCallBack -= OnFeedSubReward;
 			GameManager gameManager = m_gameManager;
 			gameManager.onGameOver = (Action)Delegate.Remove(gameManager.onGameOver, new Action(OnGameOver));
 			GameManager gameManager2 = m_gameManager;
@@ -341,6 +346,34 @@ namespace Game.Scene.MainScene
 		{
 			m_mainPanel.CoinPurchase();
 			m_mainPanel.DiamondPurchase();
+		}
+
+		private const int SidebarRewardDiamonds = 50;
+
+		private const int FeedSubRewardDiamonds = 50;
+
+		/// <summary>抖音/B站侧边栏引导完成领取：发放 50 钻石。</summary>
+		private void OnSidebarReward()
+		{
+			ApplicationManager.datas.diamonds += SidebarRewardDiamonds;
+			ApplicationManager.SaveGameDatas();
+			UpdateCurrencies();
+			Toast.ShowToast("侧边栏奖励：+" + SidebarRewardDiamonds + " 钻石", ToastLength.LENGTH_SHORT);
+			Debug.Log("[MainSceneManager] 侧边栏奖励 +" + SidebarRewardDiamonds + " 钻石");
+		}
+
+		/// <summary>订阅有奖（FeedSubWnd）领取：发放 50 钻石。</summary>
+		private void OnFeedSubReward(int resCode)
+		{
+			if (resCode != 1)
+			{
+				return;
+			}
+			ApplicationManager.datas.diamonds += FeedSubRewardDiamonds;
+			ApplicationManager.SaveGameDatas();
+			UpdateCurrencies();
+			Toast.ShowToast("订阅奖励：+" + FeedSubRewardDiamonds + " 钻石", ToastLength.LENGTH_SHORT);
+			Debug.Log("[MainSceneManager] 订阅有奖 +" + FeedSubRewardDiamonds + " 钻石");
 		}
 
 		public void ResetFreeGift()

@@ -45,11 +45,11 @@ public class FeedSubBtn : MonoBehaviour {
 	public void CheckCallBack(int _resCode) {
 		switch (_resCode) {
 			case 1:
+				PlayerPrefs.SetInt(feedSubKey, 1);
+				PlayerPrefs.Save();
 				gameObject.SetActive(false);
-				Toast.MakeToast(new ToastObj() {
-					text = "游戏订阅成功, 奖励发放",
-					pos = ToastPos.CENTER,
-				});
+				// 具体发钻由游戏侧 MainSceneManager 监听 FeedSubWndCallBack 处理
+				UnityEngine.Debug.Log("[FeedSubBtn] 订阅有奖已领取，隐藏入口");
 				break;
 			case 0:
 				break;
