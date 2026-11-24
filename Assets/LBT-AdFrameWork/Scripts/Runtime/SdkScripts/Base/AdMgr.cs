@@ -106,9 +106,12 @@ namespace LBT.AdFrame {
 				selectedDatesSO = Resources.Load<SelectedDatesScriptObject>("特殊屏蔽SO");
 			}
 			GetParamData();
-			// 工厂创建SDK实例
-			// CurSdk = AdSdkFactory.CreateAdSdk(Platform);
-			switch (Platform) {
+			Platform sdkPlatform = Platform;
+#if UNITY_EDITOR && !UNITY_WEBGL
+			// 渠道登录实现需要对应的构建目标，桌面预览走现有 EditorSdk。
+			sdkPlatform = Platform.Editor;
+#endif
+			switch (sdkPlatform) {
 				case Platform.VivoRpk:
 					CurSdk = gameObject.AddComponent<VivoRpkSdk>();
 					break;

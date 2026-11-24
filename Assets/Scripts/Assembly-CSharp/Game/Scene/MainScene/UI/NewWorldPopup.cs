@@ -19,6 +19,8 @@ namespace Game.Scene.MainScene.UI
 		[SerializeField]
 		private PushButton m_closeAnimButton;
 
+		private bool m_isClosing;
+
 		private void Start()
 		{
 			m_closeAnimButton.onClick += OnCloseClick;
@@ -32,6 +34,8 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnEnable()
 		{
+			m_isClosing = false;
+			m_closeAnimButton.isInteractable = true;
 			m_panelContainer.localScale = Vector3.zero;
 			m_panelContainer.DOScale(Vector3.one, 0.4f).SetEase(Ease.OutBack);
 			m_sunBurst.localScale = Vector3.zero;
@@ -44,8 +48,29 @@ namespace Game.Scene.MainScene.UI
 			base.OnEnable();
 		}
 
+		protected override void OnDisable()
+		{
+			m_panelContainer.DOKill();
+			m_sunBurst.DOKill();
+			m_sunBurst.localRotation = Quaternion.identity;
+			base.OnDisable();
+		}
+
+		public override bool IsClosable()
+		{
+			return !m_isClosing;
+		}
+
 		private void OnCloseClick()
 		{
+			if (m_isClosing)
+			{
+				return;
+			}
+			m_isClosing = true;
+			m_closeAnimButton.isInteractable = false;
+			m_panelContainer.DOKill();
+			m_sunBurst.DOKill();
 			m_panelContainer.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InSine).OnComplete(Close);
 			m_sunBurst.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InSine);
 		}

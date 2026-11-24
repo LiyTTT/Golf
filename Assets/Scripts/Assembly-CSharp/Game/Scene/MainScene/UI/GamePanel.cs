@@ -73,6 +73,12 @@ namespace Game.Scene.MainScene.UI
 		private PushButton m_giveUpButton;
 
 		[SerializeField]
+		private GameObject m_portraitRetryOverlay;
+
+		[SerializeField]
+		private Text m_portraitRetryMessage;
+
+		[SerializeField]
 		private float m_giveUpTime = 3f;
 
 		[Header("Tuto")]
@@ -86,7 +92,11 @@ namespace Game.Scene.MainScene.UI
 
 		private Coroutine m_tutoThumbCoroutine;
 
-		private bool m_rewardedVideoRewarded;
+		private bool m_waitingForRetryAd;
+
+		private bool m_retryOffered;
+
+		private Coroutine m_showGiveUpCoroutine;
 
 		private new MainSceneUIManager UIManager
 		{
@@ -104,8 +114,9 @@ namespace Game.Scene.MainScene.UI
 			m_albatrosImageBaseScale = m_albatrosImage.rectTransform.localScale;
 			m_sunBurstImageBaseScale = m_sunBurstImage.rectTransform.localScale;
 			holeSequence = DOTween.Sequence();
-			m_giveUpButton.gameObject.SetActive(false);
-			m_oneMoreChanceButton.gameObject.SetActive(false);
+			m_giveUpButton.onClick += StopGame;
+			m_oneMoreChanceButton.onClick += WatchVideo;
+			HideRetryOptions();
 			m_tutoThumbMovement = m_greenTutoThumb.gameObject.GetComponent<TutoThumbMovement>();
 		}
 
@@ -123,21 +134,20 @@ namespace Game.Scene.MainScene.UI
 			m_sunBurstImage.transform.rotation = Quaternion.identity;
 			m_greenTutoThumb.color = new Color(1f, 1f, 1f, 0f);
 			m_greenTutoThumb.gameObject.SetActive(false);
-			m_giveUpButton.onClick += StopGame;
-			m_giveUpButton.gameObject.SetActive(false);
 		}
 
 		protected override void OnDisable()
 		{
-			m_giveUpButton.gameObject.SetActive(false);
-			m_oneMoreChanceButton.gameObject.SetActive(false);
-			m_oneMoreChanceButton.onClick -= WatchVideo;
+			m_waitingForRetryAd = false;
+			HideRetryOptions();
 			m_shotArea.onPress.RemoveListener(FadeTuto);
 			base.OnDisable();
 		}
 
 		protected override void OnDestroy()
 		{
+			m_giveUpButton.onClick -= StopGame;
+			m_oneMoreChanceButton.onClick -= WatchVideo;
 			base.OnDestroy();
 		}
 
@@ -180,85 +190,135 @@ namespace Game.Scene.MainScene.UI
 
 		public void OnOtherGreenLanding()
 		{
-			m_giveUpButton.gameObject.SetActive(true);
-			m_oneMoreChanceButton.gameObject.SetActive(true);
-			m_giveUpButton.Hide(0f);
-			m_oneMoreChanceButton.Hide(0f);
-			if (ApplicationManager.canWatchRewardedVideo)
+			if (!m_retryOffered)
 			{
+				ShowRetryOptions(m_giveUpTime);
+			}
+		}
+
+		private void ShowRetryOptions(float giveUpDelay)
+		{
+			m_retryOffered = true;
+			bool canRetry = ApplicationManager.canWatchRewardedVideo;
+			if (m_portraitRetryOverlay != null)
+			{
+				m_portraitRetryMessage.text = canRetry ? "观看视频，回到果岭起点再推一杆。" : "本次推杆结束，可以继续结算。";
+				m_portraitRetryOverlay.SetActive(true);
+			}
+			m_giveUpButton.gameObject.SetActive(true);
+			m_oneMoreChanceButton.gameObject.SetActive(canRetry);
+			m_giveUpButton.Hide(0f);
+			if (canRetry)
+			{
+				m_oneMoreChanceButton.Hide(0f);
 				m_oneMoreChanceButton.Show(0.5f);
-				StartCoroutine(ShowButton(m_giveUpButton, m_giveUpTime, 0.5f));
-				m_oneMoreChanceButton.isInteractable = true;
-				m_oneMoreChanceButton.onClick += WatchVideo;
+			}
+			if (canRetry && giveUpDelay > 0f)
+			{
+				m_showGiveUpCoroutine = StartCoroutine(ShowGiveUpButton(giveUpDelay));
 			}
 			else
 			{
 				m_giveUpButton.Show(0.5f);
-				m_oneMoreChanceButton.isInteractable = false;
-				m_oneMoreChanceButton.Hide(0f);
 			}
 		}
 
 		public void WatchVideo()
 		{
-			StopAllCoroutines();
-			m_oneMoreChanceButton.onClick -= WatchVideo;
-			m_rewardedVideoRewarded = false;
+			if (!m_retryOffered || m_waitingForRetryAd)
+			{
+				return;
+			}
+			CancelGiveUpDelay();
+			if (!ApplicationManager.canWatchRewardedVideo)
+			{
+				ShowRetryOptions(0f);
+				return;
+			}
+			m_waitingForRetryAd = true;
+			m_oneMoreChanceButton.isInteractable = false;
+			m_giveUpButton.isInteractable = false;
 			UIManager.sceneManager.ShowRewarded(OnRewardedVideoEnd);
 		}
 
 		public void OnOneMoreChance()
 		{
-			m_oneMoreChanceButton.Hide(0.2f);
-			m_giveUpButton.Hide(0.2f);
+			HideRetryOptions();
 			UIManager.sceneManager.OneMoreChance();
 		}
 
 		private void StopGame()
 		{
+			if (!m_retryOffered || m_waitingForRetryAd)
+			{
+				return;
+			}
+			HideRetryOptions();
 			UIManager.sceneManager.StopGame();
-			m_giveUpButton.onClick -= StopGame;
+		}
+
+		private void HideRetryOptions()
+		{
+			CancelGiveUpDelay();
+			m_retryOffered = false;
+			m_giveUpButton.gameObject.SetActive(false);
+			m_oneMoreChanceButton.gameObject.SetActive(false);
+			if (m_portraitRetryOverlay != null)
+			{
+				m_portraitRetryOverlay.SetActive(false);
+			}
+		}
+
+		private void CancelGiveUpDelay()
+		{
+			if (m_showGiveUpCoroutine != null)
+			{
+				StopCoroutine(m_showGiveUpCoroutine);
+				m_showGiveUpCoroutine = null;
+			}
+		}
+
+		public override bool OnBackAction()
+		{
+			if (m_portraitRetryOverlay != null && m_retryOffered)
+			{
+				StopGame();
+				return false;
+			}
+			return base.OnBackAction();
 		}
 
 		private void OnRewardedVideoEnd(RewardedVideoEvent adEvent)
 		{
+			if (!m_waitingForRetryAd || !isActiveAndEnabled)
+			{
+				return;
+			}
 			switch (adEvent)
 			{
 			case RewardedVideoEvent.Closed:
-				if (!m_rewardedVideoRewarded)
-				{
-					UIManager.CloseActivePopup(true);
-					OnOtherGreenLanding();
-				}
-				break;
 			case RewardedVideoEvent.Failed:
-				UIManager.CloseActivePopup(true);
-				OnOtherGreenLanding();
+				m_waitingForRetryAd = false;
+				UIManager.ClosePopup<ProcessingPopup>();
+				ShowRetryOptions(0f);
 				break;
 			case RewardedVideoEvent.Rewarded:
-				m_rewardedVideoRewarded = true;
+				m_waitingForRetryAd = false;
 				UIManager.sceneManager.rewardedShown = true;
 				AnalyticsManager.NewDesignEvent("rewarded_shown", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_putt_retry", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_putt_retry");
 				OnOneMoreChance();
-				UIManager.CloseActivePopup(true);
+				UIManager.ClosePopup<ProcessingPopup>();
 				break;
 			}
 		}
 
-		private IEnumerator ShowButton(PushButton button, float waitTime, float fadeTime)
+		private IEnumerator ShowGiveUpButton(float waitTime)
 		{
 			yield return new WaitForSeconds(waitTime);
-			button.Show(fadeTime);
-			yield return false;
-		}
-
-		private IEnumerator HideButton(PushButton button, float waitTime, float fadeTime)
-		{
-			yield return new WaitForSeconds(waitTime);
-			button.Hide(fadeTime);
-			yield return false;
+			m_showGiveUpCoroutine = null;
+			m_giveUpButton.Show(0.5f);
 		}
 
 		private IEnumerator WaitHoleTest()

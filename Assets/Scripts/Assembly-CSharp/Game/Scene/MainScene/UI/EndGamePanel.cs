@@ -54,6 +54,9 @@ namespace Game.Scene.MainScene.UI
 		private RectTransform m_panelContainer;
 
 		[SerializeField]
+		private bool m_usePortraitLayout;
+
+		[SerializeField]
 		private Image m_birdImage;
 
 		[SerializeField]
@@ -111,6 +114,8 @@ namespace Game.Scene.MainScene.UI
 
 		private bool m_rewardedVideoRewarded;
 
+		private bool m_rewardInProgress;
+
 		private new MainSceneUIManager UIManager
 		{
 			get
@@ -139,26 +144,39 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnDestroy()
 		{
-			UIManager.OpenPopup<CharacterUnlockPopup>().onPopupClosed -= OnOtherPopupClosed;
-			UIManager.OpenPopup<NewWorldPopup>().onPopupClosed -= OnOtherPopupClosed;
-			m_collectCoinsButton.onClick += OnCollectCoins;
-			m_collectCoinsRewardButton.onClick += OnCollectRewardedClick;
-			m_jackpotButton.onClick += OnJackpotClick;
+			UIManager.GetPopup<CharacterUnlockPopup>().onPopupClosed -= OnOtherPopupClosed;
+			UIManager.GetPopup<NewWorldPopup>().onPopupClosed -= OnOtherPopupClosed;
+			m_collectCoinsButton.onClick -= OnCollectCoins;
+			m_collectCoinsRewardButton.onClick -= OnCollectRewardedClick;
+			m_jackpotButton.onClick -= OnJackpotClick;
 			base.OnDestroy();
 		}
 
 		protected void Start()
 		{
-			m_endPanelContainerBaseYPosition = m_panelContainer.localPosition.y;
-			m_endPanelContainerScreenYDelta = 0f - m_panelContainer.rect.height;
-			m_panelContainer.localPosition += Vector3.up * m_endPanelContainerScreenYDelta;
+			if (!m_usePortraitLayout)
+			{
+				m_endPanelContainerBaseYPosition = m_panelContainer.localPosition.y;
+				m_endPanelContainerScreenYDelta = -m_panelContainer.rect.height;
+				m_panelContainer.localPosition += Vector3.up * m_endPanelContainerScreenYDelta;
+			}
 			StartCoroutine(TextInit());
 		}
 
 		private void OnEnable()
 		{
 			m_hasCollectCoins = false;
-			Tweener tweener = m_panelContainer.DOLocalMoveY(m_endPanelContainerBaseYPosition, 0.5f).SetEase(Ease.OutBack);
+			m_rewardInProgress = false;
+			Tweener tweener;
+			if (m_usePortraitLayout)
+			{
+				m_panelContainer.anchoredPosition = new Vector2(0f, -m_panelContainer.rect.height);
+				tweener = m_panelContainer.DOAnchorPosY(0f, 0.5f).SetEase(Ease.OutCubic);
+			}
+			else
+			{
+				tweener = m_panelContainer.DOLocalMoveY(m_endPanelContainerBaseYPosition, 0.5f).SetEase(Ease.OutBack);
+			}
 			tweener.onComplete = (TweenCallback)Delegate.Combine(tweener.onComplete, new TweenCallback(PanelAnimationEnd));
 			m_jackpotButtonParticles.Stop();
 			m_topSunBurst.DORotate(Vector3.forward * 6000f, 300f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear).SetLoops(-1);
@@ -182,6 +200,13 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnDisable()
 		{
+			if (m_usePortraitLayout)
+			{
+				m_panelContainer.DOKill();
+				m_multiplierNumberText.transform.DOKill();
+				m_holeMultiplierText.transform.DOKill();
+				m_holeMultiplierText.DOKill();
+			}
 			m_topSunBurst.DOKill();
 			m_topSunBurst.rotation = Quaternion.identity;
 			m_topParticles.Stop();
@@ -213,7 +238,15 @@ namespace Game.Scene.MainScene.UI
 		public float Close()
 		{
 			float num = 0.5f;
-			m_panelContainer.DOLocalMoveY(m_endPanelContainerScreenYDelta, num).SetEase(Ease.InBack);
+			if (m_usePortraitLayout)
+			{
+				m_panelContainer.DOKill();
+				m_panelContainer.DOAnchorPosY(-m_panelContainer.rect.height, num).SetEase(Ease.InCubic);
+			}
+			else
+			{
+				m_panelContainer.DOLocalMoveY(m_endPanelContainerScreenYDelta, num).SetEase(Ease.InBack);
+			}
 			return num;
 		}
 
@@ -332,7 +365,7 @@ namespace Game.Scene.MainScene.UI
 			m_holeMultiplierText.gameObject.SetActive(true);
 			m_holeMultiplierText.color = new Color(0f, 0f, 0f, 0f);
 			m_holeMultiplierText.DOFade(1f, 0.2f).SetEase(Ease.InSine).SetDelay(0.4f);
-			m_holeMultiplierText.rectTransform.localScale = Vector3.one * 20f;
+			m_holeMultiplierText.rectTransform.localScale = Vector3.one * (m_usePortraitLayout ? 1.35f : 20f);
 			m_holeMultiplierText.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.InSine).SetDelay(0.5f)
 				.OnComplete(HoleCoinMultiplier);
 		}
@@ -378,6 +411,12 @@ namespace Game.Scene.MainScene.UI
 			{
 				m_topParticles.Stop();
 				yield return new WaitForSeconds(0.5f);
+				if (m_usePortraitLayout)
+				{
+					m_topParticles.Clear();
+					m_characterUnlockParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+					feedback.ClearCollectCoinFeedback();
+				}
 				UIManager.OpenPopup<NewWorldPopup>();
 			}
 			else
@@ -448,6 +487,11 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnCollectRewardedClick()
 		{
+			if (m_rewardInProgress || !ApplicationManager.canWatchRewardedVideo)
+			{
+				return;
+			}
+			m_rewardInProgress = true;
 			DisableCollectButtons();
 			m_rewardedVideoRewarded = false;
 			UIManager.sceneManager.ShowRewarded(OnCollectVideoEnd);
@@ -462,20 +506,18 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnCollectVideoEnd(RewardedVideoEvent adEvent)
 		{
+			if (!isActiveAndEnabled || !m_rewardInProgress || m_rewardedVideoRewarded)
+			{
+				return;
+			}
 			switch (adEvent)
 			{
 			case RewardedVideoEvent.Closed:
-				if (!m_rewardedVideoRewarded)
-				{
-					m_collectCoinsButton.isInteractable = true;
-					m_collectCoinsRewardButton.isInteractable = true;
-					UIManager.CloseActivePopup(true);
-				}
-				break;
 			case RewardedVideoEvent.Failed:
+				m_rewardInProgress = false;
 				m_collectCoinsButton.isInteractable = true;
-				m_collectCoinsRewardButton.isInteractable = true;
-				UIManager.CloseActivePopup(true);
+				m_collectCoinsRewardButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
+				UIManager.ClosePopup<ProcessingPopup>();
 				break;
 			case RewardedVideoEvent.Rewarded:
 				m_rewardedVideoRewarded = true;
@@ -484,7 +526,7 @@ namespace Game.Scene.MainScene.UI
 				AnalyticsManager.NewDesignEvent("rewarded_triple", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_triple");
 				AnimateRewardMutliplierText("x3", 3);
-				UIManager.CloseActivePopup(true);
+				UIManager.ClosePopup<ProcessingPopup>();
 				break;
 			}
 		}
@@ -493,7 +535,7 @@ namespace Game.Scene.MainScene.UI
 		{
 			m_multiplierNumberText.text = text;
 			m_multiplierNumberText.gameObject.SetActive(true);
-			m_multiplierNumberText.rectTransform.localScale = Vector3.one * 20f;
+			m_multiplierNumberText.rectTransform.localScale = Vector3.one * (m_usePortraitLayout ? 1.35f : 20f);
 			m_multiplierNumberText.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.InSine).OnComplete(() =>
 			{
 				CollectCoinMultiplier(multiplier);
@@ -572,6 +614,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			else
 			{
+				m_rewardInProgress = true;
 				m_jackpotButton.transform.localScale = Vector3.zero;
 				m_jackpotButton.gameObject.SetActive(false);
 				AnimateRewardMutliplierText(string.Format("x{0} !", jackpotMultiplier), jackpotMultiplier);
@@ -594,7 +637,7 @@ namespace Game.Scene.MainScene.UI
 
 		public override bool OnBackAction()
 		{
-			if (!m_hasCollectCoins)
+			if (!m_hasCollectCoins && !m_rewardInProgress)
 			{
 				OnCollectCoins();
 			}

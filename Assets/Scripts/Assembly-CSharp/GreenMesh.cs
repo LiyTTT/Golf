@@ -35,6 +35,8 @@ public class GreenMesh : MonoBehaviour
 	[SerializeField]
 	private Transform m_hole;
 
+	public Transform HoleTransform => m_hole;
+
 	public void Configure(float startAngle, float angle, float endRadius, float amplitude, int waveCount, int holeWavePosition, bool haveStart = false)
 	{
 		this.startAngle = startAngle;

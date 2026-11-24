@@ -39,6 +39,9 @@ namespace Game.Scene.MainScene.UI
 		[SerializeField]
 		private PushButton m_keepGolfer;
 
+		[SerializeField]
+		private Text m_portraitTitle;
+
 		private Dictionary<int, Image> m_characterPreview;
 
 		private int m_characterUnlocked;
@@ -63,6 +66,10 @@ namespace Game.Scene.MainScene.UI
 		public void Init()
 		{
 			m_characterPreview = new Dictionary<int, Image>();
+			if (m_portraitTitle != null)
+			{
+				return;
+			}
 			for (int i = 0; i < ApplicationManager.assets.golfers.Length; i++)
 			{
 				if (ApplicationManager.assets.golfers[i].enabled && !ApplicationManager.datas.IsCharacterUnlocked(i))
@@ -75,7 +82,10 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnEnable()
 		{
+			m_characterUnlocked = -1;
 			m_isAnimationComplete = false;
+			m_chooseGolfer.isInteractable = false;
+			m_keepGolfer.isInteractable = false;
 			base.OnEnable();
 		}
 
@@ -95,6 +105,11 @@ namespace Game.Scene.MainScene.UI
 		{
 			yield return new WaitForEndOfFrame();
 			m_characterUnlocked = golferId;
+			if (m_portraitTitle != null)
+			{
+				RevealPortrait(golferId);
+				yield break;
+			}
 			Image character = null;
 			if (m_characterPreview.TryGetValue(m_characterUnlocked, out character))
 			{
@@ -106,15 +121,47 @@ namespace Game.Scene.MainScene.UI
 			}
 		}
 
+		private void RevealPortrait(int golferId)
+		{
+			if (golferId < 0 || golferId >= ApplicationManager.assets.golfers.Length ||
+				ApplicationManager.assets.golfers[golferId].shopPreview == null)
+			{
+				m_isAnimationComplete = true;
+				m_keepGolfer.isInteractable = true;
+				return;
+			}
+
+			m_portraitTitle.text = ScriptLocalization.new_character;
+			Image preview = Instantiate(m_characterPreviewPrefab, m_characterPreviewContainer);
+			preview.sprite = ApplicationManager.assets.golfers[golferId].shopPreview;
+			preview.material = null;
+			preview.preserveAspect = true;
+			preview.raycastTarget = false;
+			RectTransform previewRect = preview.rectTransform;
+			previewRect.anchorMin = Vector2.zero;
+			previewRect.anchorMax = Vector2.one;
+			previewRect.offsetMin = Vector2.zero;
+			previewRect.offsetMax = Vector2.zero;
+			m_characterPreview.Add(golferId, preview);
+
+			m_characterPreviewContainer.anchoredPosition = new Vector2(m_parentContainer.rect.width * 0.6f, 0f);
+			m_characterPreviewContainer.DOAnchorPosX(0f, 0.75f).SetEase(Ease.OutCubic).OnComplete(SlideAnimationComplete);
+		}
+
 		private void SlideAnimationComplete()
 		{
 			m_isAnimationComplete = true;
+			m_chooseGolfer.isInteractable = true;
+			m_keepGolfer.isInteractable = true;
 			if (ApplicationManager.datas.isVibrationActive)
 			{
 				HapticFeedback.DoHaptic(HapticFeedback.HapticForce.Medium);
 			}
-			m_characterPreview[m_characterUnlocked].material = m_animationMaterial;
-			m_characterPreview[m_characterUnlocked].material.DOFloat(0f, "_EffectAmount", 1f);
+			if (m_portraitTitle == null)
+			{
+				m_characterPreview[m_characterUnlocked].material = m_animationMaterial;
+				m_characterPreview[m_characterUnlocked].material.DOFloat(0f, "_EffectAmount", 1f);
+			}
 			m_unlockedParticles.Play();
 			UISounds.PlayCongratulationSound();
 		}
@@ -137,7 +184,7 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnDisable()
 		{
-			if (m_characterPreview.ContainsKey(m_characterUnlocked))
+			if (m_characterPreview != null && m_characterPreview.ContainsKey(m_characterUnlocked))
 			{
 				UnityEngine.Object.Destroy(m_characterPreview[m_characterUnlocked].gameObject);
 				m_characterPreview.Remove(m_characterUnlocked);

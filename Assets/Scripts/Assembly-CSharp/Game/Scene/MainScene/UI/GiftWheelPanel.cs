@@ -42,6 +42,9 @@ namespace Game.Scene.MainScene.UI
 		private GameObject m_wheelHide;
 
 		[SerializeField]
+		private GameObject m_portraitWheelDisplay;
+
+		[SerializeField]
 		private RectTransform m_giftWheel;
 
 		[SerializeField]
@@ -110,7 +113,10 @@ namespace Game.Scene.MainScene.UI
 			m_openSequence = DOTween.Sequence();
 			m_openSequence.Insert(0f, m_background.DOFade(0f, 0.5f).SetEase(Ease.OutQuint).From());
 			m_openSequence.Insert(0f, m_sunBurst.DOScale(0f, 0.5f).SetEase(Ease.OutBack).From());
-			m_openSequence.Insert(0f, m_closeButtonContainer.DOAnchorPosX(m_closeButtonContainer.localPosition.x + 500f, 0.5f).SetEase(Ease.OutBack).From());
+			if (m_portraitWheelDisplay == null)
+			{
+				m_openSequence.Insert(0f, m_closeButtonContainer.DOAnchorPosX(m_closeButtonContainer.localPosition.x + 500f, 0.5f).SetEase(Ease.OutBack).From());
+			}
 			m_openSequence.Insert(atPosition, m_spinButton.transform.DOScale(0f, 0.5f).SetEase(Ease.OutBack).From());
 			m_openSequence.Insert(atPosition, m_divideTimeButton.transform.DOScale(0f, 0.5f).SetEase(Ease.OutBack).From());
 			m_openSequence.Pause();
@@ -176,7 +182,9 @@ namespace Game.Scene.MainScene.UI
 				m_leftLightsAnim[i].SetBool("Stop", false);
 				m_rightLightsAnim[i].SetBool("Stop", false);
 			}
+			ShowWheelDisplay();
 			m_spinButton.isInteractable = true;
+			m_divideTimeButton.isInteractable = true;
 			m_hasSpin = true;
 			m_closeButton.isInteractable = true;
 			m_openSequence.Restart();
@@ -194,6 +202,12 @@ namespace Game.Scene.MainScene.UI
 				m_collectX2Button.onClick -= CollectX2;
 			}
 			base.OnDestroy();
+		}
+
+		protected override void OnDisable()
+		{
+			m_sunBurst.DOKill();
+			base.OnDisable();
 		}
 
 		private IEnumerator CheckFreeGift()
@@ -227,14 +241,43 @@ namespace Game.Scene.MainScene.UI
 			m_timeRemaining2Text.gameObject.SetActive(false);
 			m_spinButton.gameObject.SetActive(true);
 			m_wheelHide.SetActive(false);
+			if (m_portraitWheelDisplay != null && m_wheelReadyText != null)
+			{
+				m_wheelReadyText.gameObject.SetActive(true);
+			}
+		}
+
+		private void ShowWheelDisplay()
+		{
+			if (m_portraitWheelDisplay == null)
+			{
+				return;
+			}
+			m_endSpinGiftSequence.Pause();
+			m_portraitWheelDisplay.SetActive(true);
+			m_endWheelGift.gameObject.SetActive(false);
+			m_endWheelGift.transform.localScale = Vector3.zero;
+			m_collectButton.transform.localScale = Vector3.zero;
+			if (m_collectX2Button != null)
+			{
+				m_collectX2Button.transform.localScale = Vector3.zero;
+			}
 		}
 
 		private void Spin()
 		{
+			ShowWheelDisplay();
+			if (m_wheelReadyText != null)
+			{
+				m_wheelReadyText.gameObject.SetActive(false);
+			}
 			float z = UnityEngine.Random.Range(1800f, 2160f);
 			Tweener tweener = m_giftWheel.DORotate(new Vector3(0f, 0f, z), 3f, RotateMode.LocalAxisAdd).SetEase(m_spinCurve);
 			tweener.onComplete = (TweenCallback)Delegate.Combine(tweener.onComplete, new TweenCallback(StopSpin));
-			m_closeButtonContainer.DOAnchorPosX(m_closeButtonContainer.localPosition.x + 500f, 0.5f).SetEase(Ease.InBack);
+			if (m_portraitWheelDisplay == null)
+			{
+				m_closeButtonContainer.DOAnchorPosX(m_closeButtonContainer.localPosition.x + 500f, 0.5f).SetEase(Ease.InBack);
+			}
 			m_spinButton.isInteractable = false;
 			m_closeButton.isInteractable = false;
 			for (int i = 0; i < m_leftLightsAnim.Length; i++)
@@ -248,6 +291,10 @@ namespace Game.Scene.MainScene.UI
 
 		private void DivideTime()
 		{
+			if (!ApplicationManager.canWatchRewardedVideo)
+			{
+				return;
+			}
 			m_divideTimeButton.isInteractable = false;
 			m_collectButton.isInteractable = false;
 			if (m_collectX2Button != null)
@@ -284,6 +331,11 @@ namespace Game.Scene.MainScene.UI
 			yield return new WaitForSeconds(0.5f);
 			m_endSpinWheelSequence.Restart();
 			yield return new WaitForSeconds(m_endSpinWheelSequence.Duration());
+			if (m_portraitWheelDisplay != null)
+			{
+				m_portraitWheelDisplay.SetActive(false);
+				m_endWheelGift.gameObject.SetActive(true);
+			}
 			m_collectButton.isInteractable = true;
 			if (m_collectX2Button != null)
 			{
@@ -367,10 +419,19 @@ namespace Game.Scene.MainScene.UI
 
 		private void CollectX2()
 		{
+			if (!ApplicationManager.canWatchRewardedVideo)
+			{
+				return;
+			}
 			m_collectButton.isInteractable = false;
 			if (m_collectX2Button != null)
 			{
 				m_collectX2Button.isInteractable = false;
+			}
+			if (m_portraitWheelDisplay != null)
+			{
+				WatchRewarded();
+				return;
 			}
 			Sequence s = DOTween.Sequence();
 			s.Append(m_collectButton.transform.DOScale(0f, 0.5f).SetEase(Ease.InBack));
@@ -386,8 +447,8 @@ namespace Game.Scene.MainScene.UI
 
 		private void WatchRewarded()
 		{
-			UIManager.sceneManager.ShowRewarded(OnRewardedEnd);
 			m_isRewarded = false;
+			UIManager.sceneManager.ShowRewarded(OnRewardedEnd);
 		}
 
 		private void OnRewardedEnd(RewardedVideoEvent adEvent)
@@ -431,8 +492,8 @@ namespace Game.Scene.MainScene.UI
 
 		private void WatchReduceCooldownRewarded()
 		{
-			UIManager.sceneManager.ShowRewarded(OnRewardedEnd2);
 			m_isRewarded = false;
+			UIManager.sceneManager.ShowRewarded(OnRewardedEnd2);
 		}
 
 		private void OnRewardedEnd2(RewardedVideoEvent adEvent)
@@ -492,7 +553,10 @@ namespace Game.Scene.MainScene.UI
 			m_spinButton.isInteractable = false;
 			m_endSpinWheelSequence.Restart();
 			m_collectButton.transform.localScale = Vector3.zero;
-			m_collectX2Button.transform.localScale = Vector3.zero;
+			if (m_collectX2Button != null)
+			{
+				m_collectX2Button.transform.localScale = Vector3.zero;
+			}
 		}
 
 		private void InitGift(GiftWheelCard giftCard, int index, float angle)

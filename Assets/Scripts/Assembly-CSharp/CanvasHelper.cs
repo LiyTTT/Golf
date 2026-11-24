@@ -12,17 +12,18 @@ public class CanvasHelper : MonoBehaviour
 
 	private static List<CanvasHelper> helpers = new List<CanvasHelper>();
 
-	private static bool screenChangeVarsInitialized = false;
-
 	private static ScreenOrientation lastOrientation = ScreenOrientation.AutoRotation;
 
 	private static Vector2 lastResolution = Vector2.zero;
 
-	private static Vector2 lastSafeArea = Vector2.zero;
+	private static Rect lastSafeArea;
 
 	private static Vector2 wantedReferenceResolution = new Vector2(4800f, 3600f);
 
 	private static Camera wantedCanvasCamera;
+
+	[SerializeField]
+	private bool useSceneReferenceResolution;
 
 	private Canvas canvas;
 
@@ -36,24 +37,25 @@ public class CanvasHelper : MonoBehaviour
 
 	private void Awake()
 	{
-		if (!helpers.Contains(this))
-		{
-			helpers.Add(this);
-		}
 		canvas = GetComponent<Canvas>();
 		scaler = GetComponent<CanvasScaler>();
 		rectTransform = GetComponent<RectTransform>();
 		UpdateReferenceResolution();
 		UpdateCanvasCamera();
-		safeAreaTransform = base.transform.Find("SafeArea") as RectTransform;
-		if (!screenChangeVarsInitialized)
+		safeAreaTransform = transform.Find("SafeArea") as RectTransform;
+	}
+
+	private void OnEnable()
+	{
+		if (helpers.Count == 0)
 		{
 			lastOrientation = Screen.orientation;
-			lastResolution.x = Screen.width;
-			lastResolution.y = Screen.height;
-			lastSafeArea = Screen.safeArea.size;
-			screenChangeVarsInitialized = true;
+			lastResolution = new Vector2(Screen.width, Screen.height);
+			lastSafeArea = Screen.safeArea;
+			isLandscape = Screen.width > Screen.height;
 		}
+		helpers.Add(this);
+		ApplySafeArea();
 	}
 
 	private void Start()
@@ -67,37 +69,47 @@ public class CanvasHelper : MonoBehaviour
 		{
 			return;
 		}
-		if (Application.isMobilePlatform)
+
+		ScreenOrientation orientation = Screen.orientation;
+		Vector2 resolution = new Vector2(Screen.width, Screen.height);
+		Rect safeArea = Screen.safeArea;
+		bool resolutionChanged = resolution != lastResolution;
+		bool orientationChanged = orientation != lastOrientation;
+		if (safeArea != lastSafeArea || resolutionChanged || orientationChanged)
 		{
-			if (Screen.orientation != lastOrientation)
+			lastSafeArea = safeArea;
+			lastResolution = resolution;
+			lastOrientation = orientation;
+			isLandscape = resolution.x > resolution.y;
+			for (int i = 0; i < helpers.Count; i++)
 			{
-				OrientationChanged();
-			}
-			if (Screen.safeArea.size != lastSafeArea)
-			{
-				SafeAreaChanged();
+				helpers[i].ApplySafeArea();
 			}
 		}
-		else if ((float)Screen.width != lastResolution.x || (float)Screen.height != lastResolution.y)
+		if (orientationChanged)
 		{
-			ResolutionChanged();
+			onOrientationChange.Invoke();
+		}
+		if (resolutionChanged)
+		{
+			onResolutionChange.Invoke();
 		}
 	}
 
 	private void ApplySafeArea()
 	{
-		if (!(safeAreaTransform == null))
+		Rect viewport = canvas.pixelRect;
+		if (safeAreaTransform == null || viewport.width <= 0f || viewport.height <= 0f)
 		{
-			Rect safeArea = Screen.safeArea;
-			Vector2 position = safeArea.position;
-			Vector2 anchorMax = safeArea.position + safeArea.size;
-			position.x /= canvas.pixelRect.width;
-			position.y /= canvas.pixelRect.height;
-			anchorMax.x /= canvas.pixelRect.width;
-			anchorMax.y /= canvas.pixelRect.height;
-			safeAreaTransform.anchorMin = position;
-			safeAreaTransform.anchorMax = anchorMax;
+			return;
 		}
+		Rect safeArea = Screen.safeArea;
+		safeAreaTransform.anchorMin = new Vector2(
+			Mathf.Clamp01((safeArea.xMin - viewport.xMin) / viewport.width),
+			Mathf.Clamp01((safeArea.yMin - viewport.yMin) / viewport.height));
+		safeAreaTransform.anchorMax = new Vector2(
+			Mathf.Clamp01((safeArea.xMax - viewport.xMin) / viewport.width),
+			Mathf.Clamp01((safeArea.yMax - viewport.yMin) / viewport.height));
 	}
 
 	private void UpdateCanvasCamera()
@@ -110,50 +122,15 @@ public class CanvasHelper : MonoBehaviour
 
 	private void UpdateReferenceResolution()
 	{
-		if (scaler.referenceResolution != wantedReferenceResolution)
+		if (!useSceneReferenceResolution && scaler != null && scaler.referenceResolution != wantedReferenceResolution)
 		{
 			scaler.referenceResolution = wantedReferenceResolution;
 		}
 	}
 
-	private void OnDestroy()
+	private void OnDisable()
 	{
-		if (helpers != null && helpers.Contains(this))
-		{
-			helpers.Remove(this);
-		}
-	}
-
-	private static void OrientationChanged()
-	{
-		lastOrientation = Screen.orientation;
-		lastResolution.x = Screen.width;
-		lastResolution.y = Screen.height;
-		isLandscape = lastOrientation == ScreenOrientation.LandscapeLeft || lastOrientation == ScreenOrientation.LandscapeRight || lastOrientation == ScreenOrientation.LandscapeLeft;
-		onOrientationChange.Invoke();
-	}
-
-	private static void ResolutionChanged()
-	{
-		if (lastResolution.x != (float)Screen.width || lastResolution.y != (float)Screen.height)
-		{
-			lastResolution.x = Screen.width;
-			lastResolution.y = Screen.height;
-			isLandscape = Screen.width > Screen.height;
-			onResolutionChange.Invoke();
-		}
-	}
-
-	private static void SafeAreaChanged()
-	{
-		if (!(lastSafeArea == Screen.safeArea.size))
-		{
-			lastSafeArea = Screen.safeArea.size;
-			for (int i = 0; i < helpers.Count; i++)
-			{
-				helpers[i].ApplySafeArea();
-			}
-		}
+		helpers.Remove(this);
 	}
 
 	public static void SetAllCanvasCamera(Camera cam)

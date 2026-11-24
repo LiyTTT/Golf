@@ -363,6 +363,12 @@ public class FeedbackManager : MonoBehaviour
 		m_collectCoinsParticles.Play();
 	}
 
+	public void ClearCollectCoinFeedback()
+	{
+		m_collectCoinsParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+		m_collectCoinsExplosionParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+	}
+
 	public float ShowPlanetSprite()
 	{
 		float num = 1f;

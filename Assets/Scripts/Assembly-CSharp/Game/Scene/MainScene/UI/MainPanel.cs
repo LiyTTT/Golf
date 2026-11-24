@@ -13,6 +13,15 @@ namespace Game.Scene.MainScene.UI
 {
 	public sealed class MainPanel : AUIPanel
 	{
+		private const string BonusStageKey = "golf_home_first_gold_bonus_claimed";
+
+		private enum BonusStage
+		{
+			Video = 0,
+			Diamonds = 1,
+			WaitingForStock = 2
+		}
+
 		[FormerlySerializedAs("m_shopButtons")]
 		[SerializeField]
 		private UIShopButton[] m_upgradeButtons;
@@ -31,6 +40,9 @@ namespace Game.Scene.MainScene.UI
 
 		[SerializeField]
 		private PushButton m_shopButton;
+
+		[SerializeField]
+		private bool m_openCurrencyShop;
 
 		[SerializeField]
 		private PushButton m_clubHouseBoutton;
@@ -53,6 +65,22 @@ namespace Game.Scene.MainScene.UI
 
 		[SerializeField]
 		private float m_shotArrowSpeed = 1f;
+
+		[SerializeField]
+		private Transform m_portraitGaugeBall;
+
+		[SerializeField]
+		private Camera m_portraitGaugeCamera;
+
+		[SerializeField]
+		[Tooltip("以 768 像素画面宽度为基准。X 正值向右，Y 正值向上。")]
+		private Vector2 m_portraitGaugeOffsetPixels = new Vector2(24f, 20f);
+
+		private RectTransform m_gaugeRect;
+
+		private RectTransform m_gaugeParent;
+
+		private Canvas m_gaugeCanvas;
 
 		[Header("Currency")]
 		[SerializeField]
@@ -126,12 +154,33 @@ namespace Game.Scene.MainScene.UI
 		private RectTransform m_bonusLayout;
 
 		[SerializeField]
+		private bool m_usePortraitLobbyLayout;
+
+		[SerializeField]
+		private Text m_portraitBonusOffer;
+
+		[SerializeField]
+		private Text m_portraitBonusAction;
+
+		[SerializeField]
 		private PushButton m_closeBonusButton;
 
 		[SerializeField]
 		private PushButton m_openBonusButton;
 
 		private bool m_isBonusOpen;
+
+		private BonusStage m_bonusStage;
+
+		private bool m_waitingForDirectBonusAd;
+
+		private bool m_bonusTeeReady;
+
+		private RectTransform m_directBonusCard;
+
+		private float m_directBonusHomeX;
+
+		private Tween m_directBonusTween;
 
 		[Header("Free Gift Diamonds")]
 		[SerializeField]
@@ -225,6 +274,12 @@ namespace Game.Scene.MainScene.UI
 		protected override void Awake()
 		{
 			base.Awake();
+			if (m_portraitGaugeBall != null)
+			{
+				m_gaugeRect = (RectTransform)m_gauge.transform;
+				m_gaugeParent = (RectTransform)m_gaugeRect.parent;
+				m_gaugeCanvas = m_gaugeRect.GetComponentInParent<Canvas>();
+			}
 		}
 
 		private void Start()
@@ -259,11 +314,24 @@ namespace Game.Scene.MainScene.UI
 			m_targetDistance = (int)ApplicationManager.config.game.characterUnlockDistance[Mathf.Min(ApplicationManager.datas.GetWorldCurrentGoal(ApplicationManager.datas.selectedWorldId), ApplicationManager.config.game.characterUnlockDistance.Length - 1)];
 			m_upgradeContainerBaseXPosition = m_leftLayout.transform.localPosition.x;
 			m_upgradeContainerScreenXDelta = 0f - GetComponent<RectTransform>().rect.width;
-			m_closeBonusButton.onClick += CloseBonusLayout;
-			m_openBonusButton.onClick += OpenBonusLayout;
 			m_hideUIButton.onClick += HideUI;
-			m_bonusLayout.localPosition = new Vector3(m_bonusLayout.localPosition.x + m_upgradeContainerScreenXDelta / 2f, m_bonusLayout.localPosition.y, m_bonusLayout.localPosition.z);
-			m_shopButton.onClick += OnCoinAcquireClick;
+			if (m_usePortraitLobbyLayout)
+			{
+				m_directBonusCard = (RectTransform)m_openBonusButton.transform;
+				m_directBonusHomeX = m_directBonusCard.anchoredPosition.x;
+				int savedStage = PlayerPrefs.GetInt(BonusStageKey, 0);
+				m_bonusStage = savedStage == 2 ? BonusStage.WaitingForStock : savedStage == 1 ? BonusStage.Diamonds : BonusStage.Video;
+				m_openBonusButton.onClick += ActivateDirectBonus;
+				SettleDirectBonusCard();
+				OnTeeOpened();
+			}
+			else
+			{
+				m_closeBonusButton.onClick += CloseBonusLayout;
+				m_openBonusButton.onClick += OpenBonusLayout;
+				m_bonusLayout.localPosition += Vector3.right * (m_upgradeContainerScreenXDelta / 2f);
+			}
+			m_shopButton.onClick += OnShopClick;
 			m_shopButton.gameObject.SetActive(true);
 			BindCurrencyAcquireClicks();
 			m_missionTextContainer.SetActive(true);
@@ -271,6 +339,14 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnEnable()
 		{
+			if (m_gaugeCanvas != null)
+			{
+				Canvas.preWillRenderCanvases += AlignGaugeToBall;
+			}
+			if (m_directBonusCard != null)
+			{
+				SettleDirectBonusCard();
+			}
 			m_shotArrow.GetComponent<Animator>().SetFloat("ShotArrowSpeed", m_shotArrowSpeed);
 			coins = ApplicationManager.datas.coins;
 			diamonds = ApplicationManager.datas.diamonds;
@@ -288,6 +364,37 @@ namespace Game.Scene.MainScene.UI
 			if (ApplicationManager.datas.vip)
 			{
 				CheckVIPDailyGift();
+			}
+		}
+
+		protected override void OnDisable()
+		{
+			Canvas.preWillRenderCanvases -= AlignGaugeToBall;
+			m_directBonusTween?.Kill();
+			m_directBonusTween = null;
+			base.OnDisable();
+		}
+
+		private void AlignGaugeToBall()
+		{
+			if (!m_gauge.activeInHierarchy || m_portraitGaugeBall == null || m_portraitGaugeCamera == null)
+			{
+				return;
+			}
+			Vector3 screenPoint = m_portraitGaugeCamera.WorldToScreenPoint(m_portraitGaugeBall.position);
+			float viewportScale = m_portraitGaugeCamera.pixelWidth / 768f;
+			screenPoint += (Vector3)(m_portraitGaugeOffsetPixels * viewportScale);
+			Camera uiCamera = m_gaugeCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : m_gaugeCanvas.worldCamera;
+			if (screenPoint.z <= 0f ||
+				!RectTransformUtility.ScreenPointToLocalPointInRectangle(m_gaugeParent, screenPoint, uiCamera, out Vector2 ballPosition))
+			{
+				return;
+			}
+			Vector2 arrowOrigin = m_gaugeParent.InverseTransformPoint(m_shotArrow.position);
+			Vector2 offset = ballPosition - arrowOrigin;
+			if (offset.sqrMagnitude > 0.01f)
+			{
+				m_gaugeRect.anchoredPosition += offset;
 			}
 		}
 
@@ -358,27 +465,135 @@ namespace Game.Scene.MainScene.UI
 			m_goldenBallVIPButton.onClick -= OnGoldenBallVIPButtonPressed;
 			m_closeBonusButton.onClick -= CloseBonusLayout;
 			m_openBonusButton.onClick -= OpenBonusLayout;
+			m_openBonusButton.onClick -= ActivateDirectBonus;
 			m_hideUIButton.onClick -= HideUI;
-			m_shopButton.onClick -= OnCoinAcquireClick;
+			m_shopButton.onClick -= OnShopClick;
 			m_debugMenuButton.onClick -= OpenDebugMenuPanel;
 		}
 
 		private void OpenBonusLayout()
 		{
-			m_bonusLayout.DOComplete();
-			m_bonusLayout.DOKill();
-			m_bonusLayout.DOLocalMoveX(m_bonusLayout.localPosition.x - m_upgradeContainerScreenXDelta / 2f, 0.5f).SetEase(Ease.OutCubic);
+			MoveBonusLayout(true);
 			m_openBonusButton.interactable = false;
 			m_isBonusOpen = true;
 		}
 
 		private void CloseBonusLayout()
 		{
-			m_bonusLayout.DOComplete();
-			m_bonusLayout.DOKill();
-			m_bonusLayout.DOLocalMoveX(m_bonusLayout.localPosition.x + m_upgradeContainerScreenXDelta / 2f, 0.5f).SetEase(Ease.OutCubic);
+			MoveBonusLayout(false);
 			m_openBonusButton.interactable = true;
 			m_isBonusOpen = false;
+		}
+
+		private void MoveBonusLayout(bool open)
+		{
+			m_bonusLayout.DOComplete();
+			m_bonusLayout.DOKill();
+			float offset = m_upgradeContainerScreenXDelta / 2f;
+			m_bonusLayout.DOLocalMoveX(m_bonusLayout.localPosition.x + (open ? -offset : offset), 0.5f).SetEase(Ease.OutCubic);
+		}
+
+		private float DirectBonusOffLeftX => -m_directBonusCard.rect.xMax - 80f;
+
+		private void RefreshDirectBonusOffer()
+		{
+			bool diamondOffer = m_bonusStage == BonusStage.Diamonds;
+			m_portraitBonusOffer.text = diamondOffer ? "金球 ×10 · 金币收益 ×3" : "金球 ×1 · 金币收益 ×3";
+			m_portraitBonusAction.text = diamondOffer ? $"{m_goldenBallDiamondButton.cost} 钻石兑换" : "观看视频激活";
+		}
+
+		private void RefreshDirectBonusButton()
+		{
+			m_openBonusButton.isInteractable = m_bonusTeeReady && !m_waitingForDirectBonusAd &&
+				m_directBonusTween == null && m_bonusStage != BonusStage.WaitingForStock;
+		}
+
+		private void SaveBonusStage(BonusStage stage)
+		{
+			m_bonusStage = stage;
+			PlayerPrefs.SetInt(BonusStageKey, (int)stage);
+			PlayerPrefs.Save();
+		}
+
+		private void SetDirectBonusX(float x)
+		{
+			m_directBonusCard.anchoredPosition = new Vector2(x, m_directBonusCard.anchoredPosition.y);
+		}
+
+		private void SettleDirectBonusCard()
+		{
+			m_directBonusTween?.Kill();
+			m_directBonusTween = null;
+			bool visible = m_bonusStage != BonusStage.WaitingForStock;
+			SetDirectBonusX(visible ? m_directBonusHomeX : DirectBonusOffLeftX);
+			if (visible)
+			{
+				RefreshDirectBonusOffer();
+			}
+			RefreshDirectBonusButton();
+			m_directBonusCard.gameObject.SetActive(visible);
+		}
+
+		private void SlideDirectBonus(float targetX, float duration, Ease ease, TweenCallback completed = null)
+		{
+			m_directBonusTween = m_directBonusCard.DOAnchorPosX(targetX, duration).SetEase(ease).OnComplete(() =>
+			{
+				m_directBonusTween = null;
+				completed?.Invoke();
+				RefreshDirectBonusButton();
+			});
+			RefreshDirectBonusButton();
+		}
+
+		public void OnTeeOpened()
+		{
+			if (m_directBonusCard == null)
+			{
+				return;
+			}
+			m_bonusTeeReady = true;
+			if (m_bonusStage == BonusStage.WaitingForStock && ApplicationManager.datas.GetBallCount(1) <= 0)
+			{
+				SaveBonusStage(BonusStage.Video);
+				RefreshDirectBonusOffer();
+				SetDirectBonusX(DirectBonusOffLeftX);
+				m_directBonusCard.gameObject.SetActive(true);
+				SlideDirectBonus(m_directBonusHomeX, 0.32f, Ease.OutCubic);
+			}
+			else
+			{
+				RefreshDirectBonusButton();
+			}
+		}
+
+		private void ActivateDirectBonus()
+		{
+			if (!m_bonusTeeReady || m_waitingForDirectBonusAd || m_directBonusTween != null || m_bonusStage == BonusStage.WaitingForStock)
+			{
+				return;
+			}
+			if (m_bonusStage == BonusStage.Diamonds)
+			{
+				if (m_goldenBallDiamondButton.TryPurchaseBonus())
+				{
+					ApplicationManager.SaveGameDatas();
+					SaveBonusStage(BonusStage.WaitingForStock);
+					SlideDirectBonus(DirectBonusOffLeftX, 0.24f, Ease.InCubic, () => m_directBonusCard.gameObject.SetActive(false));
+				}
+				else
+				{
+					Toast.ShowToast($"钻石不足，需要 {m_goldenBallDiamondButton.cost} 钻石", ToastLength.LENGTH_SHORT);
+				}
+				return;
+			}
+			if (!ApplicationManager.canWatchRewardedVideo)
+			{
+				Toast.ShowToast("当前无法播放激励视频", ToastLength.LENGTH_SHORT);
+				return;
+			}
+			m_waitingForDirectBonusAd = true;
+			RefreshDirectBonusButton();
+			WatchBonusGoldenBallAd();
 		}
 
 		private void OnClickFreeGiftButton()
@@ -414,6 +629,11 @@ namespace Game.Scene.MainScene.UI
 		public void StopArrow()
 		{
 			m_shotArrow.GetComponent<Animator>().SetFloat("ShotArrowSpeed", 0f);
+			if (m_directBonusCard != null)
+			{
+				m_bonusTeeReady = false;
+				SettleDirectBonusCard();
+			}
 			m_leftLayout.transform.DOLocalMoveX(m_upgradeContainerScreenXDelta, 1f).SetEase(Ease.InBack);
 			if (m_isBonusOpen)
 			{
@@ -421,6 +641,10 @@ namespace Game.Scene.MainScene.UI
 			}
 			m_missionTextContainer.SetActive(false);
 			m_clubHouseBoutton.isInteractable = false;
+			if (m_openCurrencyShop)
+			{
+				m_shopButton.isInteractable = false;
+			}
 		}
 
 		public void OnStartGame()
@@ -506,17 +730,45 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnBonusGoldenBallAdEnd(RewardedVideoEvent adEvent)
 		{
+			if (m_usePortraitLobbyLayout && !m_waitingForDirectBonusAd)
+			{
+				return;
+			}
 			switch (adEvent)
 			{
 			case RewardedVideoEvent.Opened:
 				break;
 			case RewardedVideoEvent.Closed:
 			case RewardedVideoEvent.Failed:
-				UIManager.CloseActivePopup(true);
+				UIManager.ClosePopup<ProcessingPopup>();
+				if (m_usePortraitLobbyLayout)
+				{
+					m_waitingForDirectBonusAd = false;
+					RefreshDirectBonusButton();
+				}
 				break;
 			case RewardedVideoEvent.Rewarded:
-				UIManager.CloseActivePopup(true);
+				UIManager.ClosePopup<ProcessingPopup>();
 				OnGoldenBallPurchase(1);
+				if (m_usePortraitLobbyLayout)
+				{
+					ApplicationManager.SaveGameDatas();
+					SaveBonusStage(BonusStage.Diamonds);
+					m_waitingForDirectBonusAd = false;
+					if (m_bonusTeeReady && m_directBonusCard.gameObject.activeInHierarchy)
+					{
+						SlideDirectBonus(DirectBonusOffLeftX, 0.22f, Ease.InCubic, () =>
+						{
+							RefreshDirectBonusOffer();
+							SetDirectBonusX(m_directBonusHomeX + m_directBonusCard.rect.width + 80f);
+							SlideDirectBonus(m_directBonusHomeX, 0.28f, Ease.OutCubic);
+						});
+					}
+					else
+					{
+						SettleDirectBonusCard();
+					}
+				}
 				AnalyticsManager.NewDesignEvent("rewarded_shown", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_golden_ball_bonus", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_golden_ball_bonus");
@@ -535,6 +787,18 @@ namespace Game.Scene.MainScene.UI
 		{
 			AnalyticsManager.NewDesignEvent("ball_purchase", "type", "10_gold");
 			OnGoldenBallPurchase(10);
+		}
+
+		private void OnShopClick()
+		{
+			if (m_openCurrencyShop)
+			{
+				UIManager.OpenPanel<ShopPanel>();
+			}
+			else
+			{
+				OnCoinAcquireClick();
+			}
 		}
 
 		private void OnCoinAcquireClick()
@@ -634,6 +898,10 @@ namespace Game.Scene.MainScene.UI
 			m_rightLayout.SetActive(true);
 			m_blockRaycast.SetActive(true);
 			m_clubHouseBoutton.isInteractable = true;
+			if (m_openCurrencyShop)
+			{
+				m_shopButton.isInteractable = true;
+			}
 			m_leftLayout.transform.DOLocalMoveX(m_upgradeContainerBaseXPosition, 1f).SetEase(Ease.OutBack);
 			m_shotArrow.GetComponent<Animator>().SetFloat("ShotArrowSpeed", m_shotArrowSpeed);
 			coins = ApplicationManager.datas.coins;

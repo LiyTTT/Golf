@@ -497,6 +497,23 @@ namespace Game
 			{
 				m_gameState = GameState.Green;
 				m_greenLandingPosition = m_ball.transform.position;
+				m_golferPlanetPivot.localEulerAngles = new Vector3(0f, 0f, m_lastAngle);
+				m_golferBallPivot.localPosition = new Vector3(0f, Vector2.Distance(m_ball.rigidbody.position, m_planet.transform.position), 0f);
+				if (green != null && green.HoleTransform != null)
+				{
+					float holeAngle = green.GetHoleAngle(m_planet.transform.position);
+					if (m_lastAngle < holeAngle)
+					{
+						m_golferBallPivot.localScale = new Vector3(-1f, 1f, 1f);
+					}
+				}
+				m_golferParent.localPosition = m_golferBasePosition + new Vector3(0.93f, 0.06f);
+				if (green != null)
+				{
+					Vector2 limits = green.GetLimits(out float angle, out float width);
+					angle -= (float)(int)(m_totalRotation / 360f) * 360f;
+					m_camera.SetGreenView(limits, angle, width, m_golfer.transform, green.HoleTransform);
+				}
 				m_predictionWorldPivot.gameObject.SetActive(true);
 				m_predictionWorldPivot.position = m_ball.transform.position;
 				m_predictionWorldPivot.rotation = Quaternion.Euler(0f, 0f, m_camera.targetAngle);
@@ -507,22 +524,6 @@ namespace Game
 				m_shotArea.onRelease.AddListener(PlayPuttAnimation);
 				m_shotArea.onValueChangeScreen.AddListener(PrepareGreenShotTouch);
 				PrepareGreenShot(Vector2.zero, false);
-				if (!object.ReferenceEquals(green, null))
-				{
-					float angle = 0f;
-					float width = 0f;
-					Vector2 limits = green.GetLimits(out angle, out width);
-					angle -= (float)(int)(m_totalRotation / 360f) * 360f;
-					m_camera.SetGreenView(limits, angle, width);
-				}
-				m_golferPlanetPivot.localEulerAngles = new Vector3(0f, 0f, m_lastAngle);
-				m_golferBallPivot.localPosition = new Vector3(0f, Vector2.Distance(m_ball.rigidbody.position, m_planet.transform.position), 0f);
-				float holeAngle = green.GetHoleAngle(m_planet.transform.position);
-				if (m_lastAngle < holeAngle)
-				{
-					m_golferBallPivot.localScale = new Vector3(-1f, 1f, 1f);
-				}
-				m_golferParent.localPosition = m_golferBasePosition + new Vector3(0.93f, 0.06f);
 				m_golfer.FadeIn();
 				if (onFirstGreenLanding != null)
 				{
@@ -551,7 +552,7 @@ namespace Game
 					axis = Vector2.ClampMagnitude(axis, num);
 				}
 				Vector2 zero = Vector2.zero;
-				Vector2 vector = (m_greenShotAxis = axis * (m_greenShotPower * m_camera.targetOrthographicSize / 5f));
+				Vector2 vector = (m_greenShotAxis = axis * (m_greenShotPower * m_camera.GreenPuttOrthographicSize / 5f));
 				int num2 = 0;
 				Color white = Color.white;
 				white.a = 0f;

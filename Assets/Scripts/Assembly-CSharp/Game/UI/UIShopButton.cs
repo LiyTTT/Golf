@@ -128,17 +128,30 @@ namespace Game.UI
 
 		private void OnClick()
 		{
-			if (m_upgradeType != UpgradeType.GoldenBall && GetCurrencyAmount() < cost)
+			if (m_upgradeType == UpgradeType.GoldenBall)
+			{
+				TryPurchaseBonus();
+				return;
+			}
+			if (GetCurrencyAmount() < cost)
 			{
 				TryRewardedUpgrade();
 				return;
 			}
-			bool flag = false;
-			flag = ((m_upgradeType != UpgradeType.GoldenBall) ? OnUpgradePurchase() : OnBonusPurchase());
-			if (flag && onPurchase != null)
+			if (OnUpgradePurchase())
 			{
-				onPurchase();
+				onPurchase?.Invoke();
 			}
+		}
+
+		public bool TryPurchaseBonus()
+		{
+			if (m_upgradeType != UpgradeType.GoldenBall || !OnBonusPurchase())
+			{
+				return false;
+			}
+			onPurchase?.Invoke();
+			return true;
 		}
 
 		private void OnEnable()

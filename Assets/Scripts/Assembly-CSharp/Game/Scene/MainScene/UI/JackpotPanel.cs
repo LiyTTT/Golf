@@ -52,6 +52,15 @@ namespace Game.Scene.MainScene.UI
 		private RectTransform m_multiplierTextContainer;
 
 		[SerializeField]
+		private RectTransform m_portraitReelWindow;
+
+		[SerializeField]
+		private PushButton m_portraitCloseButton;
+
+		[SerializeField]
+		private Text m_portraitGainLabel;
+
+		[SerializeField]
 		private ParticleSystem m_duringJackpotParticles;
 
 		[Header("After Jackpot Animation")]
@@ -84,6 +93,12 @@ namespace Game.Scene.MainScene.UI
 		private int m_jackpotMultiplier = 10;
 
 		private bool m_rewardedVideoRewarded;
+
+		private bool m_waitingForReward;
+
+		private bool m_showingJackpotResult;
+
+		private RectTransform m_winningRow;
 
 		private int jackpotMultiplier
 		{
@@ -126,6 +141,14 @@ namespace Game.Scene.MainScene.UI
 			}
 			m_hasPlayedJackpot = false;
 			m_hasCollected = false;
+			m_waitingForReward = false;
+			m_showingJackpotResult = false;
+			if (m_portraitReelWindow != null)
+			{
+				m_jackpotButton.isInteractable = false;
+				m_portraitCloseButton.isInteractable = true;
+				m_portraitGainLabel.text = "本局金币";
+			}
 			for (int i = 0; i < m_leftLightsAnim.Length; i++)
 			{
 				m_leftLightsAnim[i].SetInteger("LightIndex", i);
@@ -165,6 +188,7 @@ namespace Game.Scene.MainScene.UI
 				while (enumerator.MoveNext())
 				{
 					Transform transform = (Transform)enumerator.Current;
+					transform.gameObject.SetActive(false);
 					UnityEngine.Object.Destroy(transform.gameObject);
 				}
 			}
@@ -178,7 +202,7 @@ namespace Game.Scene.MainScene.UI
 				}
 			}
 			float anchorHeight = (m_panelContainer.anchorMax.y - m_panelContainer.anchorMin.y) * GetComponent<RectTransform>().rect.height;
-			float sizeDeltaNormalized = (m_panelContainer.sizeDelta.y + anchorHeight) / anchorHeight;
+			float sizeDeltaNormalized = m_portraitReelWindow == null ? m_panelContainer.rect.height / anchorHeight : 1f;
 			for (int i = 0; i < 50; i++)
 			{
 				MultiplierText multiplierText = UnityEngine.Object.Instantiate(m_multiplierPrefab, m_multiplierTextContainer);
@@ -191,11 +215,19 @@ namespace Game.Scene.MainScene.UI
 				}
 				if (i == 48)
 				{
-					jackpotMultiplier = GetJackpotGain();
+					jackpotMultiplier = m_portraitReelWindow != null && ApplicationManager.datas.isFirstJackpot ? 30 : GetJackpotGain();
 					num = jackpotMultiplier;
+					m_winningRow = (RectTransform)multiplierText.transform;
 				}
 				multiplierText.text = "x" + num;
-				multiplierText.preferredHeight *= sizeDeltaNormalized;
+				multiplierText.preferredHeight = m_portraitReelWindow != null
+					? m_portraitReelWindow.rect.height / 3f
+					: multiplierText.preferredHeight * sizeDeltaNormalized;
+			}
+			if (m_portraitReelWindow != null)
+			{
+				LayoutRebuilder.ForceRebuildLayoutImmediate(m_multiplierTextContainer);
+				m_jackpotButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
 			}
 		}
 
@@ -225,7 +257,18 @@ namespace Game.Scene.MainScene.UI
 						HapticFeedback.DoHaptic(HapticFeedback.HapticForce.Light);
 					}
 				});
-			m_multiplierTextContainer.DOAnchorPosY(m_multiplierTextContainer.rect.size.y - 915f, m_jackpotAnimDuration).SetEase(Ease.InBack, 0.5f).SetDelay(0.5f);
+			float scrollTarget = m_multiplierTextContainer.rect.height - 915f;
+			if (m_portraitReelWindow != null)
+			{
+				Vector3 winnerCenter = m_winningRow.TransformPoint(m_winningRow.rect.center);
+				float winnerY = m_portraitReelWindow.InverseTransformPoint(winnerCenter).y;
+				scrollTarget = m_multiplierTextContainer.anchoredPosition.y + m_portraitReelWindow.rect.center.y - winnerY;
+				if (ApplicationManager.datas.isFirstJackpot)
+				{
+					GetJackpotGain();
+				}
+			}
+			m_multiplierTextContainer.DOAnchorPosY(scrollTarget, m_jackpotAnimDuration).SetEase(Ease.InBack, 0.5f).SetDelay(0.5f);
 			m_sunBurst.DOKill();
 			m_sunBurst.DORotate(new Vector3(0f, 0f, 600f), m_jackpotAnimDuration * 2f, RotateMode.LocalAxisAdd);
 			StartCoroutine(WaitforJackpotEnd());
@@ -242,6 +285,12 @@ namespace Game.Scene.MainScene.UI
 
 		private void JackpotEnd()
 		{
+			m_showingJackpotResult = true;
+			if (m_portraitReelWindow != null)
+			{
+				m_portraitCloseButton.isInteractable = true;
+				m_portraitGainLabel.text = "大奖金币";
+			}
 			m_endJackpotImage.gameObject.SetActive(true);
 			m_endJackpotImage.DOFade(0f, 0.5f).SetEase(Ease.OutCubic);
 			m_jackpotExplosion.Play();
@@ -264,8 +313,8 @@ namespace Game.Scene.MainScene.UI
 			m_sunBurst.DOKill();
 			m_sunBurst.localScale = Vector3.one;
 			m_sunBurst.DORotate(new Vector3(0f, 0f, 1500f), 100f, RotateMode.WorldAxisAdd).SetEase(Ease.Linear).SetLoops(-1);
-			m_gainText.text = (m_lastEarnedCoins * jackpotMultiplier).ToString();
-			m_gainText.transform.DOPunchScale(Vector3.one, 1f, 3);
+			m_gainText.text = (m_lastEarnedCoins * jackpotMultiplier).ToString("n0", ApplicationManager.currentCulture);
+			m_gainText.transform.DOPunchScale(Vector3.one * (m_portraitReelWindow != null ? 0.18f : 1f), 1f, 3);
 			m_collectButton.gameObject.SetActive(true);
 			m_collectButton.transform.DOScale(Vector3.one, 1f).SetEase(Ease.InQuad);
 			m_collectButton.transform.DOPunchRotation(new Vector3(0f, 0f, 5f), 2f, 3, 0.5f).SetDelay(1f).SetLoops(-1);
@@ -274,6 +323,10 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnCollectClick()
 		{
+			if (m_portraitReelWindow != null)
+			{
+				m_portraitCloseButton.isInteractable = false;
+			}
 			m_collectButton.DOComplete();
 			m_collectButton.DOKill();
 			m_collectButton.gameObject.SetActive(false);
@@ -295,6 +348,15 @@ namespace Game.Scene.MainScene.UI
 
 		private void WatchRewardedVideo()
 		{
+			if (m_waitingForReward || m_hasPlayedJackpot || !ApplicationManager.canWatchRewardedVideo)
+			{
+				return;
+			}
+			m_waitingForReward = true;
+			if (m_portraitReelWindow != null)
+			{
+				m_portraitCloseButton.isInteractable = false;
+			}
 			m_rewardedVideoRewarded = false;
 			m_jackpotButton.gameObject.SetActive(false);
 			UIManager.sceneManager.ShowRewarded(OnJackpotRewardedEnd);
@@ -302,26 +364,31 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnJackpotRewardedEnd(RewardedVideoEvent adEvent)
 		{
+			if (!isActiveAndEnabled || !m_waitingForReward || m_rewardedVideoRewarded)
+			{
+				return;
+			}
 			switch (adEvent)
 			{
 			case RewardedVideoEvent.Closed:
-				if (!m_rewardedVideoRewarded)
-				{
-					m_jackpotButton.gameObject.SetActive(true);
-					UIManager.CloseActivePopup(true);
-				}
-				break;
 			case RewardedVideoEvent.Failed:
+				m_waitingForReward = false;
 				m_jackpotButton.gameObject.SetActive(true);
-				UIManager.CloseActivePopup(true);
+				m_jackpotButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
+				if (m_portraitReelWindow != null)
+				{
+					m_portraitCloseButton.isInteractable = true;
+				}
+				UIManager.ClosePopup<ProcessingPopup>();
 				break;
 			case RewardedVideoEvent.Rewarded:
+				m_waitingForReward = false;
 				m_rewardedVideoRewarded = true;
 				UIManager.sceneManager.rewardedShown = true;
 				AnalyticsManager.NewDesignEvent("rewarded_shown", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_jackpot", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_jackpot");
-				UIManager.CloseActivePopup(true);
+				UIManager.ClosePopup<ProcessingPopup>();
 				LaunchJackpot();
 				break;
 			}
@@ -330,11 +397,15 @@ namespace Game.Scene.MainScene.UI
 		public void SetLastEarnedCoin(int value)
 		{
 			m_lastEarnedCoins = value;
-			m_gainText.text = value.ToString();
+			m_gainText.text = value.ToString("n0", ApplicationManager.currentCulture);
 		}
 
 		public override bool OnBackAction()
 		{
+			if (m_portraitReelWindow != null && (m_waitingForReward || (m_hasPlayedJackpot && !m_showingJackpotResult)))
+			{
+				return false;
+			}
 			OnClose();
 			return base.OnBackAction();
 		}
@@ -354,6 +425,14 @@ namespace Game.Scene.MainScene.UI
 				m_multiplierTextContainer.gameObject.SetActive(false);
 				m_endJackpotImage.color = m_endJackpotImageBaseColor;
 				m_endJackpotImage.gameObject.SetActive(false);
+				if (m_portraitReelWindow != null)
+				{
+					m_gainText.transform.DOKill();
+					m_gainText.transform.localScale = Vector3.one;
+					m_collectButton.transform.DOKill();
+					m_jackpotParticles.Stop();
+					m_jackpotExplosion.Stop();
+				}
 				m_finalJackpotMultiplier.rectTransform.DOKill();
 				m_finalJackpotMultiplier.rectTransform.localScale = Vector3.one;
 				m_jackpotButton.transform.DOComplete();

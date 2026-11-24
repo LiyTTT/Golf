@@ -17,6 +17,9 @@ namespace Game.Scene.MainScene.UI
 		private RectTransform m_motherPanel;
 
 		[SerializeField]
+		private bool m_usePortraitLayout;
+
+		[SerializeField]
 		private Text m_coinCountText;
 
 		[SerializeField]
@@ -160,7 +163,7 @@ namespace Game.Scene.MainScene.UI
 		private void Start()
 		{
 			m_shopButton.onClick += UIManager.sceneManager.ClaimDiamondsByRewarded;
-			if (m_grids.Length > 0)
+			if (!m_usePortraitLayout && m_grids.Length > 0)
 			{
 				StartCoroutine(ResizeElements());
 			}
@@ -199,13 +202,24 @@ namespace Game.Scene.MainScene.UI
 			InitializeShops();
 		}
 
+		private SkinShopCardCharacter CreateCharacterCard()
+		{
+			SkinShopCardCharacter card = Instantiate(m_characterCardPrefab, m_characterScrollRect.content);
+			if (m_usePortraitLayout)
+			{
+				// The original material does not support rectangular UI clipping.
+				card.UseDefaultLockedMaterial();
+			}
+			return card;
+		}
+
 		private void InitializeShops()
 		{
 			for (int i = 0; i < ApplicationManager.assets.premiumGolfers.Length; i++)
 			{
 				if (ApplicationManager.assets.premiumGolfers[i].enabled)
 				{
-					SkinShopCardCharacter skinShopCardCharacter = UnityEngine.Object.Instantiate(m_characterCardPrefab, m_characterScrollRect.content);
+					SkinShopCardCharacter skinShopCardCharacter = CreateCharacterCard();
 					m_premiumCharacterCards.Add(skinShopCardCharacter);
 					skinShopCardCharacter.Configure(i, true);
 					skinShopCardCharacter.onSelect = (Action<int, bool>)Delegate.Combine(skinShopCardCharacter.onSelect, new Action<int, bool>(OnCharacterSelect));
@@ -215,7 +229,7 @@ namespace Game.Scene.MainScene.UI
 			{
 				if (ApplicationManager.assets.golfers[j].enabled)
 				{
-					SkinShopCardCharacter skinShopCardCharacter2 = UnityEngine.Object.Instantiate(m_characterCardPrefab, m_characterScrollRect.content);
+					SkinShopCardCharacter skinShopCardCharacter2 = CreateCharacterCard();
 					m_characterCards.Add(skinShopCardCharacter2);
 					skinShopCardCharacter2.Configure(j);
 					skinShopCardCharacter2.onSelect = (Action<int, bool>)Delegate.Combine(skinShopCardCharacter2.onSelect, new Action<int, bool>(OnCharacterSelect));
@@ -608,9 +622,18 @@ namespace Game.Scene.MainScene.UI
 
 		private void MoveScrollBar(ScrollRect scrollRect, float cardAnchorPosition)
 		{
-			float value = cardAnchorPosition - scrollRect.viewport.rect.height / 2f;
-			value = Mathf.Clamp(value, 0f, scrollRect.content.rect.height - scrollRect.viewport.rect.height);
-			scrollRect.content.DOAnchorPosY(value, 0.5f);
+			float viewportHeight = scrollRect.viewport.rect.height;
+			float maxScroll = Mathf.Max(0f, scrollRect.content.rect.height - viewportHeight);
+			float value = Mathf.Clamp(cardAnchorPosition - viewportHeight / 2f, 0f, maxScroll);
+			if (m_usePortraitLayout)
+			{
+				scrollRect.StopMovement();
+				scrollRect.content.anchoredPosition = new Vector2(scrollRect.content.anchoredPosition.x, value);
+			}
+			else
+			{
+				scrollRect.content.DOAnchorPosY(value, 0.5f);
+			}
 		}
 
 		private void OnWorldSelect(int worldId, bool isPremium)

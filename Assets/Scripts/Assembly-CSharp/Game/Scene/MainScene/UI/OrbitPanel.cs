@@ -1,4 +1,3 @@
-using System;
 using DG.Tweening;
 using Game.UI;
 using I2.Loc;
@@ -23,6 +22,11 @@ namespace Game.Scene.MainScene.UI
 
 		[SerializeField]
 		private PushButton m_currentWorldButton;
+
+		[SerializeField]
+		private Text m_portraitDestinationName;
+
+		private bool m_isClosing;
 
 		private new MainSceneUIManager UIManager
 		{
@@ -52,28 +56,54 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnEnable()
 		{
-			m_nextWorldButton.isInteractable = true;
-			m_currentWorldButton.isInteractable = true;
-			float num = 1.5f;
+			m_isClosing = false;
+			bool portrait = m_portraitDestinationName != null;
+			int currentWorldId = ApplicationManager.datas.selectedWorldId;
+			int nextWorldId = currentWorldId + 1;
+			bool hasNextWorld = nextWorldId < ApplicationManager.assets.planets.Length;
+			m_nextWorldButton.isInteractable = hasNextWorld && !portrait;
+			m_currentWorldButton.isInteractable = !portrait;
+			float duration = portrait ? 0.4f : 1.5f;
 			m_panelContainer.localScale = Vector3.zero;
-			m_panelContainer.DOScale(Vector3.one, num).SetEase(Ease.InQuad);
-			Tweener tweener = m_panelContainer.DORotate(Vector3.forward * 1440f, num, RotateMode.LocalAxisAdd).SetEase(Ease.Linear);
-			tweener.onComplete = (TweenCallback)Delegate.Combine(tweener.onComplete, (TweenCallback)(() =>
+			m_panelContainer.localRotation = Quaternion.identity;
+			Tweener opening = m_panelContainer.DOScale(Vector3.one, duration).SetEase(portrait ? Ease.OutBack : Ease.InQuad);
+			if (!portrait)
 			{
+				m_panelContainer.DORotate(Vector3.forward * 1440f, duration, RotateMode.LocalAxisAdd).SetEase(Ease.Linear);
+			}
+			opening.OnComplete(() =>
+			{
+				m_nextWorldButton.isInteractable = hasNextWorld;
+				m_currentWorldButton.isInteractable = true;
 				UISounds.PlayCongratulationSound();
-			}));
+			});
 			m_sunBurst.localScale = Vector3.zero;
-			m_sunBurst.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack, 3f).SetDelay(num);
+			m_sunBurst.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack, 3f).SetDelay(duration);
 			m_sunBurst.DORotate(Vector3.forward * -360f, 20f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear).SetLoops(-1);
-			if (ApplicationManager.datas.selectedWorldId + 1 < ApplicationManager.assets.planets.Length)
+			if (portrait)
 			{
-				m_nextWorldImage.sprite = ApplicationManager.assets.planets[ApplicationManager.datas.selectedWorldId + 1].orbitButtonSprite;
+				var destination = ApplicationManager.assets.planets[hasNextWorld ? nextWorldId : currentWorldId];
+				m_nextWorldImage.sprite = destination.shopPreview != null ? destination.shopPreview : destination.orbitButtonSprite;
+				m_portraitDestinationName.text = LocalizationManager.GetTermTranslation(destination.name);
+				m_nextWorldButton.gameObject.SetActive(hasNextWorld);
+			}
+			else if (hasNextWorld)
+			{
+				m_nextWorldImage.sprite = ApplicationManager.assets.planets[nextWorldId].orbitButtonSprite;
 				if (ApplicationManager.config.game.testOldUI)
 				{
-					m_nextWorldButton.text = "Go to the " + LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[ApplicationManager.datas.selectedWorldId + 1].name);
-					m_currentWorldButton.text = "Stay on " + LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[ApplicationManager.datas.selectedWorldId].name);
+					m_nextWorldButton.text = "Go to the " + LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[nextWorldId].name);
+					m_currentWorldButton.text = "Stay on " + LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[currentWorldId].name);
 				}
 			}
+		}
+
+		protected override void OnDisable()
+		{
+			m_panelContainer.DOKill();
+			m_sunBurst.DOKill();
+			m_sunBurst.localRotation = Quaternion.identity;
+			base.OnDisable();
 		}
 
 		private void OnStayClick()
@@ -88,8 +118,15 @@ namespace Game.Scene.MainScene.UI
 
 		private void CloseAnimation(TweenCallback onCloseEvent)
 		{
+			if (m_isClosing)
+			{
+				return;
+			}
+			m_isClosing = true;
 			m_nextWorldButton.isInteractable = false;
 			m_currentWorldButton.isInteractable = false;
+			m_panelContainer.DOKill();
+			m_sunBurst.DOKill();
 			m_panelContainer.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InSine).onComplete = onCloseEvent;
 			m_sunBurst.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InSine);
 		}

@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class CameraManager : MonoBehaviour
 {
+	[SerializeField]
+	private bool usePortraitFraming;
+
 	private Camera m_camera;
 
 	[SerializeField]
@@ -65,7 +68,25 @@ public class CameraManager : MonoBehaviour
 
 	private Vector3 m_targetPosition;
 
+	private const float LandscapePuttAspect = 16f / 9f;
+	private const float GreenFramingPadding = 1.1f;
+	private const float GreenFocusWidthFraction = 0.80f;
+	private const float GreenFocusHeightFraction = 0.42f;
+	private const float GreenFocusViewportY = 0.52f;
+	private const float MinimumGreenFocusHalfHeight = 1.7f;
+	private float greenWidth;
+	private Vector2 m_greenCenter;
+	private Bounds m_greenFocus;
+	private bool m_hasGreenFocus;
+	private float m_greenViewAspect;
+
+	private bool IsPortraitFraming => usePortraitFraming && m_camera.aspect < 1f;
+
 	public float targetOrthographicSize { get; private set; }
+
+	public float GreenPuttOrthographicSize => IsPortraitFraming && greenWidth > 0f
+		? GetGreenOrthographicSize(greenWidth, LandscapePuttAspect)
+		: targetOrthographicSize;
 
 	public float targetAngle { get; private set; }
 
@@ -84,6 +105,11 @@ public class CameraManager : MonoBehaviour
 		m_camera.orthographicSize = targetOrthographicSize;
 		m_cameraHeight = m_cameraHeightStart;
 		m_ballStartHeight = m_ball.height;
+		if (IsPortraitFraming)
+		{
+			ComputeCameraPosition();
+			m_camera.transform.localPosition = m_targetPosition;
+		}
 	}
 
 	public void StartGame()
@@ -94,6 +120,18 @@ public class CameraManager : MonoBehaviour
 
 	private void FixedUpdate()
 	{
+		if (canZoom)
+		{
+			if (m_followBall)
+			{
+				ComputeCameraZoom();
+			}
+			else if (usePortraitFraming && greenWidth > 0f && !Mathf.Approximately(m_greenViewAspect, m_camera.aspect))
+			{
+				UpdateGreenFraming();
+			}
+		}
+
 		if (canMove)
 		{
 			if (m_followBall)
@@ -106,10 +144,6 @@ public class CameraManager : MonoBehaviour
 		}
 		if (canZoom)
 		{
-			if (m_followBall)
-			{
-				ComputeCameraZoom();
-			}
 			m_camera.orthographicSize = Mathf.Lerp(m_camera.orthographicSize, targetOrthographicSize, m_zoomSpeed);
 		}
 	}
@@ -126,6 +160,11 @@ public class CameraManager : MonoBehaviour
 	{
 		targetOrthographicSize = Mathf.Max((m_ball.height - m_ballStartHeight) * 1.1f - m_minHeightForDezoom, 0f) * m_ortographicSizePerHeight + m_minOrthographicSize;
 		targetOrthographicSize = Mathf.Clamp(targetOrthographicSize, m_minOrthographicSize, m_maxOrthographicSize);
+		if (IsPortraitFraming)
+		{
+			// Give the golfer and the start of the flight enough horizontal room.
+			targetOrthographicSize = Mathf.Max(targetOrthographicSize, m_minOrthographicSize / m_camera.aspect);
+		}
 		targetOrthographicSize += m_targetPerfectZoomDelta;
 	}
 
@@ -141,6 +180,16 @@ public class CameraManager : MonoBehaviour
 
 	private void ComputeCameraPosition()
 	{
+		if (IsPortraitFraming)
+		{
+			Vector3 ballInView = WorldToTargetView(m_ball.transform.position);
+			float halfHeight = targetOrthographicSize;
+			float halfWidth = halfHeight * m_camera.aspect;
+			float perfectOffset = Mathf.Clamp(m_targetPerfectYDelta, -halfHeight * 0.18f, halfHeight * 0.18f);
+			m_targetPosition = new Vector3(ballInView.x + halfWidth * 0.16f,
+				ballInView.y + halfHeight * 0.24f + perfectOffset, m_camera.transform.localPosition.z);
+			return;
+		}
 		float num = m_cameraHeight + Mathf.Max(m_ball.height, m_ballStartHeight) / 2f;
 		m_targetPosition = new Vector3(num - m_cameraHeight - 1.7f, num + m_targetPerfectYDelta, m_camera.transform.localPosition.z);
 	}
@@ -162,7 +211,10 @@ public class CameraManager : MonoBehaviour
 		m_zoomSpeed = m_baseZoomSpeed;
 		m_translationSpeed = m_baseTranslationSpeed;
 		m_cameraHeight = m_cameraHeightStart;
-		targetOrthographicSize = m_minOrthographicSize;
+		greenWidth = 0f;
+		m_hasGreenFocus = false;
+		m_ball.SetGreenPresentation(false);
+		targetOrthographicSize = IsPortraitFraming ? m_minOrthographicSize / m_camera.aspect : m_minOrthographicSize;
 		targetAngle = 0f;
 		m_targetPerfectZoomDelta = 0f;
 		m_targetPerfectYDelta = 0f;
@@ -179,15 +231,81 @@ public class CameraManager : MonoBehaviour
 		m_followBall = true;
 	}
 
-	public void SetGreenView(Vector2 position, float angle, float width)
+	public void SetGreenView(Vector2 position, float angle, float width, Transform golfer, Transform hole)
 	{
-		m_zoomSpeed *= 0.3f;
-		m_translationSpeed *= 0.1f;
 		m_followBall = false;
-		m_targetPosition = new Vector3(0f, m_cameraHeight + 2f, m_camera.transform.localPosition.z);
 		targetAngle = angle;
-		targetOrthographicSize = width / 2f * ((float)m_camera.scaledPixelHeight / (float)m_camera.scaledPixelWidth);
-		targetOrthographicSize += targetOrthographicSize * 0.1f;
+		greenWidth = width;
+		m_greenCenter = position;
+		m_hasGreenFocus = usePortraitFraming && golfer != null && hole != null;
+		if (m_hasGreenFocus)
+		{
+			m_greenFocus = new Bounds(WorldToTargetView(m_ball.transform.position), Vector3.zero);
+			IncludeGreenSubject(golfer);
+			IncludeGreenSubject(hole);
+		}
+		UpdateGreenFraming();
+	}
+
+	private void IncludeGreenSubject(Transform subject)
+	{
+		m_greenFocus.Encapsulate(WorldToTargetView(subject.position));
+		foreach (SpriteRenderer spriteRenderer in subject.GetComponentsInChildren<SpriteRenderer>())
+		{
+			if (!spriteRenderer.enabled || spriteRenderer.sprite == null)
+			{
+				continue;
+			}
+			Bounds bounds = spriteRenderer.bounds;
+			Vector3 min = bounds.min;
+			Vector3 max = bounds.max;
+			m_greenFocus.Encapsulate(WorldToTargetView(min));
+			m_greenFocus.Encapsulate(WorldToTargetView(max));
+			m_greenFocus.Encapsulate(WorldToTargetView(new Vector3(min.x, max.y, min.z)));
+			m_greenFocus.Encapsulate(WorldToTargetView(new Vector3(max.x, min.y, max.z)));
+		}
+	}
+
+	private void UpdateGreenFraming()
+	{
+		m_greenViewAspect = m_camera.aspect;
+		m_zoomSpeed = m_baseZoomSpeed * 0.3f;
+		bool closeUp = IsPortraitFraming && m_hasGreenFocus;
+		m_translationSpeed = m_baseTranslationSpeed * (closeUp ? 0.30f : 0.10f);
+		m_ball.SetGreenPresentation(closeUp);
+		float cameraZ = m_camera.transform.localPosition.z;
+		if (closeUp)
+		{
+			Vector3 extents = m_greenFocus.extents;
+			float fitWidth = extents.x / (m_greenViewAspect * GreenFocusWidthFraction);
+			float fitHeight = extents.y / GreenFocusHeightFraction;
+			targetOrthographicSize = Mathf.Max(MinimumGreenFocusHalfHeight, Mathf.Max(fitWidth, fitHeight));
+			Vector3 center = m_greenFocus.center;
+			float verticalOffset = (GreenFocusViewportY - 0.5f) * 2f * targetOrthographicSize;
+			m_targetPosition = new Vector3(center.x, center.y - verticalOffset, cameraZ);
+			return;
+		}
+
+		targetOrthographicSize = GetGreenOrthographicSize(greenWidth, m_greenViewAspect);
+		if (IsPortraitFraming)
+		{
+			Vector3 greenInView = WorldToTargetView(m_greenCenter);
+			m_targetPosition = new Vector3(greenInView.x, greenInView.y + greenWidth * 0.05f, cameraZ);
+		}
+		else
+		{
+			m_targetPosition = new Vector3(0f, m_cameraHeight + 2f, cameraZ);
+		}
+	}
+
+	private Vector3 WorldToTargetView(Vector3 position)
+	{
+		return Quaternion.Inverse(Quaternion.Euler(0f, 0f, targetAngle)) * (position - m_cameraPivot.position);
+	}
+
+	private static float GetGreenOrthographicSize(float width, float aspect)
+	{
+		return width * 0.5f * GreenFramingPadding / aspect;
 	}
 
 	public void StopFollowingBall()

@@ -22,6 +22,18 @@ namespace Game.Scene.MainScene.UI
 		private Text m_coinText;
 
 		[SerializeField]
+		private PushButton m_rewardedCoinsButton;
+
+		[SerializeField]
+		private PushButton m_rewardedDiamondsButton;
+
+		[SerializeField]
+		private Text m_rewardedCoinsAmount;
+
+		[SerializeField]
+		private Text m_rewardedDiamondsAmount;
+
+		[SerializeField]
 		private ParticleSystem m_coinParticles;
 
 		[SerializeField]
@@ -55,6 +67,14 @@ namespace Game.Scene.MainScene.UI
 
 		private void Start()
 		{
+			if (m_rewardedCoinsButton != null && m_rewardedDiamondsButton != null)
+			{
+				m_rewardedCoinsAmount.text = MainSceneManager.RewardedCoinAmount.ToString("N0", ApplicationManager.currentCulture);
+				m_rewardedDiamondsAmount.text = MainSceneManager.RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture);
+				m_rewardedCoinsButton.onClick += UIManager.sceneManager.ClaimCoinsByRewarded;
+				m_rewardedDiamondsButton.onClick += UIManager.sceneManager.ClaimDiamondsByRewarded;
+				return;
+			}
 			ShopCard.onBuyProduct = (Action<GameAssets.IAPAsset.Id>)Delegate.Combine(ShopCard.onBuyProduct, new Action<GameAssets.IAPAsset.Id>(OnBuyIAP));
 			ShopCardHC.onBuyProduct = (Action<GameAssets.ShopItemAsset.Id>)Delegate.Combine(ShopCardHC.onBuyProduct, new Action<GameAssets.ShopItemAsset.Id>(OnBuyHCProduct));
 			StartCoroutine(TextInit());
@@ -62,14 +82,19 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnEnable()
 		{
-			UpdateDiamonds();
-			UpdateCoins();
+			RefreshCurrencies();
 			m_canvasGroup.DOFade(1f, 0.2f);
 		}
 
 		protected override void OnDestroy()
 		{
 			ShopCard.onBuyProduct = (Action<GameAssets.IAPAsset.Id>)Delegate.Remove(ShopCard.onBuyProduct, new Action<GameAssets.IAPAsset.Id>(OnBuyIAP));
+			ShopCardHC.onBuyProduct = (Action<GameAssets.ShopItemAsset.Id>)Delegate.Remove(ShopCardHC.onBuyProduct, new Action<GameAssets.ShopItemAsset.Id>(OnBuyHCProduct));
+			if (m_rewardedCoinsButton != null && m_rewardedDiamondsButton != null)
+			{
+				m_rewardedCoinsButton.onClick -= UIManager.sceneManager.ClaimCoinsByRewarded;
+				m_rewardedDiamondsButton.onClick -= UIManager.sceneManager.ClaimDiamondsByRewarded;
+			}
 			base.OnDestroy();
 		}
 
@@ -227,6 +252,12 @@ namespace Game.Scene.MainScene.UI
 			m_coinParticles.Play();
 			m_coinExplosionParticles.Play();
 			UISounds.PlayCoinGainSound();
+		}
+
+		public void RefreshCurrencies()
+		{
+			UpdateDiamonds();
+			UpdateCoins();
 		}
 
 		private void UpdateDiamonds()

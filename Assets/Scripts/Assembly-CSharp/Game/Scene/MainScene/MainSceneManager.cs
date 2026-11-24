@@ -346,6 +346,10 @@ namespace Game.Scene.MainScene
 		{
 			m_mainPanel.CoinPurchase();
 			m_mainPanel.DiamondPurchase();
+			if (UI.currentPanel is ShopPanel shopPanel)
+			{
+				shopPanel.RefreshCurrencies();
+			}
 		}
 
 		private const int SidebarRewardDiamonds = 50;
@@ -443,6 +447,7 @@ namespace Game.Scene.MainScene
 			newWorldUnlocked = false;
 			characterUnlocked = false;
 			rewardedShown = false;
+			m_mainPanel.OnTeeOpened();
 			yield return null;
 		}
 

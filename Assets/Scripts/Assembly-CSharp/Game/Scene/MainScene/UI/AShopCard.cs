@@ -74,6 +74,11 @@ namespace Game.Scene.MainScene.UI
 
 		public abstract void Configure(int skinId, bool isPremium = false);
 
+		internal void UseDefaultLockedMaterial()
+		{
+			m_lockedMaterial = null;
+		}
+
 		public void SetState(State state)
 		{
 			m_lock.SetActive(false);

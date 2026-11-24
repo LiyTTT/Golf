@@ -22,7 +22,15 @@ namespace Game.Scene.MainScene.UI
 		[SerializeField]
 		private Text m_newPlanetText;
 
+		[SerializeField]
+		private Image m_portraitWorldPreview;
+
+		[SerializeField]
+		private Text m_portraitWorldName;
+
 		private int m_selectedPlanet;
+
+		private bool m_isChangingWorld;
 
 		private new MainSceneUIManager UIManager
 		{
@@ -59,20 +67,41 @@ namespace Game.Scene.MainScene.UI
 		public void Initialize(int worldId)
 		{
 			m_selectedPlanet = worldId;
-			if (ApplicationManager.datas.GetWorldCurrentGoal(m_selectedPlanet) >= ApplicationManager.config.game.characterUnlockDistance.Length)
+			m_isChangingWorld = false;
+			bool completed = ApplicationManager.datas.GetWorldCurrentGoal(worldId) >= ApplicationManager.config.game.characterUnlockDistance.Length;
+			m_newPlanetLayout.SetActive(!completed);
+			m_otherPlanetLayout.SetActive(completed);
+			var destination = ApplicationManager.assets.planets[worldId];
+			if (m_portraitWorldPreview != null)
 			{
-				m_otherPlanetLayout.SetActive(true);
+				m_portraitWorldPreview.sprite = destination.orbitButtonSprite != null ? destination.orbitButtonSprite : destination.shopPreview;
+				m_portraitWorldName.text = LocalizationManager.GetTermTranslation(destination.name);
+				base.onDecline -= RestoreWorldSelection;
+				base.onDecline += RestoreWorldSelection;
 			}
-			else
+			else if (!completed)
 			{
-				m_newPlanetLayout.SetActive(true);
-				m_newPlanetText.text = ScriptLocalization.want_to_go_tooltip + LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[m_selectedPlanet].name) + " ?";
+				m_newPlanetText.text = ScriptLocalization.want_to_go_tooltip + LocalizationManager.GetTermTranslation(destination.name) + " ?";
 			}
+			base.onConfirm -= LoadWorld;
 			base.onConfirm += LoadWorld;
+		}
+
+		private void RestoreWorldSelection()
+		{
+			if (!m_isChangingWorld)
+			{
+				UIManager.GetPanel<ClubHousePanel>().OnWorldUpdate();
+			}
 		}
 
 		private void LoadWorld()
 		{
+			if (m_isChangingWorld)
+			{
+				return;
+			}
+			m_isChangingWorld = true;
 			UIManager.sceneManager.OnWorldChange(m_selectedPlanet);
 			Close();
 		}

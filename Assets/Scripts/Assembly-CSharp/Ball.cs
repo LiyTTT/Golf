@@ -6,6 +6,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Ball : MonoBehaviour
 {
+	private const float MinimumGreenBallPixels = 16f;
+	private const float PortraitReferenceWidth = 768f;
+
 	public enum State
 	{
 		NONE = 0,
@@ -71,6 +74,8 @@ public class Ball : MonoBehaviour
 	private float m_stopOnGreenVelocity = 10f;
 
 	private Vector3 m_baseScale;
+
+	private bool m_greenPresentation;
 
 	private Camera m_mainCamera;
 
@@ -144,6 +149,7 @@ public class Ball : MonoBehaviour
 
 	public void ResetBall()
 	{
+		SetGreenPresentation(false);
 		isPlayingOrbitShot = false;
 		m_playing = false;
 		m_wasOnGreen = false;
@@ -222,17 +228,43 @@ public class Ball : MonoBehaviour
 				rigidbody.AddForce(m_up * Physics2D.gravity.y * rigidbody.mass * Mathf.Max(1f, height / 10f));
 			}
 		}
-		if (height > m_minHeightForSizeUpdate)
+		float heightScale = Mathf.Max(height - m_minHeightForSizeUpdate, 0f) * m_sizePerHeight;
+		if (!m_greenPresentation)
 		{
-			float num = (height - m_minHeightForSizeUpdate) * m_sizePerHeight;
-			m_renderer.transform.localScale = m_baseScale + Vector3.one * num;
-			m_trailRenderer.widthMultiplier = 0.15f + 0.15f * num;
+			m_renderer.transform.localScale = m_baseScale + Vector3.one * heightScale;
 		}
-		else
+		m_trailRenderer.widthMultiplier = 0.15f + 0.15f * heightScale;
+	}
+
+	internal void SetGreenPresentation(bool enabled)
+	{
+		if (m_greenPresentation && !enabled)
 		{
 			m_renderer.transform.localScale = m_baseScale;
-			m_trailRenderer.widthMultiplier = 0.15f;
 		}
+		m_greenPresentation = enabled;
+	}
+
+	private void LateUpdate()
+	{
+		if (!m_greenPresentation || m_renderer.sprite == null || m_mainCamera == null || m_mainCamera.pixelHeight <= 0)
+		{
+			return;
+		}
+		Transform rendererTransform = m_renderer.transform;
+		Vector3 parentScale = rendererTransform.parent != null ? rendererTransform.parent.lossyScale : Vector3.one;
+		Vector3 spriteSize = m_renderer.sprite.bounds.size;
+		float worldDiameter = Mathf.Max(
+			Mathf.Abs(spriteSize.x * parentScale.x * m_baseScale.x),
+			Mathf.Abs(spriteSize.y * parentScale.y * m_baseScale.y));
+		if (worldDiameter <= Mathf.Epsilon)
+		{
+			return;
+		}
+		float minimumPixels = MinimumGreenBallPixels * m_mainCamera.pixelWidth / PortraitReferenceWidth;
+		float currentPixels = worldDiameter * m_mainCamera.pixelHeight / (2f * m_mainCamera.orthographicSize);
+		float scale = Mathf.Max(1f, minimumPixels / currentPixels);
+		rendererTransform.localScale = m_baseScale * scale;
 	}
 
 	public void SetGravityCenter(Vector2 gravityCenter)
