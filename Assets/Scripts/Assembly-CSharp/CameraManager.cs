@@ -60,7 +60,11 @@ public class CameraManager : MonoBehaviour
 	[SerializeField]
 	private float m_cameraHeightGame = 498f;
 
-	private float m_targetPerfectZoomDelta;
+	private float m_shotZoomDelta;
+
+	private Tween m_shotZoomTween;
+
+	private bool m_swingPullbackActive;
 
 	private float m_targetPerfectYDelta;
 
@@ -68,6 +72,9 @@ public class CameraManager : MonoBehaviour
 
 	private Vector3 m_targetPosition;
 
+	private const float SwingSubjectScale = 0.86f;
+	private const float SwingPullbackDuration = 1f;
+	private const float SwingFlightBlendDuration = 0.25f;
 	private const float LandscapePuttAspect = 16f / 9f;
 	private const float GreenFramingPadding = 1.1f;
 	private const float GreenFocusWidthFraction = 0.80f;
@@ -116,6 +123,16 @@ public class CameraManager : MonoBehaviour
 	{
 		m_cameraHeight = m_cameraHeightGame;
 		m_followBall = true;
+		if (m_swingPullbackActive)
+		{
+			m_swingPullbackActive = false;
+			AnimateShotZoom(0f, SwingFlightBlendDuration, Ease.OutQuad);
+		}
+	}
+
+	private void OnDisable()
+	{
+		ClearShotZoom();
 	}
 
 	private void FixedUpdate()
@@ -158,24 +175,60 @@ public class CameraManager : MonoBehaviour
 
 	private void ComputeCameraZoom()
 	{
-		targetOrthographicSize = Mathf.Max((m_ball.height - m_ballStartHeight) * 1.1f - m_minHeightForDezoom, 0f) * m_ortographicSizePerHeight + m_minOrthographicSize;
-		targetOrthographicSize = Mathf.Clamp(targetOrthographicSize, m_minOrthographicSize, m_maxOrthographicSize);
+		targetOrthographicSize = GetBaseOrthographicSize() + m_shotZoomDelta;
+	}
+
+	private float GetBaseOrthographicSize()
+	{
+		float heightAboveZoomThreshold = Mathf.Max((m_ball.height - m_ballStartHeight) * 1.1f - m_minHeightForDezoom, 0f);
+		float size = Mathf.Clamp(m_minOrthographicSize + heightAboveZoomThreshold * m_ortographicSizePerHeight, m_minOrthographicSize, m_maxOrthographicSize);
 		if (IsPortraitFraming)
 		{
 			// Give the golfer and the start of the flight enough horizontal room.
-			targetOrthographicSize = Mathf.Max(targetOrthographicSize, m_minOrthographicSize / m_camera.aspect);
+			size = Mathf.Max(size, m_minOrthographicSize / m_camera.aspect);
 		}
-		targetOrthographicSize += m_targetPerfectZoomDelta;
+		return size;
+	}
+
+	public void BeginTeeSwingPullback()
+	{
+		if (!IsPortraitFraming)
+		{
+			return;
+		}
+
+		m_swingPullbackActive = true;
+		float openingSize = GetBaseOrthographicSize();
+		AnimateShotZoom(openingSize / SwingSubjectScale - openingSize, SwingPullbackDuration, Ease.OutCubic);
 	}
 
 	public void SetPerfectZoomDelta(float delta, float duration)
 	{
-		DOTween.To(SetZoomDelta, 0f, delta, duration).SetEase(Ease.OutQuad);
+		m_swingPullbackActive = false;
+		if (!IsPortraitFraming)
+		{
+			m_shotZoomDelta = 0f;
+		}
+		AnimateShotZoom(delta, duration, Ease.OutQuad);
+	}
+
+	private void AnimateShotZoom(float delta, float duration, Ease ease)
+	{
+		m_shotZoomTween?.Kill();
+		m_shotZoomTween = DOTween.To(SetZoomDelta, m_shotZoomDelta, delta, duration).SetEase(ease);
 	}
 
 	private void SetZoomDelta(float value)
 	{
-		m_targetPerfectZoomDelta = value;
+		m_shotZoomDelta = value;
+	}
+
+	private void ClearShotZoom()
+	{
+		m_shotZoomTween?.Kill();
+		m_shotZoomTween = null;
+		m_shotZoomDelta = 0f;
+		m_swingPullbackActive = false;
 	}
 
 	private void ComputeCameraPosition()
@@ -216,7 +269,7 @@ public class CameraManager : MonoBehaviour
 		m_ball.SetGreenPresentation(false);
 		targetOrthographicSize = IsPortraitFraming ? m_minOrthographicSize / m_camera.aspect : m_minOrthographicSize;
 		targetAngle = 0f;
-		m_targetPerfectZoomDelta = 0f;
+		ClearShotZoom();
 		m_targetPerfectYDelta = 0f;
 	}
 
@@ -233,6 +286,7 @@ public class CameraManager : MonoBehaviour
 
 	public void SetGreenView(Vector2 position, float angle, float width, Transform golfer, Transform hole)
 	{
+		ClearShotZoom();
 		m_followBall = false;
 		targetAngle = angle;
 		greenWidth = width;
@@ -312,6 +366,7 @@ public class CameraManager : MonoBehaviour
 	{
 		canMove = false;
 		canZoom = false;
+		ClearShotZoom();
 	}
 
 	public void StartFollowingBall()

@@ -332,6 +332,7 @@ namespace Game
 			m_playing = true;
 			m_mainPanel.StopArrow();
 			float num = (m_shotAngle = m_mainPanel.GetShotAngle());
+			m_camera.BeginTeeSwingPullback();
 			if (num > ApplicationManager.config.game.minPerfectAngle && num < ApplicationManager.config.game.maxPerfectAngle)
 			{
 				m_isPerfectShot = true;
