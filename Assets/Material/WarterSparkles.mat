@@ -23,7 +23,7 @@ Material:
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 76d549801deab49409ca1c228ab4a189, type: 3}
         m_Scale: {x: 600, y: 2}
-        m_Offset: {x: 0, y: 9585.382}
+        m_Offset: {x: 0, y: 9754.303}
     m_Ints: []
     m_Floats:
     - _Cutoff: 0.01
