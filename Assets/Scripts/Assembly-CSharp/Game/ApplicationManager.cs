@@ -387,6 +387,7 @@ namespace Game
 			SceneManager.sceneLoaded += OnSceneLoaded;
 			ASceneManager.onSceneReady += OnSceneReady;
 			ChineseFontBootstrap.EnsureHooked();
+			LoadingScreen.Show();
 			LoadingScreen.ShowSplashScreen();
 			LoadingScreen.HideSplashScreen();
 			CheckCulture();

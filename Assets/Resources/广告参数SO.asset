@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   adParams:
   - projectName: "\u53D1\u6CC4\u89E3\u538B\u5927\u4F5C\u6218"
-    platform: 11
+    platform: 100
     VersionCode: 1
     VersionName: 1.0.0
     PackageName: 
@@ -41,7 +41,7 @@ MonoBehaviour:
     InsertId: 8927osmp5dj9i63f3q
     SubscribeString: MSG21980012137157686296481724188962
     ImgUrl: 
-    FeedGameIds: CONTENT15825735938
+    FeedGameIds: CONTENT14868792066
     CustomFeedIds: CONTENT14759734018
     AdLimitPara:
       useLimitTime: 1
@@ -117,32 +117,6 @@ MonoBehaviour:
           slotCdSeconds: 0
           useLoopInterval: 0
           loopIntervalSeconds: 30
-        slotCdSeconds: 0
-        useLoopInterval: 0
-        loopIntervalSeconds: 30
-      - slotType: 2
-        useBlackWhite: 1
-        blackWhiteOpen: 1
-        useLimitTime: 1
-        useWorkingTime: 0
-        useLocation: 0
-        useGgType: 0
-        indexOfGG: 0
-        useGgTierSettings: 1
-        ggTierSettings: []
-        slotCdSeconds: 0
-        useLoopInterval: 1
-        loopIntervalSeconds: 75
-      - slotType: 8
-        useBlackWhite: 1
-        blackWhiteOpen: 1
-        useLimitTime: 1
-        useWorkingTime: 0
-        useLocation: 0
-        useGgType: 0
-        indexOfGG: 0
-        useGgTierSettings: 1
-        ggTierSettings: []
         slotCdSeconds: 0
         useLoopInterval: 0
         loopIntervalSeconds: 30

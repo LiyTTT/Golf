@@ -43,6 +43,8 @@ public class CameraManager : MonoBehaviour
 
 	private bool m_followBall = true;
 
+	private bool m_useTeeFraming = true;
+
 	[Header("Position")]
 	[SerializeField]
 	[Range(0.01f, 1f)]
@@ -72,6 +74,10 @@ public class CameraManager : MonoBehaviour
 
 	private Vector3 m_targetPosition;
 
+	private const float TallPortraitAspect = 768f / 1663f;
+	private const float CompactPortraitAspect = 9f / 16f;
+	private const float TallPortraitTeeScreenShift = 0.09f;
+	private const float CompactPortraitTeeScreenShift = 0.058f;
 	private const float SwingSubjectScale = 0.86f;
 	private const float SwingPullbackDuration = 1f;
 	private const float SwingFlightBlendDuration = 0.25f;
@@ -123,6 +129,7 @@ public class CameraManager : MonoBehaviour
 	{
 		m_cameraHeight = m_cameraHeightGame;
 		m_followBall = true;
+		m_useTeeFraming = false;
 		if (m_swingPullbackActive)
 		{
 			m_swingPullbackActive = false;
@@ -239,8 +246,17 @@ public class CameraManager : MonoBehaviour
 			float halfHeight = targetOrthographicSize;
 			float halfWidth = halfHeight * m_camera.aspect;
 			float perfectOffset = Mathf.Clamp(m_targetPerfectYDelta, -halfHeight * 0.18f, halfHeight * 0.18f);
+			float teeOffset = 0f;
+			if (m_useTeeFraming)
+			{
+				// Keep the ball clear of the swing prompt on shorter portrait screens.
+				float compactness = Mathf.InverseLerp(TallPortraitAspect, CompactPortraitAspect, m_camera.aspect);
+				float framingOffset = 2f * halfHeight * Mathf.Lerp(TallPortraitTeeScreenShift, CompactPortraitTeeScreenShift, compactness);
+				// Let the perfect-shot offset take over without pushing the tee farther down.
+				teeOffset = Mathf.Max(0f, framingOffset - Mathf.Max(0f, perfectOffset));
+			}
 			m_targetPosition = new Vector3(ballInView.x + halfWidth * 0.16f,
-				ballInView.y + halfHeight * 0.24f + perfectOffset, m_camera.transform.localPosition.z);
+				ballInView.y + halfHeight * 0.24f + teeOffset + perfectOffset, m_camera.transform.localPosition.z);
 			return;
 		}
 		float num = m_cameraHeight + Mathf.Max(m_ball.height, m_ballStartHeight) / 2f;
@@ -281,6 +297,7 @@ public class CameraManager : MonoBehaviour
 	private IEnumerator WaitFollowBall()
 	{
 		yield return new WaitForSeconds(0.2f);
+		m_useTeeFraming = true;
 		m_followBall = true;
 	}
 
@@ -366,6 +383,7 @@ public class CameraManager : MonoBehaviour
 	{
 		canMove = false;
 		canZoom = false;
+		m_useTeeFraming = false;
 		ClearShotZoom();
 	}
 

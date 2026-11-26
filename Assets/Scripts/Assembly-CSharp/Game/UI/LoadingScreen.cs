@@ -7,6 +7,8 @@ namespace Game.UI
 {
 	public class LoadingScreen : MonoBehaviour
 	{
+		private static readonly string[] LoadingTextFrames = { "Loading.", "Loading..", "Loading..." };
+
 		[SerializeField]
 		private GameObject m_loader;
 
@@ -31,6 +33,10 @@ namespace Game.UI
 		private float m_splashScreenApparitionTime;
 
 		private bool m_splashScreenActivated;
+
+		private bool m_loadingRequested;
+
+		private Coroutine m_loadingTextAnimation;
 
 		private static LoadingScreen singleton { get; set; }
 
@@ -63,10 +69,9 @@ namespace Game.UI
 			singleton.m_viewPortFront.sprite = singleton.m_splashScreen;
 			singleton.m_viewPortFront.color = Color.white;
 			singleton.m_splashScreenApparitionTime = Time.time;
-			singleton.m_viewPortFront.gameObject.SetActive(true);
 			singleton.m_viewPortBack.gameObject.SetActive(true);
-			singleton.gameObject.SetActive(true);
 			singleton.m_splashScreenActivated = true;
+			singleton.gameObject.SetActive(true);
 		}
 
 		public static void HideSplashScreen()
@@ -80,28 +85,68 @@ namespace Game.UI
 			{
 				yield return null;
 			}
-			singleton.m_viewPortFront.DOFade(0f, 0.2f).SetEase(Ease.OutQuad);
-			singleton.m_viewPortBack.DOFade(0f, 0.2f).SetEase(Ease.OutQuad).OnComplete(OnFadeComplete);
-			yield return false;
+			if (m_viewPortFront.gameObject.activeSelf)
+			{
+				m_viewPortFront.DOFade(0f, 0.2f).SetEase(Ease.OutQuad).OnComplete(OnFadeComplete);
+			}
+			else
+			{
+				OnFadeComplete();
+			}
 		}
 
 		private void OnFadeComplete()
 		{
-			singleton.m_viewPortFront.gameObject.SetActive(false);
-			singleton.m_viewPortBack.gameObject.SetActive(false);
+			m_viewPortFront.gameObject.SetActive(false);
 			m_loader.SetActive(true);
-			singleton.gameObject.SetActive(false);
-			singleton.m_splashScreenActivated = false;
+			m_splashScreenActivated = false;
+			if (!m_loadingRequested)
+			{
+				gameObject.SetActive(false);
+			}
 		}
 
 		public static void Show(string text = "")
 		{
+			singleton.m_loadingRequested = true;
 			singleton.gameObject.SetActive(true);
-			singleton.m_loadingText.text = text;
+			singleton.ShowLoadingText(text);
+		}
+
+		private void ShowLoadingText(string text)
+		{
+			if (string.IsNullOrEmpty(text))
+			{
+				if (m_loadingTextAnimation == null)
+				{
+					m_loadingTextAnimation = StartCoroutine(AnimateLoadingText());
+				}
+				return;
+			}
+
+			if (m_loadingTextAnimation != null)
+			{
+				StopCoroutine(m_loadingTextAnimation);
+				m_loadingTextAnimation = null;
+			}
+			m_loadingText.text = text;
+		}
+
+		private IEnumerator AnimateLoadingText()
+		{
+			var interval = new WaitForSecondsRealtime(0.35f);
+			int frame = 0;
+			while (true)
+			{
+				m_loadingText.text = LoadingTextFrames[frame];
+				yield return interval;
+				frame = (frame + 1) % LoadingTextFrames.Length;
+			}
 		}
 
 		public static void Hide()
 		{
+			singleton.m_loadingRequested = false;
 			if (!singleton.m_splashScreenActivated)
 			{
 				singleton.gameObject.SetActive(false);
@@ -115,6 +160,7 @@ namespace Game.UI
 		private void OnDisable()
 		{
 			StopAllCoroutines();
+			m_loadingTextAnimation = null;
 		}
 
 		private void ShowNextScreen()

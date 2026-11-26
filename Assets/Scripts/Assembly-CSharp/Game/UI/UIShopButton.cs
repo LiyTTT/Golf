@@ -50,6 +50,9 @@ namespace Game.UI
 		private Text m_progression;
 
 		[SerializeField]
+		private Text m_Level;
+
+		[SerializeField]
 		private bool m_enableNotifications;
 
 		[SerializeField]
@@ -112,11 +115,7 @@ namespace Game.UI
 				if (ApplicationManager.datas != null && ApplicationManager.config != null)
 				{
 					level = ApplicationManager.datas.GetUpgradeLevel(m_upgradeType);
-					cost = ApplicationManager.config.game.GetUpgradePrice(level);
-					if (m_progression != null)
-					{
-						m_progression.text = GetProgressionText();
-					}
+					RefreshUpgradeDisplay();
 				}
 			}
 			else if (m_costText != null)
@@ -124,6 +123,19 @@ namespace Game.UI
 				cost = m_cost;
 			}
 			SetState();
+		}
+
+		private void RefreshUpgradeDisplay()
+		{
+			cost = ApplicationManager.config.game.GetUpgradePrice(level);
+			if (m_Level != null)
+			{
+				m_Level.text = "Lv " + (level + 1);
+			}
+			if (m_progression != null)
+			{
+				m_progression.text = GetProgressionText();
+			}
 		}
 
 		private void OnClick()
@@ -171,8 +183,7 @@ namespace Game.UI
 				level++;
 				ApplicationManager.datas.SetUpgradeLevel(m_upgradeType, level);
 				ApplicationManager.datas.coins -= cost;
-				cost = ApplicationManager.config.game.GetUpgradePrice(level);
-				m_progression.text = GetProgressionText();
+				RefreshUpgradeDisplay();
 				return true;
 			}
 			return false;
@@ -283,12 +294,12 @@ namespace Game.UI
 			}
 			switch (m_currencyType)
 			{
-			case CurrencyType.Coins:
-				return ApplicationManager.datas.coins;
-			case CurrencyType.Diamonds:
-				return ApplicationManager.datas.diamonds;
-			default:
-				return ApplicationManager.datas.coins;
+				case CurrencyType.Coins:
+					return ApplicationManager.datas.coins;
+				case CurrencyType.Diamonds:
+					return ApplicationManager.datas.diamonds;
+				default:
+					return ApplicationManager.datas.coins;
 			}
 		}
 
@@ -297,14 +308,14 @@ namespace Game.UI
 			int num = 5 * level;
 			switch (m_upgradeType)
 			{
-			case UpgradeType.Strength:
-				return string.Format(ScriptLocalization.strength_upgrade_tooltip, num);
-			case UpgradeType.Speed:
-				return string.Format(ScriptLocalization.speed_upgrade_tooltip, num);
-			case UpgradeType.Bounce:
-				return string.Format(ScriptLocalization.bounce_upgrade_tooltip, num);
-			default:
-				return string.Format(ScriptLocalization.bounce_upgrade_tooltip, num);
+				case UpgradeType.Strength:
+					return string.Format(ScriptLocalization.strength_upgrade_tooltip, num);
+				case UpgradeType.Speed:
+					return string.Format(ScriptLocalization.speed_upgrade_tooltip, num);
+				case UpgradeType.Bounce:
+					return string.Format(ScriptLocalization.bounce_upgrade_tooltip, num);
+				default:
+					return string.Format(ScriptLocalization.bounce_upgrade_tooltip, num);
 			}
 		}
 
@@ -319,14 +330,14 @@ namespace Game.UI
 		{
 			switch (m_upgradeType)
 			{
-			case UpgradeType.Strength:
-				return "力量";
-			case UpgradeType.Speed:
-				return "速度";
-			case UpgradeType.Bounce:
-				return "弹跳";
-			default:
-				return "属性";
+				case UpgradeType.Strength:
+					return "力量";
+				case UpgradeType.Speed:
+					return "速度";
+				case UpgradeType.Bounce:
+					return "弹跳";
+				default:
+					return "属性";
 			}
 		}
 
@@ -354,17 +365,17 @@ namespace Game.UI
 		{
 			switch (adEvent)
 			{
-			case RewardedVideoEvent.Opened:
-				break;
-			case RewardedVideoEvent.Closed:
-			case RewardedVideoEvent.Failed:
-				m_watchingRewarded = false;
-				break;
-			case RewardedVideoEvent.Rewarded:
-				m_watchingRewarded = false;
-				ApplyFreeUpgrade();
-				Toast.ShowToast("激励视频升级" + GetUpgradeAttributeName(), ToastLength.LENGTH_SHORT);
-				break;
+				case RewardedVideoEvent.Opened:
+					break;
+				case RewardedVideoEvent.Closed:
+				case RewardedVideoEvent.Failed:
+					m_watchingRewarded = false;
+					break;
+				case RewardedVideoEvent.Rewarded:
+					m_watchingRewarded = false;
+					ApplyFreeUpgrade();
+					Toast.ShowToast("激励视频升级" + GetUpgradeAttributeName(), ToastLength.LENGTH_SHORT);
+					break;
 			}
 		}
 
@@ -372,8 +383,7 @@ namespace Game.UI
 		{
 			level++;
 			ApplicationManager.datas.SetUpgradeLevel(m_upgradeType, level);
-			cost = ApplicationManager.config.game.GetUpgradePrice(level);
-			m_progression.text = GetProgressionText();
+			RefreshUpgradeDisplay();
 			ApplicationManager.SaveGameDatas();
 			SetState();
 			if (onPurchase != null)

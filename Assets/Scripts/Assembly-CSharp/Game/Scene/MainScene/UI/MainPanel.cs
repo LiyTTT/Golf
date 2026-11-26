@@ -683,7 +683,7 @@ namespace Game.Scene.MainScene.UI
 			coins = ApplicationManager.datas.coins;
 			for (int i = 0; i < m_upgradeButtons.Length; i++)
 			{
-				m_upgradeButtons[i].SetState();
+				m_upgradeButtons[i].RefreshUpgradeState();
 			}
 		}
 
