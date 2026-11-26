@@ -11,6 +11,8 @@ public class Ball : MonoBehaviour
 	private const float PortraitReferenceWidth = 768f;
 	private const float PortraitFlightHeightScaleMultiplier = 0.25f;
 	private const float TrailHeadToBallDiameter = 0.9f;
+	private const float MinimumDistantTrailPixels = 2f;
+	private const float DistantTrailBodyPosition = 0.12f;
 
 	public enum State
 	{
@@ -23,7 +25,11 @@ public class Ball : MonoBehaviour
 	[SerializeField]
 	private TrailRenderer m_trailRenderer;
 
+	private AnimationCurve m_trailWidthCurve;
+	private AnimationCurve m_distantTrailWidthCurve;
 	private float m_trailHeadCurveWidth;
+	private float m_trailBodyCurveWidth;
+	private bool m_usesDistantTrailWidth;
 
 	[SerializeField]
 	private SpriteRenderer m_renderer;
@@ -58,6 +64,10 @@ public class Ball : MonoBehaviour
 
 	[SerializeField]
 	private float m_minHeightForSizeUpdate;
+
+	[SerializeField]
+	[Tooltip("恢复竖屏飞行时的球体放大及最小可见尺寸。")]
+	private bool m_compensatePortraitFlightBallSize;
 
 	private float m_touchGreenTime;
 
@@ -134,6 +144,8 @@ public class Ball : MonoBehaviour
 		}
 	}
 
+	internal bool IsFairwayFlight => m_playing && !m_wasOnGreen && !m_isInWater && !isPlayingOrbitShot;
+
 	private void Awake()
 	{
 		rigidbody = GetComponent<Rigidbody2D>();
@@ -143,7 +155,9 @@ public class Ball : MonoBehaviour
 	private void Start()
 	{
 		m_mainCamera = Camera.main;
-		m_trailHeadCurveWidth = m_trailRenderer.widthCurve.Evaluate(0f);
+		m_trailWidthCurve = m_trailRenderer.widthCurve;
+		m_trailHeadCurveWidth = m_trailWidthCurve.Evaluate(0f);
+		m_trailBodyCurveWidth = m_trailWidthCurve.Evaluate(DistantTrailBodyPosition);
 		ResetBall();
 		m_baseScale = m_renderer.transform.localScale;
 	}
@@ -236,26 +250,80 @@ public class Ball : MonoBehaviour
 		}
 		float heightScale = Mathf.Max(height - m_minHeightForSizeUpdate, 0f) * m_sizePerHeight;
 		float trailWidth = 0.15f + 0.15f * heightScale;
+		bool portraitFlight = !m_greenPresentation && IsFairwayFlight
+			&& m_mainCamera != null && m_mainCamera.orthographic && m_mainCamera.aspect < 1f;
 		if (!m_greenPresentation)
 		{
-			bool portraitFlight = m_playing && !m_wasOnGreen && !m_isInWater && !isPlayingOrbitShot
-				&& m_mainCamera != null && m_mainCamera.orthographic && m_mainCamera.aspect < 1f;
-			float ballHeightScale = portraitFlight ? heightScale * PortraitFlightHeightScaleMultiplier : heightScale;
-			Vector3 ballScale = m_baseScale + Vector3.one * ballHeightScale;
+			Vector3 ballScale = m_baseScale;
 			if (portraitFlight)
 			{
+				if (m_compensatePortraitFlightBallSize)
+				{
+					ballScale += Vector3.one * (heightScale * PortraitFlightHeightScaleMultiplier);
+				}
 				Vector2 worldBallSize = GetWorldBallSize(ballScale);
-				float visibilityScale = GetMinimumScreenSizeScale(worldBallSize, MinimumFlightBallPixels);
-				ballScale *= visibilityScale;
-				float visibleDiameter = Mathf.Min(worldBallSize.x, worldBallSize.y) * visibilityScale;
+				if (m_compensatePortraitFlightBallSize)
+				{
+					float visibilityScale = GetMinimumScreenSizeScale(worldBallSize, MinimumFlightBallPixels);
+					ballScale *= visibilityScale;
+					worldBallSize *= visibilityScale;
+				}
+				float visibleDiameter = Mathf.Min(worldBallSize.x, worldBallSize.y);
 				if (visibleDiameter > Mathf.Epsilon && m_trailHeadCurveWidth > Mathf.Epsilon)
 				{
 					trailWidth = Mathf.Min(trailWidth, visibleDiameter * TrailHeadToBallDiameter / m_trailHeadCurveWidth);
 				}
 			}
+			else
+			{
+				ballScale += Vector3.one * heightScale;
+			}
 			m_renderer.transform.localScale = ballScale;
 		}
-		m_trailRenderer.widthMultiplier = trailWidth;
+		UpdateTrailWidth(trailWidth, portraitFlight);
+	}
+
+	private void UpdateTrailWidth(float regularWidth, bool portraitFlight)
+	{
+		float width = regularWidth;
+		if (portraitFlight && m_mainCamera.pixelHeight > 0 && m_trailBodyCurveWidth > Mathf.Epsilon)
+		{
+			float minimumPixels = MinimumDistantTrailPixels * m_mainCamera.pixelWidth / PortraitReferenceWidth;
+			float minimumWorldWidth = minimumPixels * (2f * m_mainCamera.orthographicSize) / m_mainCamera.pixelHeight;
+			width = Mathf.Max(regularWidth, minimumWorldWidth / m_trailBodyCurveWidth);
+		}
+
+		if (width > regularWidth)
+		{
+			SetDistantTrailHead(m_trailHeadCurveWidth * regularWidth / width);
+		}
+		else if (m_usesDistantTrailWidth)
+		{
+			m_trailRenderer.widthCurve = m_trailWidthCurve;
+			m_usesDistantTrailWidth = false;
+		}
+		m_trailRenderer.widthMultiplier = width;
+	}
+
+	private void SetDistantTrailHead(float headWidth)
+	{
+		// Widen the trail behind the ball without widening the point that touches it.
+		if (m_distantTrailWidthCurve == null)
+		{
+			m_distantTrailWidthCurve = new AnimationCurve(m_trailWidthCurve.keys);
+			const float step = 0.001f;
+			float bodySlope = (m_trailWidthCurve.Evaluate(DistantTrailBodyPosition + step)
+				- m_trailWidthCurve.Evaluate(DistantTrailBodyPosition - step)) / (2f * step);
+			m_distantTrailWidthCurve.AddKey(new Keyframe(DistantTrailBodyPosition, m_trailBodyCurveWidth, bodySlope, bodySlope));
+		}
+		Keyframe head = m_distantTrailWidthCurve[0];
+		if (!m_usesDistantTrailWidth || !Mathf.Approximately(head.value, headWidth))
+		{
+			head.value = headWidth;
+			m_distantTrailWidthCurve.MoveKey(0, head);
+			m_trailRenderer.widthCurve = m_distantTrailWidthCurve;
+			m_usesDistantTrailWidth = true;
+		}
 	}
 
 	internal void SetGreenPresentation(bool enabled)

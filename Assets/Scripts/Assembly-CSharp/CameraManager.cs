@@ -68,6 +68,10 @@ public class CameraManager : MonoBehaviour
 
 	private bool m_swingPullbackActive;
 
+	private float m_flightStartHeight;
+	private float m_previousFlightHeight;
+	private float m_descentZoomLead;
+
 	private float m_targetPerfectYDelta;
 
 	private float m_cameraHeight;
@@ -78,9 +82,15 @@ public class CameraManager : MonoBehaviour
 	private const float CompactPortraitAspect = 9f / 16f;
 	private const float TallPortraitTeeScreenShift = 0.09f;
 	private const float CompactPortraitTeeScreenShift = 0.058f;
+	private const float FairwayRestViewportY = 0.38f;
+	private const float FairwayHighViewportY = 2f / 3f;
+	private const float FairwayRiseForHighFraming = 34f;
 	private const float SwingSubjectScale = 0.86f;
 	private const float SwingPullbackDuration = 1f;
 	private const float SwingFlightBlendDuration = 0.25f;
+	private const float DescentLookAheadSeconds = 0.12f;
+	private const float DescentLeadSmoothingSeconds = 0.08f;
+	private const float MaximumDescentLeadFraction = 0.25f;
 	private const float LandscapePuttAspect = 16f / 9f;
 	private const float GreenFramingPadding = 1.1f;
 	private const float GreenFocusWidthFraction = 0.80f;
@@ -130,6 +140,9 @@ public class CameraManager : MonoBehaviour
 		m_cameraHeight = m_cameraHeightGame;
 		m_followBall = true;
 		m_useTeeFraming = false;
+		m_flightStartHeight = m_ball.height;
+		m_previousFlightHeight = m_flightStartHeight;
+		m_descentZoomLead = 0f;
 		if (m_swingPullbackActive)
 		{
 			m_swingPullbackActive = false;
@@ -182,17 +195,39 @@ public class CameraManager : MonoBehaviour
 
 	private void ComputeCameraZoom()
 	{
-		targetOrthographicSize = GetBaseOrthographicSize() + m_shotZoomDelta;
+		float height = m_ball.height;
+		float size = GetBaseOrthographicSize(height);
+		if (IsPortraitFraming && !m_useTeeFraming && m_ball.IsFairwayFlight)
+		{
+			float heightVelocity = (height - m_previousFlightHeight) / Time.fixedDeltaTime;
+			float predictedHeight = height + Mathf.Min(heightVelocity, 0f) * DescentLookAheadSeconds;
+			float maximumLead = (size - GetPortraitMinimumSize()) * MaximumDescentLeadFraction;
+			float lead = Mathf.Min(size - GetBaseOrthographicSize(predictedHeight), maximumLead);
+			float blend = 1f - Mathf.Exp(-Time.fixedDeltaTime / DescentLeadSmoothingSeconds);
+			m_descentZoomLead = Mathf.Min(Mathf.Lerp(m_descentZoomLead, lead, blend), maximumLead);
+			size -= m_descentZoomLead;
+		}
+		else
+		{
+			m_descentZoomLead = 0f;
+		}
+		m_previousFlightHeight = height;
+		targetOrthographicSize = size + m_shotZoomDelta;
 	}
 
-	private float GetBaseOrthographicSize()
+	private float GetPortraitMinimumSize()
 	{
-		float heightAboveZoomThreshold = Mathf.Max((m_ball.height - m_ballStartHeight) * 1.1f - m_minHeightForDezoom, 0f);
+		return m_minOrthographicSize / m_camera.aspect;
+	}
+
+	private float GetBaseOrthographicSize(float height)
+	{
+		float heightAboveZoomThreshold = Mathf.Max((height - m_ballStartHeight) * 1.1f - m_minHeightForDezoom, 0f);
 		float size = Mathf.Clamp(m_minOrthographicSize + heightAboveZoomThreshold * m_ortographicSizePerHeight, m_minOrthographicSize, m_maxOrthographicSize);
 		if (IsPortraitFraming)
 		{
 			// Give the golfer and the start of the flight enough horizontal room.
-			size = Mathf.Max(size, m_minOrthographicSize / m_camera.aspect);
+			size = Mathf.Max(size, GetPortraitMinimumSize());
 		}
 		return size;
 	}
@@ -205,7 +240,7 @@ public class CameraManager : MonoBehaviour
 		}
 
 		m_swingPullbackActive = true;
-		float openingSize = GetBaseOrthographicSize();
+		float openingSize = GetBaseOrthographicSize(m_ball.height);
 		AnimateShotZoom(openingSize / SwingSubjectScale - openingSize, SwingPullbackDuration, Ease.OutCubic);
 	}
 
@@ -236,6 +271,7 @@ public class CameraManager : MonoBehaviour
 		m_shotZoomTween = null;
 		m_shotZoomDelta = 0f;
 		m_swingPullbackActive = false;
+		m_descentZoomLead = 0f;
 	}
 
 	private void ComputeCameraPosition()
@@ -246,6 +282,7 @@ public class CameraManager : MonoBehaviour
 			float halfHeight = targetOrthographicSize;
 			float halfWidth = halfHeight * m_camera.aspect;
 			float perfectOffset = Mathf.Clamp(m_targetPerfectYDelta, -halfHeight * 0.18f, halfHeight * 0.18f);
+			float ballViewportY = FairwayRestViewportY;
 			float teeOffset = 0f;
 			if (m_useTeeFraming)
 			{
@@ -255,8 +292,15 @@ public class CameraManager : MonoBehaviour
 				// Let the perfect-shot offset take over without pushing the tee farther down.
 				teeOffset = Mathf.Max(0f, framingOffset - Mathf.Max(0f, perfectOffset));
 			}
+			else if (m_ball.IsFairwayFlight)
+			{
+				float rise = m_ball.height - m_flightStartHeight;
+				float progress = Mathf.Clamp01(rise / FairwayRiseForHighFraming);
+				ballViewportY = Mathf.SmoothStep(FairwayRestViewportY, FairwayHighViewportY, progress);
+			}
+			float framingOffsetY = (0.5f - ballViewportY) * 2f * halfHeight;
 			m_targetPosition = new Vector3(ballInView.x + halfWidth * 0.16f,
-				ballInView.y + halfHeight * 0.24f + teeOffset + perfectOffset, m_camera.transform.localPosition.z);
+				ballInView.y + framingOffsetY + teeOffset + perfectOffset, m_camera.transform.localPosition.z);
 			return;
 		}
 		float num = m_cameraHeight + Mathf.Max(m_ball.height, m_ballStartHeight) / 2f;
@@ -283,7 +327,7 @@ public class CameraManager : MonoBehaviour
 		greenWidth = 0f;
 		m_hasGreenFocus = false;
 		m_ball.SetGreenPresentation(false);
-		targetOrthographicSize = IsPortraitFraming ? m_minOrthographicSize / m_camera.aspect : m_minOrthographicSize;
+		targetOrthographicSize = IsPortraitFraming ? GetPortraitMinimumSize() : m_minOrthographicSize;
 		targetAngle = 0f;
 		ClearShotZoom();
 		m_targetPerfectYDelta = 0f;

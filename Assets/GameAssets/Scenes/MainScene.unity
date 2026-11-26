@@ -183998,7 +183998,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 174}
+  m_AnchoredPosition: {x: 692, y: 630}
   m_SizeDelta: {x: 1700, y: 286}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2045
@@ -184017,10 +184017,10 @@ RectTransform:
   m_Father: {fileID: 2127}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 190}
-  m_SizeDelta: {x: 0, y: -380}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 692, y: 12}
+  m_SizeDelta: {x: 3000, y: 3700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2046
 RectTransform:
@@ -192816,10 +192816,10 @@ RectTransform:
   m_Father: {fileID: 2502}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 642.9, y: 12}
+  m_SizeDelta: {x: 3000, y: 3700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2464
 RectTransform:
@@ -195582,7 +195582,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 174}
+  m_AnchoredPosition: {x: 692, y: 648}
   m_SizeDelta: {x: 1700, y: 286}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2594
@@ -196330,10 +196330,10 @@ RectTransform:
   m_Father: {fileID: 2815}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 190}
-  m_SizeDelta: {x: 0, y: -380}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 692, y: 12}
+  m_SizeDelta: {x: 3000, y: 3700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2630
 RectTransform:
@@ -218145,6 +218145,7 @@ MonoBehaviour:
   isPlayingOrbitShot: 0
   m_sizePerHeight: 0.1
   m_minHeightForSizeUpdate: 10
+  m_compensatePortraitFlightBallSize: 0
   m_stopOnGreenVelocity: 30
   m_hitGrassSound: {fileID: 1129}
   m_hitWaterSound: {fileID: 1116}
@@ -242095,7 +242096,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 642.9, y: -1667}
+  m_AnchoredPosition: {x: 642.9, y: -1570}
   m_SizeDelta: {x: 3000, y: 4000}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1321953866
