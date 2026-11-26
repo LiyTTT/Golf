@@ -9,7 +9,7 @@ namespace Game.Scene.MainScene.UI
 	public class DailyVipPopup : AClosablePopup
 	{
 		[SerializeField]
-		private PushButton m_closeAnimButton;
+		protected PushButton m_closeAnimButton;
 
 		[SerializeField]
 		protected RectTransform m_panel;

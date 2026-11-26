@@ -1002,6 +1002,7 @@ namespace Game
 		public void UpdateWorld()
 		{
 			WorldElement.ReactivateALL();
+			m_dayTimeController = null;
 			if (m_planet != null)
 			{
 				UnityEngine.Object.Destroy(m_planet.gameObject);
@@ -1036,17 +1037,10 @@ namespace Game
 			}
 			m_planet = UnityEngine.Object.Instantiate(worldData.prefabs[planetIndex], base.transform, true);
 			m_planet.PlaceDecorations();
-			if (m_dayTimeController != null)
+			if (worldId == 0 && worldData.dayTimeController != null)
 			{
-				UnityEngine.Object.Destroy(m_dayTimeController.gameObject);
-			}
-			if (worldData.dayTimeController != null)
-			{
-				m_dayTimeController = UnityEngine.Object.Instantiate(worldData.dayTimeController);
-				if (worldId == 0)
-				{
-					m_dayTimeController.ChangeDaytime(ApplicationManager.datas.dayTime, m_planet);
-				}
+				m_dayTimeController = UnityEngine.Object.Instantiate(worldData.dayTimeController, m_planet.transform);
+				m_dayTimeController.ChangeDaytime(CurrentDayTime, m_planet);
 			}
 			if (worldData.backgroundMusic != null)
 			{
@@ -1057,9 +1051,36 @@ namespace Game
 			feedback.UpdateWorld(worldData);
 		}
 
+		public bool CanChangeDayTime => m_dayTimeController != null && m_planet != null;
+
+		public DaytimeMaterial.DayTime CurrentDayTime
+		{
+			get
+			{
+				DaytimeMaterial.DayTime dayTime = ApplicationManager.datas.dayTime;
+				return IsSelectableDayTime(dayTime) ? dayTime : DaytimeMaterial.DayTime.Day;
+			}
+		}
+
 		public void ChangeDayTime(DaytimeMaterial.DayTime dayTime)
 		{
+			if (!CanChangeDayTime || !IsSelectableDayTime(dayTime))
+			{
+				return;
+			}
+
 			m_dayTimeController.ChangeDaytime(dayTime, m_planet);
+			if (ApplicationManager.datas.dayTime != dayTime)
+			{
+				ApplicationManager.datas.dayTime = dayTime;
+			}
+		}
+
+		private static bool IsSelectableDayTime(DaytimeMaterial.DayTime dayTime)
+		{
+			return dayTime == DaytimeMaterial.DayTime.Day
+				|| dayTime == DaytimeMaterial.DayTime.Night
+				|| dayTime == DaytimeMaterial.DayTime.SunSet;
 		}
 
 		private void ControlTimeScale()

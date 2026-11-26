@@ -1,5 +1,5 @@
 using System;
-using Game;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DaytimeMaterial : MonoBehaviour
@@ -222,6 +222,8 @@ public class DaytimeMaterial : MonoBehaviour
 	private Material spriteDefault;
 
 	private DayTime lastDayTime;
+	private Dictionary<Material, Material> runtimeMaterials;
+	private SpriteRenderer[] decorations;
 
 	public void ChangeDaytime(DayTime dayTime, PlanetManager planet)
 	{
@@ -229,16 +231,18 @@ public class DaytimeMaterial : MonoBehaviour
 		{
 			return;
 		}
-		if (dayTime != DayTime.Grey)
+		if (runtimeMaterials == null)
+		{
+			BindPlanetMaterials(planet);
+		}
+		if (lastDayTime == DayTime.Grey && dayTime != DayTime.Grey)
 		{
 			SpriteRenderer[] componentsInChildren = planet.GetComponentsInChildren<SpriteRenderer>();
 			for (int i = 0; i < componentsInChildren.Length; i++)
 			{
 				componentsInChildren[i].material = spriteDefault;
 			}
-			ApplicationManager.datas.dayTime = dayTime;
 		}
-		SpriteRenderer[] componentsInChildren2 = planet.decorationParent.GetComponentsInChildren<SpriteRenderer>();
 		Color color = dayFloorColor;
 		Color color2 = dayEarthColor;
 		switch (dayTime)
@@ -324,20 +328,88 @@ public class DaytimeMaterial : MonoBehaviour
 			break;
 		}
 		}
-		for (int k = 0; k < componentsInChildren2.Length; k++)
+		for (int k = 0; k < decorations.Length; k++)
 		{
-			switch (componentsInChildren2[k].transform.parent.name)
+			SpriteRenderer decoration = decorations[k];
+			if (decoration == null)
+			{
+				continue;
+			}
+			switch (decoration.transform.parent.name)
 			{
 			case "InnerGrass":
 			case "TopGrass1":
 			case "TopGrass2":
-				componentsInChildren2[k].color = color;
+				decoration.color = color;
 				break;
 			case "OuterGrass1":
 			case "OuterGrass2":
-				componentsInChildren2[k].color = color2;
+				decoration.color = color2;
 				break;
 			}
+		}
+		lastDayTime = dayTime;
+	}
+
+	private void BindPlanetMaterials(PlanetManager planet)
+	{
+		runtimeMaterials = new Dictionary<Material, Material>();
+		bgEarthMat = CloneMaterial(bgEarthMat);
+		bgfloorMat = CloneMaterial(bgfloorMat);
+		hillsMat = CloneMaterial(hillsMat);
+		seaMat = CloneMaterial(seaMat);
+		montainsMat = CloneMaterial(montainsMat);
+		skyMat = CloneMaterial(skyMat);
+		cloudsMat = CloneMaterial(cloudsMat);
+		fairMat = CloneMaterial(fairMat);
+		obstacleWaterMat = CloneMaterial(obstacleWaterMat);
+		obstacleSandMat = CloneMaterial(obstacleSandMat);
+		obstacleGreenMat = CloneMaterial(obstacleGreenMat);
+		poundSparkleMat = CloneMaterial(poundSparkleMat);
+		sandSparkleMat = CloneMaterial(sandSparkleMat);
+		universeBorderMat = CloneMaterial(universeBorderMat);
+		rocksMat = CloneMaterial(rocksMat);
+
+		var materials = new List<Material>();
+		foreach (Renderer renderer in planet.GetComponentsInChildren<Renderer>(true))
+		{
+			renderer.GetSharedMaterials(materials);
+			bool changed = false;
+			for (int i = 0; i < materials.Count; i++)
+			{
+				if (materials[i] != null && runtimeMaterials.TryGetValue(materials[i], out Material runtimeMaterial))
+				{
+					materials[i] = runtimeMaterial;
+					changed = true;
+				}
+			}
+			if (changed)
+			{
+				renderer.sharedMaterials = materials.ToArray();
+			}
+		}
+		decorations = planet.decorationParent.GetComponentsInChildren<SpriteRenderer>(true);
+	}
+
+	private Material CloneMaterial(Material source)
+	{
+		if (!runtimeMaterials.TryGetValue(source, out Material runtimeMaterial))
+		{
+			runtimeMaterial = new Material(source);
+			runtimeMaterials.Add(source, runtimeMaterial);
+		}
+		return runtimeMaterial;
+	}
+
+	private void OnDestroy()
+	{
+		if (runtimeMaterials == null)
+		{
+			return;
+		}
+		foreach (Material runtimeMaterial in runtimeMaterials.Values)
+		{
+			Destroy(runtimeMaterial);
 		}
 	}
 }

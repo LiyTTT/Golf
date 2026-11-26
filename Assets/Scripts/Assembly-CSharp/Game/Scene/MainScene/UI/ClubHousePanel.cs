@@ -336,6 +336,10 @@ namespace Game.Scene.MainScene.UI
 				{
 					m_worldCards[worldId].SetState(AShopCard.State.LockedSelected);
 				}
+				if (m_usePortraitLayout)
+				{
+					MoveScrollBar(m_worldScrollRect, (RectTransform)m_worldCards[worldId].transform);
+				}
 			}
 			ShowWorldPreview(worldId);
 			m_worldSelectedCard = worldId;
@@ -475,7 +479,7 @@ namespace Game.Scene.MainScene.UI
 				}
 				m_characterSelectedCard = characterId;
 				m_characterSelectedImage.sprite = ApplicationManager.assets.golfers[m_characterSelectedCard].shopPreview;
-				MoveScrollBar(m_characterScrollRect, 0f - m_characterCards[m_characterSelectedCard].GetComponent<RectTransform>().anchoredPosition.y);
+				MoveScrollBar(m_characterScrollRect, (RectTransform)m_characterCards[m_characterSelectedCard].transform);
 			}
 			else
 			{
@@ -495,7 +499,7 @@ namespace Game.Scene.MainScene.UI
 				}
 				m_characterSelectedCard = characterId;
 				m_characterSelectedImage.sprite = ApplicationManager.assets.premiumGolfers[m_characterSelectedCard].shopPreview;
-				MoveScrollBar(m_characterScrollRect, 0f - m_premiumCharacterCards[m_characterSelectedCard].GetComponent<RectTransform>().anchoredPosition.y);
+				MoveScrollBar(m_characterScrollRect, (RectTransform)m_premiumCharacterCards[m_characterSelectedCard].transform);
 			}
 			m_isCharacterSelectedCardPremium = isPremium;
 		}
@@ -540,7 +544,11 @@ namespace Game.Scene.MainScene.UI
 					m_freeTryButton.gameObject.SetActive(true);
 				}
 			}
-			MoveScrollBar(m_characterScrollRect, 0f - m_characterCards[Mathf.Clamp(m_characterSelectedCard, 0, Mathf.Max(0, m_characterCards.Count - 1))].GetComponent<RectTransform>().anchoredPosition.y);
+			var cards = m_usePortraitLayout && m_isCharacterSelectedCardPremium ? m_premiumCharacterCards : m_characterCards;
+			RectTransform selectedCard = cards.Count > 0
+				? (RectTransform)cards[Mathf.Clamp(m_characterSelectedCard, 0, cards.Count - 1)].transform
+				: null;
+			MoveScrollBar(m_characterScrollRect, selectedCard, rebuildLayout: true);
 		}
 
 		private void RefreshDefaultCharacterMissionText()
@@ -620,20 +628,42 @@ namespace Game.Scene.MainScene.UI
 			m_missionText.text = string.Format(ScriptLocalization.mission_new_golfer, arg);
 		}
 
-		private void MoveScrollBar(ScrollRect scrollRect, float cardAnchorPosition)
+		private void MoveScrollBar(ScrollRect scrollRect, RectTransform card, bool rebuildLayout = false)
 		{
-			float viewportHeight = scrollRect.viewport.rect.height;
-			float maxScroll = Mathf.Max(0f, scrollRect.content.rect.height - viewportHeight);
-			float value = Mathf.Clamp(cardAnchorPosition - viewportHeight / 2f, 0f, maxScroll);
-			if (m_usePortraitLayout)
+			RectTransform content = scrollRect.content;
+			RectTransform viewport = scrollRect.viewport;
+			if (!m_usePortraitLayout)
 			{
-				scrollRect.StopMovement();
-				scrollRect.content.anchoredPosition = new Vector2(scrollRect.content.anchoredPosition.x, value);
+				if (card != null)
+				{
+					float maxScroll = Mathf.Max(0f, content.rect.height - viewport.rect.height);
+					float targetY = Mathf.Clamp(-card.anchoredPosition.y - viewport.rect.height * 0.5f, 0f, maxScroll);
+					content.DOAnchorPosY(targetY, 0.5f);
+				}
+				return;
 			}
-			else
+			if (rebuildLayout)
 			{
-				scrollRect.content.DOAnchorPosY(value, 0.5f);
+				LayoutRebuilder.ForceRebuildLayoutImmediate(content);
 			}
+			Rect visibleRect = viewport.rect;
+			float maxOffset = Mathf.Max(0f, content.rect.height - visibleRect.height);
+			float offset = 0f;
+			if (maxOffset > 0f && card != null && card.gameObject.activeInHierarchy)
+			{
+				Bounds cardBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, card);
+				offset = content.anchoredPosition.y;
+				if (cardBounds.max.y > visibleRect.yMax)
+				{
+					offset += visibleRect.yMax - cardBounds.max.y;
+				}
+				else if (cardBounds.min.y < visibleRect.yMin)
+				{
+					offset += visibleRect.yMin - cardBounds.min.y;
+				}
+			}
+			scrollRect.StopMovement();
+			content.anchoredPosition = new Vector2(0f, Mathf.Clamp(offset, 0f, maxOffset));
 		}
 
 		private void OnWorldSelect(int worldId, bool isPremium)
@@ -695,6 +725,13 @@ namespace Game.Scene.MainScene.UI
 				m_worldCards[i].Configure(i);
 			}
 			ShowWorldPreview(m_worldSelectedCard);
+			if (m_usePortraitLayout)
+			{
+				RectTransform selectedCard = m_worldSelectedCard >= 0 && m_worldSelectedCard < m_worldCards.Count
+					? (RectTransform)m_worldCards[m_worldSelectedCard].transform
+					: null;
+				MoveScrollBar(m_worldScrollRect, selectedCard, rebuildLayout: true);
+			}
 		}
 
 		private void OnBallSelect(int ballId, bool isPremium)
@@ -743,7 +780,7 @@ namespace Game.Scene.MainScene.UI
 			m_ballSelectedImage.sprite = ApplicationManager.assets.balls[m_ballSelectedCard].ballSprite;
 			m_missionText.text = LocalizationManager.GetTermTranslation(ApplicationManager.assets.balls[ballId].ballTooltip);
 			m_missionText.color = ApplicationManager.assets.balls[m_ballSelectedCard].ballColor;
-			MoveScrollBar(m_ballScrollRect, 0f - m_ballCards[m_ballSelectedCard].GetComponent<RectTransform>().anchoredPosition.y);
+			MoveScrollBar(m_ballScrollRect, (RectTransform)m_ballCards[m_ballSelectedCard].transform);
 		}
 
 		private static bool IsBallOwned(int ballId)
@@ -789,16 +826,20 @@ namespace Game.Scene.MainScene.UI
 			{
 				m_ballSelectedCard = 0;
 			}
-			if (ApplicationManager.datas.selectedBallId == 0)
+			if (m_ballSelectedCard == 0)
 			{
 				m_missionText.text = string.Empty;
 				m_ballSelectedImage.sprite = ApplicationManager.assets.balls[0].ballSprite;
+				if (m_usePortraitLayout)
+				{
+					MoveScrollBar(m_ballScrollRect, null, rebuildLayout: true);
+				}
 				return;
 			}
 			m_ballSelectedImage.sprite = ApplicationManager.assets.balls[m_ballSelectedCard].ballSprite;
 			m_missionText.text = LocalizationManager.GetTermTranslation(ApplicationManager.assets.balls[m_ballSelectedCard].ballTooltip);
 			m_missionText.color = ApplicationManager.assets.balls[m_ballSelectedCard].ballColor;
-			MoveScrollBar(m_ballScrollRect, 0f - m_ballCards[m_ballSelectedCard].GetComponent<RectTransform>().anchoredPosition.y);
+			MoveScrollBar(m_ballScrollRect, (RectTransform)m_ballCards[m_ballSelectedCard].transform, rebuildLayout: true);
 		}
 
 		private void OnFreeTryBallButtonPressed()

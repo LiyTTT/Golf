@@ -1,3 +1,4 @@
+using LBT.AdFrame;
 using UnityEngine;
 
 public class HapticFeedback : MonoBehaviour
@@ -16,58 +17,95 @@ public class HapticFeedback : MonoBehaviour
 		Warning = 2
 	}
 
+	public static bool IsSupported
+	{
+		get
+		{
+#if UNITY_EDITOR
+			return true;
+#elif UNITY_WEBGL && WEB_WEIXIN
+			return AdMgr.CurSdk is WxSdk;
+#elif UNITY_WEBGL && WEB_TT
+			return AdMgr.CurSdk is TTSdk;
+#elif UNITY_ANDROID
+			return AdMgr.CurSdk is AndroidApkSdk;
+#else
+			return false;
+#endif
+		}
+	}
+
 	public void DoNotificationHapticError()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(NotificationType.Error);
 	}
 
 	public void DoNotificationHapticSuccess()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(NotificationType.Success);
 	}
 
 	public void DoNotificationHapticWarning()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(NotificationType.Warning);
 	}
 
 	public void DoSelectionHaptic()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(HapticForce.Light);
 	}
 
 	public void DoLightImapactHaptic()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(HapticForce.Light);
 	}
 
 	public void DoMediumImapactHaptic()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(HapticForce.Medium);
 	}
 
 	public void DoHeavyImapactHaptic()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(HapticForce.Heavy);
 	}
 
 	public static void DoHaptic()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(HapticForce.Medium);
 	}
 
 	public static void DoHaptic(HapticForce type)
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		if (!AdMgr.VirbeToggleIsOn || !IsSupported)
+		{
+			return;
+		}
+
+		long milliseconds = 50;
+		switch (type)
+		{
+			case HapticForce.Light:
+				milliseconds = 30;
+				break;
+			case HapticForce.Heavy:
+				milliseconds = 75;
+				break;
+		}
+#if UNITY_EDITOR
+		Debug.Log($"[HapticFeedback] Editor preview: {milliseconds} ms");
+#else
+		AdMgr.Instance.Vibrate(milliseconds);
+#endif
 	}
 
 	public static void DoHaptic(NotificationType type)
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic(type == NotificationType.Error ? HapticForce.Heavy : HapticForce.Medium);
 	}
 
 	public static void DoFallbackHapticNope()
 	{
-		Debug.Log("HapticFeedback is not support on this platform");
+		DoHaptic();
 	}
 }

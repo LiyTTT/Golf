@@ -7,6 +7,7 @@ using System.Threading;
 using Game.Types;
 using Game.UI;
 using I2.Loc;
+using LBT.AdFrame;
 using UnityEngine;
 
 namespace Game
@@ -19,7 +20,7 @@ namespace Game
 		{
 			public bool soundActive = true;
 
-			public bool vibrationActive = false;
+			public bool vibrationActive = true;
 
 			public float sfxVolume = 1f;
 
@@ -30,6 +31,7 @@ namespace Game
 			public static PlayerPrefDatas LoadDatas()
 			{
 				PlayerPrefDatas playerPrefDatas = new PlayerPrefDatas();
+				playerPrefDatas.vibrationActive = PlayerPrefs.GetInt(AdMgr.VirbeToggleKey, 1) != 0;
 				if (PlayerPrefs.HasKey("muM46mbgv4674mblh353"))
 				{
 					playerPrefDatas.soundActive = PlayerPrefs.GetInt("muM46mbgv4674mblh353") != 0;
@@ -476,12 +478,14 @@ namespace Game
 		{
 			get
 			{
-				return false;
+				return m_playerPrefDatas.vibrationActive;
 			}
 			set
 			{
-				dirty = true;
-				m_playerPrefDatas.vibrationActive = false;
+				m_playerPrefDatas.vibrationActive = value;
+				AdMgr.VirbeToggleIsOn = value;
+				PlayerPrefs.SetInt(AdMgr.VirbeToggleKey, value ? 1 : 0);
+				PlayerPrefs.Save();
 			}
 		}
 
@@ -983,6 +987,7 @@ namespace Game
 		public void LoadDatas()
 		{
 			m_playerPrefDatas = PlayerPrefDatas.LoadDatas();
+			AdMgr.VirbeToggleIsOn = m_playerPrefDatas.vibrationActive;
 			SavedDatas.LoadCloudDatas(OnCloudDatasLoaded);
 		}
 

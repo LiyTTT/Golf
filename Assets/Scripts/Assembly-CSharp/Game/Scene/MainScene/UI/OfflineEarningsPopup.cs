@@ -1,4 +1,4 @@
-using System;
+using AdsManagement;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,34 +7,172 @@ namespace Game.Scene.MainScene.UI
 {
 	public class OfflineEarningsPopup : DailyVipPopup
 	{
+		private const int PreviewCoinGain = 150000;
+		private const int RewardedMultiplier = 3;
+		private const float StandardClaimDelay = 1.5f;
+
 		[SerializeField]
 		private Text m_gainText;
-
-		private int m_coinGain;
+		[SerializeField]
+		private Text m_coinText;
+		[SerializeField]
+		private Button m_3get;
+		[SerializeField]
+		private Text m_3coinText;
 
 		private float m_panelContainerBaseYPosition;
+		private Tween m_revealStandardClaim;
+		private bool m_hasStarted;
+		private bool m_hasClaimed;
+		private bool m_rewardInProgress;
+		private int m_rewardRequestId;
+
+		protected override void OnEnable()
+		{
+			m_hasClaimed = false;
+			m_rewardInProgress = false;
+			m_closeAnimButton.gameObject.SetActive(false);
+			SetClaimButtonsInteractable(true);
+			RefreshCoinTexts();
+			m_revealStandardClaim = DOVirtual.DelayedCall(StandardClaimDelay, ShowStandardClaim);
+			if (m_hasStarted)
+			{
+				m_background.DOFade(0.45f, 0.5f).SetEase(Ease.OutQuint);
+				AnimateOpen();
+			}
+			base.OnEnable();
+		}
 
 		protected override void Start()
 		{
 			base.Start();
-			m_coinGain = 150000;
-			m_gainText.text = m_coinGain.ToString("n0", ApplicationManager.currentCulture);
+			if (m_3get != null)
+			{
+				m_3get.onClick.AddListener(OnRewardedClick);
+			}
 			m_panelContainerBaseYPosition = m_panel.localPosition.y;
+			m_hasStarted = true;
+			AnimateOpen();
+		}
+
+		protected override void OnDisable()
+		{
+			m_rewardRequestId++;
+			m_revealStandardClaim?.Kill();
+			m_revealStandardClaim = null;
+			m_panel.DOKill();
+			m_background.DOKill();
+			base.OnDisable();
+		}
+
+		protected override void OnDestroy()
+		{
+			if (m_3get != null)
+			{
+				m_3get.onClick.RemoveListener(OnRewardedClick);
+			}
+			base.OnDestroy();
+		}
+
+		public override bool IsClosable()
+		{
+			return !m_rewardInProgress && !m_hasClaimed;
+		}
+
+		private void AnimateOpen()
+		{
 			m_panel.localPosition = new Vector3(m_panel.localPosition.x, m_panelContainerScreenYDelta, 0f);
 			m_panel.DOLocalMoveY(m_panelContainerBaseYPosition, 0.5f).SetEase(Ease.OutBack, 1f);
 		}
 
+		private void RefreshCoinTexts()
+		{
+			string coinText = PreviewCoinGain.ToString("n0", ApplicationManager.currentCulture);
+			m_gainText.text = coinText;
+			if (m_coinText != null)
+			{
+				m_coinText.text = coinText;
+			}
+			if (m_3coinText != null)
+			{
+				m_3coinText.text = (PreviewCoinGain * RewardedMultiplier).ToString("n0", ApplicationManager.currentCulture);
+			}
+		}
+
+		private void ShowStandardClaim()
+		{
+			m_revealStandardClaim = null;
+			m_closeAnimButton.gameObject.SetActive(true);
+		}
+
+		private void SetClaimButtonsInteractable(bool interactable)
+		{
+			m_closeAnimButton.isInteractable = interactable;
+			if (m_3get != null)
+			{
+				m_3get.interactable = interactable && ApplicationManager.canWatchRewardedVideo;
+			}
+		}
+
 		protected override void OnCloseClick()
 		{
-			ApplicationManager.datas.coins += m_coinGain;
-			base.UIManager.sceneManager.UpdateCurrencies();
-			for (int i = 0; i < m_particles.Length; i++)
+			if (!m_rewardInProgress && m_closeAnimButton.gameObject.activeSelf)
 			{
-				m_particles[i].Play();
+				ClaimCoins(PreviewCoinGain);
 			}
-			Tweener tweener = m_panel.DOLocalMoveY(m_panelContainerScreenYDelta * 1f, 0.5f).SetEase(Ease.InBack).SetDelay(0.7f);
-			tweener.onComplete = (TweenCallback)Delegate.Combine(tweener.onComplete, new TweenCallback(Close));
-			m_background.DOFade(0f, 0.5f).SetDelay(0.7f).SetEase(Ease.InQuint);
+		}
+
+		private void OnRewardedClick()
+		{
+			if (m_hasClaimed || m_rewardInProgress || !ApplicationManager.canWatchRewardedVideo)
+			{
+				return;
+			}
+
+			m_rewardInProgress = true;
+			SetClaimButtonsInteractable(false);
+			int requestId = ++m_rewardRequestId;
+			// A second popup would replace and close this one.
+			UIManager.sceneManager.ShowRewarded(adEvent => OnRewardedEvent(requestId, adEvent), showLoadingScreen: false);
+		}
+
+		private void OnRewardedEvent(int requestId, RewardedVideoEvent adEvent)
+		{
+			if (!isActiveAndEnabled || requestId != m_rewardRequestId || !m_rewardInProgress)
+			{
+				return;
+			}
+
+			switch (adEvent)
+			{
+				case RewardedVideoEvent.Rewarded:
+					m_rewardInProgress = false;
+					UIManager.sceneManager.rewardedShown = true;
+					ClaimCoins(PreviewCoinGain * RewardedMultiplier);
+					break;
+				case RewardedVideoEvent.Closed:
+				case RewardedVideoEvent.Failed:
+					m_rewardInProgress = false;
+					SetClaimButtonsInteractable(true);
+					break;
+			}
+		}
+
+		private void ClaimCoins(int amount)
+		{
+			if (m_hasClaimed)
+			{
+				return;
+			}
+
+			m_hasClaimed = true;
+			m_revealStandardClaim?.Kill();
+			m_revealStandardClaim = null;
+			SetClaimButtonsInteractable(false);
+			UIManager.sceneManager.AddCoins(amount);
+			m_panel.DOKill();
+			m_background.DOKill();
+			base.OnCloseClick();
 		}
 	}
 }

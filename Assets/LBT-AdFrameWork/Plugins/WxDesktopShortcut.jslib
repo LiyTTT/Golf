@@ -1,4 +1,10 @@
 mergeInto(LibraryManager.library, {
+  LbtWxVibrateShort: function () {
+    if (typeof wx !== "undefined" && typeof wx.vibrateShort === "function") {
+      wx.vibrateShort({ type: "light" });
+    }
+  },
+
   WxAddShortcut: function () {
     try {
       if (typeof wx === "undefined") {

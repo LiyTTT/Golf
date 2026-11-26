@@ -408,16 +408,18 @@ namespace LBT.AdFrame {
 #endif
 		}
 
-#if UNITY_WEBGL && !UNITY_EDITOR
-        // 在类的开头添加这行代码来声明外部JavaScript方法
-        [System.Runtime.InteropServices.DllImport("__Internal")]
-        private static extern void TryVibrate();
+#if !UNITY_EDITOR
+		[System.Runtime.InteropServices.DllImport("__Internal")]
+		private static extern void LbtWxVibrateShort();
 #endif
 
+		public override void Vibrate(long milliseconds = 0) {
+			VibrateShort();
+		}
+
 		public void VibrateShort() {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            // 调用JavaScript方法
-            TryVibrate();
+#if !UNITY_EDITOR
+			LbtWxVibrateShort();
 #endif
 		}
 

@@ -12,6 +12,8 @@ namespace Game.Scene.MainScene.UI
 {
 	public class EndGamePanel : AUIPanel
 	{
+		private const int RewardedCoinMultiplier = 3;
+
 		[SerializeField]
 		private FeedbackManager feedback;
 
@@ -99,6 +101,11 @@ namespace Game.Scene.MainScene.UI
 
 		[SerializeField]
 		private GameObject m_squareExclamation;
+
+		[SerializeField]
+		private Text m_distance;
+		[SerializeField]
+		private Text m_3coins;
 
 		private bool m_isJackpotReady;
 
@@ -261,30 +268,30 @@ namespace Game.Scene.MainScene.UI
 				}
 				switch (holeScore)
 				{
-				case GameManager.HoleScores.Birdie:
-					m_endGameTooltipText.text = ScriptLocalization.scored_birdie;
-					if (m_birdImage != null)
-					{
-						m_birdImage.sprite = m_birdImages[0];
-					}
-					m_holeScoreMultiplier = ApplicationManager.config.game.holescoreMultipliers[0];
-					break;
-				case GameManager.HoleScores.Eagle:
-					m_endGameTooltipText.text = ScriptLocalization.scored_eagle;
-					if (m_birdImage != null)
-					{
-						m_birdImage.sprite = m_birdImages[1];
-					}
-					m_holeScoreMultiplier = ApplicationManager.config.game.holescoreMultipliers[1];
-					break;
-				case GameManager.HoleScores.Albatros:
-					m_endGameTooltipText.text = ScriptLocalization.scored_albatros;
-					if (m_birdImage != null)
-					{
-						m_birdImage.sprite = m_birdImages[2];
-					}
-					m_holeScoreMultiplier = ApplicationManager.config.game.holescoreMultipliers[2];
-					break;
+					case GameManager.HoleScores.Birdie:
+						m_endGameTooltipText.text = ScriptLocalization.scored_birdie;
+						if (m_birdImage != null)
+						{
+							m_birdImage.sprite = m_birdImages[0];
+						}
+						m_holeScoreMultiplier = ApplicationManager.config.game.holescoreMultipliers[0];
+						break;
+					case GameManager.HoleScores.Eagle:
+						m_endGameTooltipText.text = ScriptLocalization.scored_eagle;
+						if (m_birdImage != null)
+						{
+							m_birdImage.sprite = m_birdImages[1];
+						}
+						m_holeScoreMultiplier = ApplicationManager.config.game.holescoreMultipliers[1];
+						break;
+					case GameManager.HoleScores.Albatros:
+						m_endGameTooltipText.text = ScriptLocalization.scored_albatros;
+						if (m_birdImage != null)
+						{
+							m_birdImage.sprite = m_birdImages[2];
+						}
+						m_holeScoreMultiplier = ApplicationManager.config.game.holescoreMultipliers[2];
+						break;
 				}
 				AnimateHoleMutliplierText();
 				if ((float)score >= ApplicationManager.config.game.characterUnlockDistance[Mathf.Min(ApplicationManager.datas.GetWorldCurrentGoal(ApplicationManager.datas.selectedWorldId), ApplicationManager.config.game.characterUnlockDistance.Length - 1)] && ApplicationManager.datas.GetWorldCurrentGoal(ApplicationManager.datas.selectedWorldId) <= ApplicationManager.config.game.characterUnlockDistance.Length - 1)
@@ -294,18 +301,18 @@ namespace Game.Scene.MainScene.UI
 						UIManager.sceneManager.lastUnlockedCharacter = ApplicationManager.datas.UnlockRandomCharacter();
 						switch (ApplicationManager.datas.unlockedCharacterCount)
 						{
-						case 2:
-							AnalyticsManager.NewDesignEvent("progression", "objective", "objective_1");
-							AnalyticsManager.NewDesignEvent("1st_objective", false, true);
-							break;
-						case 3:
-							AnalyticsManager.NewDesignEvent("progression", "objective", "objective_2");
-							AnalyticsManager.NewDesignEvent("2nd_objective", false, true, false, true);
-							break;
-						case 4:
-							AnalyticsManager.NewDesignEvent("progression", "objective", "objective_3");
-							AnalyticsManager.NewDesignEvent("3rd_objective", false, true);
-							break;
+							case 2:
+								AnalyticsManager.NewDesignEvent("progression", "objective", "objective_1");
+								AnalyticsManager.NewDesignEvent("1st_objective", false, true);
+								break;
+							case 3:
+								AnalyticsManager.NewDesignEvent("progression", "objective", "objective_2");
+								AnalyticsManager.NewDesignEvent("2nd_objective", false, true, false, true);
+								break;
+							case 4:
+								AnalyticsManager.NewDesignEvent("progression", "objective", "objective_3");
+								AnalyticsManager.NewDesignEvent("3rd_objective", false, true);
+								break;
 						}
 						m_endGameTooltipText.text = ScriptLocalization.new_character;
 						UIManager.sceneManager.characterUnlocked = true;
@@ -326,21 +333,21 @@ namespace Game.Scene.MainScene.UI
 				}
 				switch (elementType)
 				{
-				case WorldElement.WorldElementType.Fair:
-					m_endGameTooltipText.text = ScriptLocalization.on_fairway;
-					break;
-				case WorldElement.WorldElementType.Bunker:
-					m_endGameTooltipText.text = ScriptLocalization.on_bunker;
-					break;
-				case WorldElement.WorldElementType.Water:
-					m_endGameTooltipText.text = LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[ApplicationManager.datas.selectedWorldId].waterName);
-					break;
-				case WorldElement.WorldElementType.Obstacle:
-					m_endGameTooltipText.text = ScriptLocalization.on_obstacle;
-					break;
-				case WorldElement.WorldElementType.Green:
-					m_endGameTooltipText.text = ScriptLocalization.on_green;
-					break;
+					case WorldElement.WorldElementType.Fair:
+						m_endGameTooltipText.text = ScriptLocalization.on_fairway;
+						break;
+					case WorldElement.WorldElementType.Bunker:
+						m_endGameTooltipText.text = ScriptLocalization.on_bunker;
+						break;
+					case WorldElement.WorldElementType.Water:
+						m_endGameTooltipText.text = LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[ApplicationManager.datas.selectedWorldId].waterName);
+						break;
+					case WorldElement.WorldElementType.Obstacle:
+						m_endGameTooltipText.text = ScriptLocalization.on_obstacle;
+						break;
+					case WorldElement.WorldElementType.Green:
+						m_endGameTooltipText.text = ScriptLocalization.on_green;
+						break;
 				}
 			}
 			if (ApplicationManager.datas.selectedBallId == 1 || ApplicationManager.datas.selectedBallId == 4)
@@ -354,6 +361,14 @@ namespace Game.Scene.MainScene.UI
 				m_goldenBallParticles.Stop();
 			}
 			m_coinGain = earnedCoins;
+			if (m_distance != null)
+			{
+				m_distance.text = score.ToString("n0", ApplicationManager.currentCulture) + " " + ScriptLocalization.distance_unit_abrevation;
+			}
+			if (m_3coins != null)
+			{
+				m_3coins.text = (m_coinGain * RewardedCoinMultiplier).ToString("n0", ApplicationManager.currentCulture);
+			}
 			m_coinGainText.text = (m_coinGain / m_holeScoreMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			UICurrencyUpdater.Update(m_coinGain / m_holeScoreMultiplier, m_coinGain / m_holeScoreMultiplier);
 			UICurrencyUpdater.TriggerUpdate(0f);
@@ -512,22 +527,22 @@ namespace Game.Scene.MainScene.UI
 			}
 			switch (adEvent)
 			{
-			case RewardedVideoEvent.Closed:
-			case RewardedVideoEvent.Failed:
-				m_rewardInProgress = false;
-				m_collectCoinsButton.isInteractable = true;
-				m_collectCoinsRewardButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
-				UIManager.ClosePopup<ProcessingPopup>();
-				break;
-			case RewardedVideoEvent.Rewarded:
-				m_rewardedVideoRewarded = true;
-				UIManager.sceneManager.rewardedShown = true;
-				AnalyticsManager.NewDesignEvent("rewarded_shown", false, true);
-				AnalyticsManager.NewDesignEvent("rewarded_triple", false, true);
-				AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_triple");
-				AnimateRewardMutliplierText("x3", 3);
-				UIManager.ClosePopup<ProcessingPopup>();
-				break;
+				case RewardedVideoEvent.Closed:
+				case RewardedVideoEvent.Failed:
+					m_rewardInProgress = false;
+					m_collectCoinsButton.isInteractable = true;
+					m_collectCoinsRewardButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
+					UIManager.ClosePopup<ProcessingPopup>();
+					break;
+				case RewardedVideoEvent.Rewarded:
+					m_rewardedVideoRewarded = true;
+					UIManager.sceneManager.rewardedShown = true;
+					AnalyticsManager.NewDesignEvent("rewarded_shown", false, true);
+					AnalyticsManager.NewDesignEvent("rewarded_triple", false, true);
+					AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_triple");
+					AnimateRewardMutliplierText("x" + RewardedCoinMultiplier, RewardedCoinMultiplier);
+					UIManager.ClosePopup<ProcessingPopup>();
+					break;
 			}
 		}
 
