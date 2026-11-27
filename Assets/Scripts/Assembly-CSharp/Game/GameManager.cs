@@ -864,7 +864,7 @@ namespace Game
 				}
 				ApplicationManager.datas.SaveDatas();
 			}
-			// 角色免费试用：打完一局后恢复为试用前的球手
+			// Restore the selected golfer at the end of the trial round.
 			if (ApplicationManager.EndCharacterFreeTry())
 			{
 				UpdateGolfer();

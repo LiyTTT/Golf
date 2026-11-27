@@ -49,42 +49,14 @@ namespace LBT.AdFrame {
 			if (LoginSuccess) return;
 		}
 		public void TTLogin(Action<int> loginCallBack) {
-			TTLoginForServer((success, code) => {
-				if (success) {
-					loginCallBack?.Invoke(1);
-				}
-				else {
-					Toast.MakeToast(new ToastObj() { text = "当前游戏暂未登录可能会影响到某些功能", pos = ToastPos.CENTER });
-					loginCallBack?.Invoke(0);
-				}
-			});
-		}
-
-		/// <summary>
-		/// 抖音登录并回传 code，供服务器 MiniGame/login 换 openid。
-		/// </summary>
-		public void TTLoginForServer(Action<bool, string> loginCallBack) {
-#if UNITY_EDITOR
-			// Editor 无真实抖音 code，传空给服务器
-			Debug.Log("[TTSdk] Editor 联调，code 传空");
-			loginCallBack?.Invoke(true, string.Empty);
-			return;
-#endif
-#if UNITY_WEBGL && WEB_TT
 			TTAccount.OnLoginSuccessCallback loginSuccessCallback = (string code, string msg, bool isLogin) => {
-				Debug.Log("[TTSdk] Login success isLogin=" + isLogin + " codeLen=" + (code != null ? code.Length : 0));
-				LoginSuccess = true;
-				loginCallBack?.Invoke(true, code);
+				loginCallBack(1);
 			};
 			TTAccount.OnLoginFailedCallback loginFailedCallback = (string errmsg) => {
-				Debug.LogWarning("[TTSdk] Login fail: " + errmsg);
 				Toast.MakeToast(new ToastObj() { text = "当前游戏暂未登录可能会影响到某些功能", pos = ToastPos.CENTER });
-				loginCallBack?.Invoke(false, null);
 			};
 			TT.Login(loginSuccessCallback, loginFailedCallback);
-#else
-			loginCallBack?.Invoke(false, null);
-#endif
+
 		}
 
 		#region Banner广告
@@ -212,18 +184,10 @@ namespace LBT.AdFrame {
 #endif
 			rewardedVideoAd = TT.CreateRewardedVideoAd(RewardVideoId, (bool end, int code) => {
 				if (end) {
-					Debug.Log("激励视频看完，发放奖励");
-					AdMgr.InvokeOnRewardFinish();
 					_rewardSuccess?.Invoke();
-				}
-				else {
-					// 未看完关闭：必须通知 Close，否则结算页 Loading（ProcessingPopup）会一直卡住
-					Debug.Log("激励视频未看完关闭，不发放奖励");
-					AdMgr.InvokeOnRewardClose();
 				}
 			}, (int code, string err) => {
 				Debug.LogError("激励广告 错误 ： " + code + "  " + err);
-				AdMgr.InvokeOnRewardError();
 				Toast.MakeToast(new ToastObj() { text = "广告尚未准备好，请稍后再试！" });
 			});
 			rewardedVideoAd.Load();
@@ -245,31 +209,14 @@ namespace LBT.AdFrame {
 			Debug.Log("调用TT.CheckCommonUse");
 		}
 
-		public override void AddShortcut() {
+		public void AddShortcut() {
 			Debug.Log("调用TT.AddShortcut");
-#if UNITY_EDITOR
-			Toast.ShowToast("编辑器模式：添加到桌面", ToastLength.LENGTH_SHORT);
-			return;
-#endif
-#if UNITY_WEBGL && WEB_TT
-			TT.AddShortcut((bool install) => { Debug.Log("调用TT.AddShortcut结果" + install); });
-#endif
+			TT.AddShortcut((bool install) => { Debug.Log("调用S.AddShortcut结果" + install); });
 		}
 
-		public override void CheckShortcut(Action<bool> onResult = null) {
+		public void CheckShortcut() {
 			Debug.Log("调用TT.CheckShortcut");
-#if UNITY_EDITOR
-			onResult?.Invoke(false);
-			return;
-#endif
-#if UNITY_WEBGL && WEB_TT
-			TT.CheckShortcut((bool install) => {
-				Debug.Log("调用当前桌面是否添加icon结果" + install);
-				onResult?.Invoke(install);
-			});
-#else
-			onResult?.Invoke(false);
-#endif
+			TT.CheckShortcut((bool install) => { Debug.Log("调用当前桌面是否添加icon结果" + install); });
 		}
 
 		public void GetSystemInfo() {
@@ -372,8 +319,8 @@ namespace LBT.AdFrame {
 					Fail = (ErrorInfo) => { Debug.LogWarning($"[TTSdk] GetFeedData fail: {ErrorInfo.ErrorCode} {ErrorInfo.ErrMsg}"); },
 				};
 				TT.GetFeedData(getFeedParam);
+				StoreFeedData();
 			}
-			StoreFeedData();
 		}
 
 		public static void StoreFeedData() {
@@ -456,11 +403,6 @@ namespace LBT.AdFrame {
 		/// <param name="sceneId">场景ID</param>
 		/// <param name="callback">回调, int: 0成功, -1失败</param>
 		public static void RequestFeedSubscribe(int sceneId, Action<int> callback) {
-#if UNITY_EDITOR
-			Debug.Log("编辑器不支持 RequestFeedSubscribe，跳过");
-			callback?.Invoke(-1);
-			return;
-#endif
 #if UNITY_WEBGL && WEB_TT
 			JsonData optionJson = new JsonData();
 			optionJson["type"] = "play";
@@ -567,12 +509,6 @@ namespace LBT.AdFrame {
 		}
 
 		public static void CheckFeedSub(int sceneId, Action<int> callback) {
-#if UNITY_EDITOR
-			// Feed 订阅依赖 UNBridge，仅抖音宿主支持，Editor 会抛 NotSupportedException
-			Debug.Log("编辑器不支持 CheckFeedSubscribeStatus，跳过");
-			callback?.Invoke(-1);
-			return;
-#endif
 #if UNITY_WEBGL && WEB_TT
 			JsonData optionJson = new JsonData();
 			optionJson["type"] = "play";

@@ -10,7 +10,7 @@ using UnityEngine.Networking;
 namespace Game.Net
 {
 	/// <summary>
-	/// 小游戏登录 + 存档同步（MiniGame/login、Account/SaveDate）。
+	/// Mini-game login and save sync via MiniGame/login and Account/SaveDate.
 	/// </summary>
 	public class MiniGameAccountService : MonoBehaviour
 	{
@@ -145,13 +145,13 @@ namespace Game.Net
 			}
 			catch (Exception ex)
 			{
-				Debug.LogWarning("[MiniGameAccount] 解析存档失败: " + ex.Message);
+				Debug.LogWarning("[MiniGameAccount] Could not parse save: " + ex.Message);
 				return null;
 			}
 		}
 
 		/// <summary>
-		/// 抖音/微信登录拿 code → 服务器 login → 返回云存档（无则 null）。
+		/// Get a Douyin or WeChat login code, log in to the server, and return the cloud save if present.
 		/// </summary>
 		public void LoginAndFetchSave(Action<GameDatas.SavedDatas> onComplete)
 		{
@@ -173,17 +173,17 @@ namespace Game.Net
 
 			yield return StartCoroutine(RequestPlatformCode((ok, code, anon) =>
 			{
-				// 拿不到 code 时按空字符串传给服务器
+				// Send an empty code when the host provides none.
 				platformCode = string.IsNullOrEmpty(code) ? string.Empty : code;
 				anonymousCode = string.IsNullOrEmpty(anon) ? string.Empty : anon;
 				if (!ok || string.IsNullOrEmpty(platformCode))
 				{
-					Debug.LogWarning("[MiniGameAccount] 未获取到平台 code，将传空值登录");
+					Debug.LogWarning("[MiniGameAccount] No platform login code received. Logging in with an empty code.");
 				}
 			}));
 
 			string cachedOpenId = PlayerPrefs.GetString(MiniGameServerConfig.PrefsOpenIdKey, string.Empty);
-			// 有缓存 openid 时优先直登；否则用 code（可为空）走服务器登录
+			// Prefer the cached openid. Otherwise log in with the platform code.
 			if (!string.IsNullOrEmpty(cachedOpenId) && string.IsNullOrEmpty(platformCode))
 			{
 				yield return StartCoroutine(PostLogin(string.Empty, string.Empty, cachedOpenId, onComplete));
@@ -198,54 +198,52 @@ namespace Game.Net
 		private IEnumerator RequestPlatformCode(Action<bool, string, string> done)
 		{
 #if UNITY_EDITOR
-			// Editor 联调：无平台 code，传空字符串给服务器
-			Debug.Log("[MiniGameAccount] Editor 联调，code 传空");
+			// Editor sends an empty platform code to the server.
+			Debug.Log("[MiniGameAccount] Editor login uses an empty platform code.");
 			done(true, string.Empty, string.Empty);
 			yield break;
 #elif WEB_TT
+			float deadline = Time.realtimeSinceStartup + 15f;
+			TTSdk ttSdk = AdMgr.CurSdk as TTSdk;
+			while (ttSdk != null && !ttSdk.SdkInitializationCompleted && Time.realtimeSinceStartup < deadline)
+			{
+				yield return null;
+			}
+			if (ttSdk != null && Time.realtimeSinceStartup >= deadline)
+			{
+				Debug.LogWarning("[MiniGameAccount] Douyin SDK initialization timed out.");
+				done(false, null, null);
+				yield break;
+			}
+
 			bool finished = false;
 			bool ok = false;
 			string code = null;
+			Action<bool, string> onLogin = (success, loginCode) =>
+			{
+				ok = success;
+				code = loginCode;
+				finished = true;
+			};
 			try
 			{
-				TTSdk ttSdk = null;
-				try
-				{
-					ttSdk = AdMgr.CurSdk as TTSdk;
-				}
-				catch
-				{
-					ttSdk = FindObjectOfType<TTSdk>();
-				}
 				if (ttSdk != null)
 				{
-					ttSdk.TTLoginForServer((success, loginCode) =>
-					{
-						ok = success;
-						code = loginCode;
-						finished = true;
-					});
+					ttSdk.TTLoginForServer(onLogin);
 				}
 				else
 				{
-					CallTtLoginDirect((success, loginCode) =>
-					{
-						ok = success;
-						code = loginCode;
-						finished = true;
-					});
+					CallTtLoginDirect(onLogin);
 				}
 			}
 			catch (Exception ex)
 			{
-				Debug.LogWarning("[MiniGameAccount] TT 登录异常: " + ex.Message);
+				Debug.LogWarning("[MiniGameAccount] Douyin login failed: " + ex.Message);
 				finished = true;
 				ok = false;
 			}
-			float t = 0f;
-			while (!finished && t < 15f)
+			while (!finished && Time.realtimeSinceStartup < deadline)
 			{
-				t += Time.unscaledDeltaTime;
 				yield return null;
 			}
 			done(ok, code, null);
@@ -272,7 +270,7 @@ namespace Game.Net
 			}
 			catch (Exception ex)
 			{
-				Debug.LogWarning("[MiniGameAccount] WX 登录异常: " + ex.Message);
+				Debug.LogWarning("[MiniGameAccount] WeChat login failed: " + ex.Message);
 				finished = true;
 			}
 			float t = 0f;
@@ -338,7 +336,7 @@ namespace Game.Net
 #endif
 				if (netError)
 				{
-					Debug.LogWarning("[MiniGameAccount] login 网络错误: " + www.error);
+					Debug.LogWarning("[MiniGameAccount] Login network error: " + www.error);
 					onComplete?.Invoke(null);
 					yield break;
 				}
@@ -352,14 +350,14 @@ namespace Game.Net
 				}
 				catch (Exception ex)
 				{
-					Debug.LogWarning("[MiniGameAccount] login 解析失败: " + ex.Message);
+					Debug.LogWarning("[MiniGameAccount] Could not parse login response: " + ex.Message);
 					onComplete?.Invoke(null);
 					yield break;
 				}
 
 				if (resp == null || resp.code != 0 || resp.data == null || string.IsNullOrEmpty(resp.data.openid))
 				{
-					Debug.LogWarning("[MiniGameAccount] login 业务失败: " + (resp != null ? resp.message : "null"));
+					Debug.LogWarning("[MiniGameAccount] Login rejected: " + (resp != null ? resp.message : "null"));
 					onComplete?.Invoke(null);
 					yield break;
 				}
@@ -367,7 +365,7 @@ namespace Game.Net
 				OpenId = resp.data.openid;
 				PlayerPrefs.SetString(MiniGameServerConfig.PrefsOpenIdKey, OpenId);
 				PlayerPrefs.Save();
-				Debug.Log("[MiniGameAccount] 登录成功 openid=" + OpenId + " isNew=" + resp.isNew);
+				Debug.Log("[MiniGameAccount] Login succeeded. openid=" + OpenId + " isNew=" + resp.isNew);
 
 				GameDatas.SavedDatas cloud = null;
 				if (resp.gameDate != null && !string.IsNullOrEmpty(resp.gameDate.game_data))
@@ -379,7 +377,7 @@ namespace Game.Net
 		}
 
 		/// <summary>
-		/// 上传存档（节流合并）。需已登录。
+		/// Coalesce save uploads while logged in.
 		/// </summary>
 		public void UploadSave(GameDatas.SavedDatas data, bool force = false)
 		{
@@ -393,7 +391,7 @@ namespace Game.Net
 			}
 			if (!IsLoggedIn)
 			{
-				Debug.Log("[MiniGameAccount] 未登录，跳过上传存档");
+				Debug.Log("[MiniGameAccount] Skipping save upload because the player is signed out.");
 				return;
 			}
 
@@ -441,7 +439,7 @@ namespace Game.Net
 #endif
 				if (netError)
 				{
-					Debug.LogWarning("[MiniGameAccount] SaveDate 网络错误: " + www.error);
+					Debug.LogWarning("[MiniGameAccount] SaveDate network error: " + www.error);
 				}
 				else
 				{
@@ -456,17 +454,17 @@ namespace Game.Net
 					}
 					if (resp != null && resp.code == 0)
 					{
-						Debug.Log("[MiniGameAccount] SaveDate 成功");
+						Debug.Log("[MiniGameAccount] SaveDate succeeded.");
 					}
 					else
 					{
-						Debug.LogWarning("[MiniGameAccount] SaveDate 失败: " + text);
+						Debug.LogWarning("[MiniGameAccount] SaveDate failed: " + text);
 					}
 				}
 			}
 
 			m_saveInFlight = false;
-			// 若期间又有新存档，再传一次
+			// Send the latest save if it changed during the upload.
 			if (!string.IsNullOrEmpty(m_pendingSavePayload) && m_pendingSavePayload != sending)
 			{
 				string next = m_pendingSavePayload;

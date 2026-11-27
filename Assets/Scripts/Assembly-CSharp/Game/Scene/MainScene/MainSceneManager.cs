@@ -85,7 +85,7 @@ namespace Game.Scene.MainScene
 			UI.GetPanel<ClubHousePanel>().Init();
 			UI.GetPopup<CharacterUnlockPopup>().Init();
 			SetSceneReady();
-			// 侧边栏 / 订阅有奖完成后发 50 钻石
+			// Grant 50 gems after a sidebar or subscription reward.
 			SidebarWnd.OnSidebarReward += OnSidebarReward;
 			FeedSubWnd.FeedSubWndCallBack += OnFeedSubReward;
 			// Auto VIP/subscription popup disabled (IAP stub / not needed for local play).
@@ -137,7 +137,7 @@ namespace Game.Scene.MainScene
 		public void OnGameOver()
 		{
 			AddDiamonds();
-			// 击球结束、奖励页出现时播原生插屏（抖音 TTSdk 原生走插屏）
+			// Show a native ad on the result screen. Douyin uses an interstitial.
 			AdsManager.ShowNative(NativeType.Result);
 			EndGamePanel endGamePanel = UI.OpenPanel<EndGamePanel>();
 			endGamePanel.SetScore(m_gameManager.GetScore(), m_gameManager.lastEarnedCoins, m_gameManager.lastEarnedDiamonds, m_holeScore, m_landingElementType);
@@ -152,7 +152,7 @@ namespace Game.Scene.MainScene
 
 		public void OpenShop()
 		{
-			// 原商店面板不再打开，改为金币激励领取 HUD
+			// Open the rewarded coin prompt from the shop.
 			ClaimCoinsByRewarded();
 		}
 
@@ -172,9 +172,9 @@ namespace Game.Scene.MainScene
 		}
 
 		/// <summary>
-		/// 通用激励领取（如角色免费试用），仍走 HUD。
+		/// Show the rewarded HUD for rewards such as golfer trials.
 		/// </summary>
-		public void ShowRewardedClaim(string title, string content, Action onRewarded, string successMessage = "奖励已发放")
+		public void ShowRewardedClaim(string title, string content, Action onRewarded, string successMessage = "Reward claimed.")
 		{
 			HUDMessage message = new HUDMessage
 			{
@@ -184,8 +184,8 @@ namespace Game.Scene.MainScene
 				MiddleBtnShow = false,
 				CloseBtnEnable = false,
 				CloseEnable = true,
-				ConfirmText = "观看视频",
-				CancelText = "取消",
+				ConfirmText = "Watch Ad",
+				CancelText = "Cancel",
 				ConfirmVideo = true,
 				Scale = Scale.Middle,
 				CloseOnConfirm = true,
@@ -194,11 +194,11 @@ namespace Game.Scene.MainScene
 				{
 					if (!ApplicationManager.canWatchRewardedVideo)
 					{
-						HUDMgr.ShowHUD(new HUDMessage("提示", "当前无法播放激励视频")
+						HUDMgr.ShowHUD(new HUDMessage("Notice", "Ad unavailable. Try again.")
 						{
 							BtnShow = true,
-							ConfirmText = "确定",
-							CancelText = "关闭",
+							ConfirmText = "OK",
+							CancelText = "Close",
 							ConfirmVideo = false
 						});
 						return;
@@ -213,11 +213,11 @@ namespace Game.Scene.MainScene
 							}
 							ApplicationManager.SaveGameDatas();
 							UpdateCurrencies();
-							HUDMgr.ShowHUD(new HUDMessage("领取成功", successMessage)
+							HUDMgr.ShowHUD(new HUDMessage("Reward Claimed", successMessage)
 							{
 								BtnShow = true,
-								ConfirmText = "确定",
-								CancelText = "关闭",
+								ConfirmText = "OK",
+								CancelText = "Close",
 								ConfirmVideo = false
 							});
 						}
@@ -233,13 +233,13 @@ namespace Game.Scene.MainScene
 			if (popWin == null)
 			{
 				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
-				ShowRewardedClaim("获取金币", "观看激励视频获取 " + RewardedCoinAmount + " 金币", delegate
+				ShowRewardedClaim("Get Coins", $"Watch an ad to get {RewardedCoinAmount.ToString("N0", ApplicationManager.currentCulture)} coins.", delegate
 				{
 					ApplicationManager.datas.coins += RewardedCoinAmount;
 				});
 				return;
 			}
-			popWin.Show(PopWin.RewardType.Coins, "获取金币", "观看激励视频获取 " + RewardedCoinAmount + " 金币", delegate
+			popWin.Show(PopWin.RewardType.Coins, "Get Coins", $"Watch an ad to get {RewardedCoinAmount.ToString("N0", ApplicationManager.currentCulture)} coins.", delegate
 			{
 				ApplicationManager.datas.coins += RewardedCoinAmount;
 			});
@@ -251,13 +251,13 @@ namespace Game.Scene.MainScene
 			if (popWin == null)
 			{
 				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
-				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + RewardedDiamondAmount + " 钻石", delegate
+				ShowRewardedClaim("Get Gems", $"Watch an ad to get {RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += RewardedDiamondAmount;
 				});
 				return;
 			}
-			popWin.Show(PopWin.RewardType.Diamonds, "获取钻石", "观看激励视频获取 " + RewardedDiamondAmount + " 钻石", delegate
+			popWin.Show(PopWin.RewardType.Diamonds, "Get Gems", $"Watch an ad to get {RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 			{
 				ApplicationManager.datas.diamonds += RewardedDiamondAmount;
 			});
@@ -269,48 +269,48 @@ namespace Game.Scene.MainScene
 		}
 
 		/// <summary>
-		/// 激励视频解锁 VIP（替代订阅界面）。
+		/// Unlock VIP through a rewarded ad.
 		/// </summary>
-		public void ClaimVipByRewarded(string title = "免费试用 VIP", string content = "观看激励视频可解锁全部 VIP 内容")
+		public void ClaimVipByRewarded(string title = "Try VIP", string content = "Watch an ad to unlock all VIP perks.")
 		{
 			ShowRewardedClaim(title, content, delegate
 			{
 				ApplicationManager.GrantVipFromRewarded();
 				UpdateBall();
 				UpdateGolfer();
-			}, "VIP 已解锁");
+			}, "VIP unlocked.");
 		}
 
 		/// <summary>
-		/// 激励视频发放原内购商品（钻石包 / VIP 订阅）。
+		/// Grant gem packs or VIP access through a rewarded ad.
 		/// </summary>
 		public void ClaimIapProductByRewarded(GameAssets.IAPAsset.Id productId)
 		{
 			switch (productId)
 			{
 			case GameAssets.IAPAsset.Id.HandfullOfGems:
-				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.handfullOfGemsAmount + " 钻石", delegate
+				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.handfullOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.handfullOfGemsAmount;
-				}, "钻石已发放");
+				}, "Gems claimed.");
 				break;
 			case GameAssets.IAPAsset.Id.BagOfGems:
-				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.pileOfGems + " 钻石", delegate
+				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.pileOfGems.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.pileOfGems;
-				}, "钻石已发放");
+				}, "Gems claimed.");
 				break;
 			case GameAssets.IAPAsset.Id.CupOfGems:
-				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.cupOfGemsAmount + " 钻石", delegate
+				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.cupOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.cupOfGemsAmount;
-				}, "钻石已发放");
+				}, "Gems claimed.");
 				break;
 			case GameAssets.IAPAsset.Id.ChestOfGems:
-				ShowRewardedClaim("获取钻石", "观看激励视频获取 " + ApplicationManager.config.game.iap.chestOfGemsAmount + " 钻石", delegate
+				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.chestOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.chestOfGemsAmount;
-				}, "钻石已发放");
+				}, "Gems claimed.");
 				break;
 			case GameAssets.IAPAsset.Id.WeeklyVIP:
 			case GameAssets.IAPAsset.Id.MonthlyVIP:
@@ -324,16 +324,16 @@ namespace Game.Scene.MainScene
 		}
 
 		/// <summary>
-		/// 激励视频永久解锁金球（替代「免费试用无限金球」订阅页）。
+		/// Permanently unlock the Golden Ball through a rewarded ad.
 		/// </summary>
 		public void ClaimGoldenBallByRewarded()
 		{
-			ShowRewardedClaim("获取金球", "观看激励视频可永久解锁金球", delegate
+			ShowRewardedClaim("Get Golden Ball", "Watch an ad to keep the Golden Ball.", delegate
 			{
 				ApplicationManager.datas.UnlockBall(1);
 				ApplicationManager.datas.selectedBallId = 1;
 				UpdateBall();
-			}, "金球已解锁");
+			}, "Golden Ball unlocked.");
 		}
 
 		public void WorldLanding(WorldElement.WorldElementType elementType)
@@ -356,17 +356,17 @@ namespace Game.Scene.MainScene
 
 		private const int FeedSubRewardDiamonds = 50;
 
-		/// <summary>抖音/B站侧边栏引导完成领取：发放 50 钻石。</summary>
+		/// <summary>Grant 50 gems for the Douyin or Bilibili sidebar reward.</summary>
 		private void OnSidebarReward()
 		{
 			ApplicationManager.datas.diamonds += SidebarRewardDiamonds;
 			ApplicationManager.SaveGameDatas();
 			UpdateCurrencies();
-			Toast.ShowToast("侧边栏奖励：+" + SidebarRewardDiamonds + " 钻石", ToastLength.LENGTH_SHORT);
-			Debug.Log("[MainSceneManager] 侧边栏奖励 +" + SidebarRewardDiamonds + " 钻石");
+			Toast.ShowToast($"Sidebar reward +{SidebarRewardDiamonds} gems.", ToastLength.LENGTH_SHORT);
+			Debug.Log("[MainSceneManager] Sidebar reward +" + SidebarRewardDiamonds + " gems.");
 		}
 
-		/// <summary>订阅有奖（FeedSubWnd）领取：发放 50 钻石。</summary>
+		/// <summary>Grant 50 gems for the feed subscription reward.</summary>
 		private void OnFeedSubReward(int resCode)
 		{
 			if (resCode != 1)
@@ -376,8 +376,8 @@ namespace Game.Scene.MainScene
 			ApplicationManager.datas.diamonds += FeedSubRewardDiamonds;
 			ApplicationManager.SaveGameDatas();
 			UpdateCurrencies();
-			Toast.ShowToast("订阅奖励：+" + FeedSubRewardDiamonds + " 钻石", ToastLength.LENGTH_SHORT);
-			Debug.Log("[MainSceneManager] 订阅有奖 +" + FeedSubRewardDiamonds + " 钻石");
+			Toast.ShowToast($"Subscription reward +{FeedSubRewardDiamonds} gems.", ToastLength.LENGTH_SHORT);
+			Debug.Log("[MainSceneManager] Subscription reward +" + FeedSubRewardDiamonds + " gems.");
 		}
 
 		public void ResetFreeGift()
@@ -397,8 +397,6 @@ namespace Game.Scene.MainScene
 			UI.ClosePanel<EndGamePanel>();
 			UI.OpenPanel<FakeMainPanel>();
 			UI.SetCurrentPanelAsRoot();
-			// 每 3~6 轮弹出添加桌面 HUD（弹出后重置轮数），并播原生插屏
-			DesktopShortcutPrompt.OnRoundCompleted(DesktopShortcutPrompt.ShowPrompt);
 			if (!ApplicationManager.datas.alreadyUsedAGoldenBall && ApplicationManager.datas.sessionCount > 1 && ++m_sessionShotCount > 3)
 			{
 				ApplicationManager.datas.AddBalls(1, 1);
@@ -415,7 +413,7 @@ namespace Game.Scene.MainScene
 						int canWatchInterstitial = ApplicationManager.canWatchInterstitial;
 						if (canWatchInterstitial > 0 && m_sessionInterstitialCount >= 4 && (int)(28800 - (ApplicationManager.utcTime - ApplicationManager.datas.lastNoAdSubPopupSeenTime)) <= 0)
 						{
-							// 结算时不再弹出 VIP / 去广告订阅界面
+							// Skip the VIP and remove-ads subscription prompts on results.
 							ApplicationManager.datas.lastNoAdSubPopupSeenTime = ApplicationManager.utcTime;
 							ApplicationManager.datas.SaveDatas();
 						}
@@ -435,13 +433,13 @@ namespace Game.Scene.MainScene
 								}
 								break;
 							default:
-								// 评分弹窗已禁用（「你喜欢 Golf Orbit 吗?」）
+								// The rating prompt is disabled.
 								break;
 							}
 						}
 					}
 				}
-				// isFirstGoldenBall：不再弹出「免费试用无限金球」订阅界面
+				// The first Golden Ball skips the unlimited Golden Ball trial prompt.
 			}
 			m_worldChange = false;
 			newWorldUnlocked = false;
@@ -516,18 +514,18 @@ namespace Game.Scene.MainScene
 			{
 				return;
 			}
-			// Editor / 广告参数 Editor 平台：模拟秒发奖，无需 Loading
+			// Editor mode grants the simulated reward immediately.
 			if (showLoadingScreen && !AdsManager.ShouldSimulateRewardedReward())
 			{
 				ProcessingPopup popup = UI.OpenPopup<ProcessingPopup>();
-				popup.message = "观看激励视频获取奖励";
+				popup.message = "Watch an ad to claim your reward.";
 			}
 			AdsManager.ShowRewardedVideo(adEvent);
 		}
 
 		public void OpenSettingsPanel()
 		{
-			// 点击设置：播原生插屏（抖音 TTSdk 原生走插屏）
+			// Request a native ad when opening Settings. Douyin uses an interstitial.
 			AdsManager.ShowNative(NativeType.Pause);
 			UI.OpenPanel<SettingsPanel>();
 		}

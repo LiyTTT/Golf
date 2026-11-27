@@ -7,13 +7,16 @@ using UnityEngine.UI;
 #if UNITY_WEBGL && WEB_BLIBLI
 using WeChatWASM;
 #endif
-#if UNITY_WEBGL && WEB_TT
+#if UNITY_WEBGL && WEB_TT || WEB_TIKTOK
 using TTSDK;
+using TTSDK.UNBridgeLib.LitJson;
 #endif
 public class SideBarBtn : MonoBehaviour {
 	private string siderBarString = "siderBarString";
+	private string entranceMissionString = "entranceMission";
 
 	private void Start() {
+# if UNITY_WEBGL && WEB_TT
 		if (!PlayerPrefs.HasKey(siderBarString)) {
 			PlayerPrefs.SetInt(siderBarString, 0);
 		}
@@ -22,8 +25,19 @@ public class SideBarBtn : MonoBehaviour {
 			gameObject.SetActive(false);
 			return;
 		}
-
-		if (AdMgr.Instance.Platform != Platform.TT && AdMgr.Instance.Platform != Platform.Blibli) {
+# endif
+# if UNITY_WEBGL && WEB_TIKTOK
+		if (!PlayerPrefs.HasKey(entranceMissionString)) {
+			PlayerPrefs.SetInt(entranceMissionString, 0);
+		}
+		int flag = PlayerPrefs.GetInt(entranceMissionString);
+		if (flag > 0) {
+			gameObject.SetActive(false);
+			return;
+		}
+# endif
+		if (AdMgr.Instance.Platform != Platform.TT && AdMgr.Instance.Platform != Platform.Blibli
+		&& AdMgr.Instance.Platform != Platform.TikTok) {
 			gameObject.SetActive(false);
 			return;
 		}
@@ -32,20 +46,12 @@ public class SideBarBtn : MonoBehaviour {
 			btn.onClick.AddListener(ShowSiderBar);
 		}
 
-		SidebarWnd.OnSidebarReward += OnSidebarRewardClaimed;
+		SidebarWnd.OnSidebarReward += this.CheckScene;
 
 		this.CheckScene();
 	}
 	private void OnDestroy() {
-		SidebarWnd.OnSidebarReward -= OnSidebarRewardClaimed;
-	}
-
-	/// <summary>侧边栏完成后领取：标记已领并隐藏入口（具体发奖由游戏侧监听 OnSidebarReward）。</summary>
-	private void OnSidebarRewardClaimed() {
-		PlayerPrefs.SetInt(siderBarString, 1);
-		PlayerPrefs.Save();
-		gameObject.SetActive(false);
-		Debug.Log("[SideBarBtn] 侧边栏奖励已领取，隐藏入口");
+		SidebarWnd.OnSidebarReward -= this.CheckScene;
 	}
 
 	public void CheckScene() {

@@ -1,9 +1,8 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace LBT.AdFrame {
-	/// <summary>插屏 CD、循环自弹间隔、GG 档位策略等玩法时间配置。</summary>
+	/// <summary>插屏 CD、循环自弹间隔等玩法时间配置（在广告参数 SO 中配置）。</summary>
 	[Serializable]
 	public class AdPlayTimingPara {
 		[Tooltip("循环原生自弹间隔（秒）")]
@@ -23,34 +22,17 @@ namespace LBT.AdFrame {
 
 		[Tooltip("共用 CD 时长（秒）")]
 		public float sharedCdSeconds = 60f;
-
-		[Tooltip("LoopNative 自弹全局 CD（展示后冷却，仅作用于循环自弹）")]
-		public bool useLoopCd = false;
-
-		[Tooltip("LoopNative 全局 CD 时长（秒）")]
-		public float loopCdSeconds = 60f;
-
-		[Header("GG 档位策略")]
-		[Tooltip("开启后按当前 GG 档位读取下方机制列表，覆盖各广告位独立 CD")]
-		public bool useGgTierPlayStrategy = false;
-
-		[Tooltip("各 GG 档位对应的玩法机制")]
-		public List<GgTierPlayStrategy> ggTierStrategies = new List<GgTierPlayStrategy>();
 	}
 
 	public static class AdPlayTimingController {
 		static AdPlayTimingPara _config;
 		static float _lastInsertShowTime = float.NegativeInfinity;
 		static float _lastLoopNativeShowTime = float.NegativeInfinity;
-		static readonly Dictionary<AdSlotType, float> _lastSlotShowTimes = new Dictionary<AdSlotType, float>();
-		static readonly Dictionary<GgCdGroup, float> _lastGroupShowTimes = new Dictionary<GgCdGroup, float>();
 
 		public static void Init(AdPlayTimingPara config) {
 			_config = config ?? new AdPlayTimingPara();
 			_lastInsertShowTime = float.NegativeInfinity;
 			_lastLoopNativeShowTime = float.NegativeInfinity;
-			_lastSlotShowTimes.Clear();
-			_lastGroupShowTimes.Clear();
 		}
 
 		public static float LoopNativeInterval {
@@ -75,26 +57,7 @@ namespace LBT.AdFrame {
 			if (_config.shareInsertLoopNativeCd) {
 				return Time.time - GetLastSharedShowTime() >= Mathf.Max(_config.sharedCdSeconds, 0f);
 			}
-			return CanShowLoopCd();
-		}
-
-		public static bool CanShowLoopCd() {
-			if (_config == null || !_config.useLoopCd) return true;
-			return Time.time - _lastLoopNativeShowTime >= Mathf.Max(_config.loopCdSeconds, 0f);
-		}
-
-		public static bool CanShowSlotCd(AdSlotType slot, bool useSlotCd, float slotCdSeconds) {
-			return CanShowSlotCd(slot, useSlotCd, slotCdSeconds, GgCdGroup.None);
-		}
-
-		public static bool CanShowSlotCd(AdSlotType slot, bool useSlotCd, float slotCdSeconds, GgCdGroup group) {
-			if (!useSlotCd || slotCdSeconds <= 0f) return true;
-			if (group != GgCdGroup.None) {
-				if (!_lastGroupShowTimes.TryGetValue(group, out float groupLast)) return true;
-				return Time.time - groupLast >= slotCdSeconds;
-			}
-			if (!_lastSlotShowTimes.TryGetValue(slot, out float lastShowTime)) return true;
-			return Time.time - lastShowTime >= slotCdSeconds;
+			return true;
 		}
 
 		public static void MarkInsertShown() {
@@ -103,27 +66,6 @@ namespace LBT.AdFrame {
 
 		public static void MarkLoopNativeShown() {
 			_lastLoopNativeShowTime = Time.time;
-		}
-
-		public static void MarkLoopShown() {
-			_lastLoopNativeShowTime = Time.time;
-		}
-
-		public static void MarkSlotShown(AdSlotType slot, bool useSlotCd) {
-			MarkSlotShown(slot, useSlotCd, 0f, GgCdGroup.None);
-		}
-
-		public static void MarkSlotShown(AdSlotType slot, bool useSlotCd, GgCdGroup group) {
-			MarkSlotShown(slot, useSlotCd, useSlotCd ? 1f : 0f, group);
-		}
-
-		public static void MarkSlotShown(AdSlotType slot, bool useSlotCd, float slotCdSeconds, GgCdGroup group) {
-			if (!useSlotCd || slotCdSeconds <= 0f) return;
-			if (group != GgCdGroup.None) {
-				_lastGroupShowTimes[group] = Time.time;
-				return;
-			}
-			_lastSlotShowTimes[slot] = Time.time;
 		}
 
 		static float GetLastSharedShowTime() {

@@ -190,5 +190,43 @@ namespace LBT.Audio {
 				audioSource.Play();
 			}
 		}
+
+		public void PlayFxByAudioClip(AudioClip clip, bool a = false)
+		{
+			if (!a)
+			{
+				PlayFxByAudioClip(clip);
+			}
+			else
+			{
+				if (IsFxMuted) return;
+				if (clip == null) return;
+				if (!fxDict.ContainsKey(clip.name))
+				{
+					fxDict[clip.name] = gameObject.AddComponent<AudioSource>();
+				}
+				AudioSource audioSource = new GameObject("TempAudioSource").AddComponent<AudioSource>();
+				if (audioSource != null)
+				{
+					audioSource.clip = clip;
+					if (fxAMList != null && fxAMList.Count > 0 && fxAMList[0] != null) audioSource.outputAudioMixerGroup = fxAMList[0].FindMatchingGroups("Master")[0];
+					audioSource.Play();
+					StartCoroutine(WaitForAudioComplete(audioSource)); // 启动协程监听
+				}
+			}
+		}
+
+		// 协程：等待音频播放完成
+		private IEnumerator WaitForAudioComplete(AudioSource audioSource)
+		{
+			// 等待音频播放的总时长（需减去微小误差，避免提前触发）
+			yield return new WaitForSeconds(audioSource.clip.length - 0.01f);
+			// 额外判断：确保音频确实停止播放（防止中途暂停/停止）
+			if (audioSource != null)
+			{
+				Destroy(audioSource.gameObject); // 触发完成事件
+			}
+		}
+	
 	}
 }

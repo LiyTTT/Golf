@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
 using UnityEngine;
-
 namespace LBT.AdFrame {
 	public class WebGLPlatformChecker : MonoBehaviour {
+		// 调用JS库，获取平台字符串
 #if UNITY_WEBGL && !UNITY_EDITOR
 		[DllImport("__Internal")]
 		private static extern string GetPlatformString();
@@ -11,30 +11,17 @@ namespace LBT.AdFrame {
 			return "editor";
 		}
 #endif
-
+		// 你可以到处使用这些结果
 		public static string Platform;
 		public static bool IsBrowser;
-		static bool s_inited;
-
-		/// <summary>
-		/// 可重复调用；LiveText 等可在 AdMgr 之前主动确保已检测平台。
-		/// </summary>
 		public static void OnInit() {
-			if (s_inited) {
-				return;
-			}
-			s_inited = true;
 #if UNITY_WEBGL
+			// 只有WebGL非编辑器才调用JS
 			Platform = GetPlatformString();
 			IsBrowser = Platform == "browser";
-#else
-			Platform = GetPlatformString();
-			IsBrowser = false;
 #endif
 			Debug.Log("当前平台：" + Platform);
-			if (IsBrowser) {
-				Debug.Log("➡ 浏览器 WebGL");
-			}
+			if (IsBrowser) Debug.Log("➡ 浏览器 WebGL");
 		}
 	}
 }

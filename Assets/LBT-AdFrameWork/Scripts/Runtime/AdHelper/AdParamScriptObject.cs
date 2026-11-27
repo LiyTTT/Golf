@@ -64,11 +64,6 @@ namespace LBT.AdFrame {
 		[Header("包类型")] public PackType PackType = PackType.正常包;
 		public string PuryingPackName = "com.sjf.jklsd.xyx.huawei";
 		public string PuryingAppID = "C109429909";
-
-		[Header("已应用的广告策略预设")]
-		public string appliedPresetId = "";
-		public int appliedPresetGroup = -1;
-		[HideInInspector] public string appliedPresetSnapshot = "";
 	}
 
 	[System.Serializable]
@@ -168,40 +163,6 @@ namespace LBT.AdFrame {
 		public List<AdSlotLimitRule> slotRules = new List<AdSlotLimitRule>();
 	}
 
-	public static class AdSlotGgTierSettingUtility {
-		/// <summary>按最低展示档位生成 GG1/2/3 配置（原 ggValue=2 即 minShowLevel=2）。</summary>
-		public static List<AdSlotGgTierSetting> CreateMinLevelShowTiers(
-			int minShowLevel,
-			bool withLoopInterval = false,
-			float loopSeconds = 30f) {
-			var list = new List<AdSlotGgTierSetting>(3);
-			for (int level = 1; level <= 3; level++) {
-				list.Add(new AdSlotGgTierSetting {
-					ggLevel = level,
-					allowShow = level >= minShowLevel,
-					slotCdSeconds = 0f,
-					useLoopInterval = withLoopInterval,
-					loopIntervalSeconds = loopSeconds,
-				});
-			}
-			return list;
-		}
-	}
-
-	[Serializable]
-	public class AdSlotGgTierSetting {
-		[Tooltip("GG 档位（与服务器 GG 值匹配）")]
-		public int ggLevel = 1;
-		[Tooltip("该档位下是否允许展示此广告位")]
-		public bool allowShow = true;
-		[Tooltip("内置 CD 时长（秒）；0 或 -1 表示无冷却")]
-		public float slotCdSeconds = 0f;
-		[Tooltip("该档位下是否使用独立循环间隔（LoopNative/LoopBanner）")]
-		public bool useLoopInterval = false;
-		[Tooltip("循环调用间隔（秒）；≤0 表示该档位不轮询自弹")]
-		public float loopIntervalSeconds = 30f;
-	}
-
 	[Serializable]
 	public class AdSlotLimitRule {
 		public AdSlotType slotType = AdSlotType.OtherNative;
@@ -223,19 +184,8 @@ namespace LBT.AdFrame {
 		[FormerlySerializedAs("ggIndex")]
 		[Tooltip("GG 序号（从 0 开始，对应 HKT/Changle 逗号分隔的第几项）")]
 		public int indexOfGG = 0;
-
-		[Tooltip("按 GG 档位分别配置展示/内置CD")]
-		public bool useGgTierSettings = false;
-		public List<AdSlotGgTierSetting> ggTierSettings = new List<AdSlotGgTierSetting>();
-
-		[Tooltip("默认内置 CD（秒）；未启用档位细分或档位未匹配时使用；0 或 -1 表示无冷却")]
-		public float slotCdSeconds = 0f;
-
-		[Tooltip("启用循环调用间隔（LoopNative / LoopBanner）")]
-		public bool useLoopInterval = false;
-
-		[Tooltip("循环调用间隔（秒）")]
-		public float loopIntervalSeconds = 30f;
+		[Tooltip("GG 值达到该数值才展示广告")]
+		public int ggValue = 2;
 	}
 
 	public enum Age {

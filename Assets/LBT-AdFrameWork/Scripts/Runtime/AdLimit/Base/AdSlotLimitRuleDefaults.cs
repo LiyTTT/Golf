@@ -2,14 +2,6 @@ using System.Collections.Generic;
 
 namespace LBT.AdFrame {
 	public static class AdSlotLimitRuleDefaults {
-		public static SlotCdConfig GetDefaultSlotCd(AdSlotType slot) {
-			return SlotCdConfigUtility.FromSeconds(0f);
-		}
-
-		public static float GetDefaultSlotCdSeconds(AdSlotType slot) {
-			return 0f;
-		}
-
 		public static void ApplyDefaultGlobalSettings(AdLimitPara para) {
 			if (para == null) return;
 			para.useLimitTime = true;
@@ -34,9 +26,13 @@ namespace LBT.AdFrame {
 				CreateNormalAdRule(AdSlotType.LoopBanner),
 				CreateNormalAdRule(AdSlotType.LoopNative),
 				CreateNormalAdRule(AdSlotType.OtherNative),
+				CreateOpenRule(AdSlotType.PauseNative),
+				CreateOpenRule(AdSlotType.ResultNative),
 				CreateTreasureAdRule(AdSlotType.StartTreasure),
 				CreateTreasureAdRule(AdSlotType.ResultTreasure),
 				CreateNormalAdRule(AdSlotType.Insert),
+				CreateNormalAdRule(AdSlotType.Splash),
+				CreateNormalAdRule(AdSlotType.Reward),
 			};
 		}
 
@@ -54,8 +50,7 @@ namespace LBT.AdFrame {
 		}
 
 		static AdSlotLimitRule CreateNormalAdRule(AdSlotType slot) {
-			bool isLoopSlot = slot == AdSlotType.LoopNative || slot == AdSlotType.LoopBanner;
-			var rule = new AdSlotLimitRule {
+			return new AdSlotLimitRule {
 				slotType = slot,
 				useBlackWhite = true,
 				blackWhiteOpen = true,
@@ -64,15 +59,8 @@ namespace LBT.AdFrame {
 				useLocation = false,
 				useGgType = true,
 				indexOfGG = 0,
-				useGgTierSettings = true,
-				ggTierSettings = AdSlotGgTierSettingUtility.CreateMinLevelShowTiers(2, isLoopSlot, 30f),
-				slotCdSeconds = GetDefaultSlotCdSeconds(slot),
+				ggValue = 2,
 			};
-			if (isLoopSlot) {
-				rule.useLoopInterval = true;
-				rule.loopIntervalSeconds = 30f;
-			}
-			return rule;
 		}
 
 		static AdSlotLimitRule CreateTreasureAdRule(AdSlotType slot) {
@@ -85,9 +73,7 @@ namespace LBT.AdFrame {
 				useLocation = false,
 				useGgType = true,
 				indexOfGG = 0,
-				useGgTierSettings = true,
-				ggTierSettings = AdSlotGgTierSettingUtility.CreateMinLevelShowTiers(3),
-				slotCdSeconds = 0f,
+				ggValue = 3,
 			};
 		}
 
@@ -101,7 +87,7 @@ namespace LBT.AdFrame {
 				useLocation = false,
 				useGgType = false,
 				indexOfGG = 0,
-				slotCdSeconds = GetDefaultSlotCdSeconds(slot),
+				ggValue = 0,
 			};
 		}
 	}

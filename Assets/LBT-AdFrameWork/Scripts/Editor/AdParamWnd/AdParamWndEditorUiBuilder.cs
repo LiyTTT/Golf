@@ -8,9 +8,9 @@ using System.Collections.Generic;
 using System.IO;
 using LBT.AdFrame;
 using LBT.AdFrame.Editor;
-using LBT.AdFrameWork.EditorTools;
 
-public partial class AdParamWndEditorUiBuilder : EditorWindow {
+
+public class AdParamWndEditorUiBuilder : EditorWindow {
 	private const string UXML_PATH = "Assets/LBT-AdFrameWork/Scripts/Editor/AdParamWnd/AdParamWnd.uxml";
 	private const string USS_PATH = "Assets/LBT-AdFrameWork/Scripts/Editor/AdParamWnd/AdParamWndEditor.uss";
 	private AdParamScriptObject adParamScriptObject; // 编辑器库 SO（全量）
@@ -33,6 +33,8 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 	private Button pasteParamButton;
 	private Button saveButton;
 	private Button deleteButton;
+	private Button checkUpdateButton;
+	private Button publishButton;
 	private ToolbarSearchField searchField;
 	private SerializedObject serializedObject;
 	private int selectedIndex = -1;
@@ -50,7 +52,9 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 	private string selectedPresetId = "fanzong_vivo_rpk_normal";
 	[MenuItem("广告/广告参数填写")]
 	public static void ShowWindow() {
-		ShowWindow(MainViewMode.Params);
+		var window = GetWindow<AdParamWndEditorUiBuilder>("广告参数");
+		window.minSize = new Vector2(800, 500);
+		window.Show();
 	}
 
 	private void OnEnable() {
@@ -117,6 +121,8 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		pasteParamButton = root.Q<Button>("paste-param-button");
 		saveButton = root.Q<Button>("save-button");
 		deleteButton = root.Q<Button>("delete-button");
+		checkUpdateButton = root.Q<Button>("check-update-button");
+		publishButton = root.Q<Button>("publish-button");
 		paramTitleLabel = root.Q<Label>("param-title");
 		versionLabel = root.Q<Label>("version-label");
 		searchField = root.Q<ToolbarSearchField>("list-search");
@@ -130,7 +136,7 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		}
 
 		RefreshVersionLabel();
-		SetupTabNavigation();
+		BindHotUpdateButtons();
 
 		addButton?.RegisterCallback<ClickEvent>(_ => CreateNewParam());
 		clearButton?.RegisterCallback<ClickEvent>(_ => ClearAllParams());
@@ -148,8 +154,75 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 
 	private void RefreshVersionLabel() {
 		if (versionLabel != null) {
-			versionLabel.text = AdFrameVersion.FormatDisplayVersion(AdFrameVersion.ReadLocalVersion());
+			versionLabel.text = AdParamWndVersionUtility.Current;
 		}
+	}
+
+	private void BindHotUpdateButtons() {
+		if (publishButton != null) {
+			bool canPublish = AdParamWndPublisherAuth.CanPublish;
+			publishButton.style.display = canPublish ? DisplayStyle.Flex : DisplayStyle.None;
+			publishButton.RegisterCallback<ClickEvent>(_ => PublishEditorVersion());
+		}
+		checkUpdateButton?.RegisterCallback<ClickEvent>(_ => CheckAndDownloadUpdate(silentWhenUpToDate: false));
+	}
+
+	private void CheckAndDownloadUpdate(bool silentWhenUpToDate) {
+		if (!AdParamWndHotUpdateService.TryFetchRemoteVersion(out var remote, out string fetchError)) {
+			EditorUtility.DisplayDialog(
+				"检查更新失败",
+				"已尝试公网/内网地址均失败:\n" + fetchError + "\n\n可在菜单「广告/配置热更地址」中设置内网 Base URL。",
+				"确定");
+			return;
+		}
+
+		string sourceHint = string.IsNullOrWhiteSpace(AdParamWndHotUpdateService.LastSuccessfulBaseUrl)
+			? "未知"
+			: AdParamWndHotUpdateService.LastSuccessfulBaseUrl;
+
+		if (!AdParamWndHotUpdateService.HasUpdate(remote)) {
+			if (!silentWhenUpToDate) {
+				EditorUtility.DisplayDialog(
+					"检查更新",
+					$"当前已是最新版本 {AdParamWndVersionUtility.Current}\n来源: {sourceHint}",
+					"确定");
+			}
+			return;
+		}
+
+		string changelog = string.IsNullOrWhiteSpace(remote.changelog) ? "无" : remote.changelog;
+		bool confirm = EditorUtility.DisplayDialog(
+			"发现新版本",
+			$"当前: {AdParamWndVersionUtility.Current}\n远程: {remote.version}\n\n更新说明:\n{changelog}\n\n是否下载并应用？",
+			"下载更新",
+			"取消");
+		if (!confirm) return;
+
+		if (!AdParamWndHotUpdateService.DownloadAndApplyUpdate(remote, out string applyError)) {
+			EditorUtility.DisplayDialog("更新失败", applyError, "确定");
+			return;
+		}
+
+		RefreshVersionLabel();
+		EditorUtility.DisplayDialog(
+			"更新完成",
+			$"已更新到 {remote.version}。建议关闭本窗口后重新打开，或重启 Unity 以确保脚本编译完成。",
+			"确定");
+	}
+
+	private void PublishEditorVersion() {
+		if (!AdParamWndPublisherAuth.CanPublish) {
+			EditorUtility.DisplayDialog(
+				"无法发布",
+				"未检测到本机发布权限。请使用菜单「广告/配置发布权限（仅本机）」配置 OSS 密钥。",
+				"确定");
+			return;
+		}
+
+		string suggested = AdParamWndVersionUtility.SuggestNextVersion();
+		var publishWindow = EditorWindow.GetWindow<AdParamWndPublishWindow>(true, "发布版本", true);
+		publishWindow.minSize = new Vector2(420, 220);
+		publishWindow.SetDefaults(suggested, string.Empty);
 	}
 
 	private void SetWelcomeVisible(bool visible) {
@@ -874,7 +947,6 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		selectedIndex = index;
 		currentParamProperty = serializedObject.FindProperty("adParams").GetArrayElementAtIndex(index);
 		selectedGroup = adParamScriptObject.adParams[index].projectName;
-		AdLimitPresetEditorUtility.LoadAppliedPresetSelection(currentParamProperty, ref selectedPresetGroup, ref selectedPresetId);
 
 		var currentParamIndexProperty = serializedObject.FindProperty("currentParamIndex");
 		if (currentParamIndexProperty.intValue >= 0 && currentParamIndexProperty.intValue < adParamScriptObject.adParams.Length) {
@@ -908,19 +980,15 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("projectName"), "广告名称");
 		var platformProp = paramProperty.FindPropertyRelative("platform");
 		AddPropertyField(basicLeft, platformProp, "平台");
-		var currentPlatform = ReadPlatformFromProperty(paramProperty);
-		if (PlatformUsesAppIdInsteadOfPackageName(currentPlatform)) {
-			AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("AppId"), "AppId");
-		}
-		else {
-			AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("PackageName"), "包名");
-			if (currentPlatform == Platform.HwRpk || currentPlatform == Platform.Ohos) {
-				AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("AppId"), "AppId");
-			}
-		}
+		AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("PackageName"), "包名");
 		AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("VersionCode"), "版本号");
 		AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("VersionName"), "版本名");
 
+		// AppId 在华为Rpk和Ohos中需要填写，仅在这些平台显示
+		var currentPlatform = ReadPlatformFromProperty(paramProperty);
+		if (currentPlatform == Platform.HwRpk || currentPlatform == Platform.Ohos) {
+			AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("AppId"), "AppId");
+		}
 		// ClientId 仅在Ohos平台显示
 		if (currentPlatform == Platform.Ohos) {
 			AddPropertyField(basicLeft, paramProperty.FindPropertyRelative("ClientId"), "ClientId");
@@ -1103,12 +1171,16 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 			adviseImgContainer.style.display = useImg ? DisplayStyle.Flex : DisplayStyle.None;
 		});
 
-		// 广告屏蔽策略（折叠区）
+		// 添加广告限制参数部分
+		var limitHeader = new Label("广告屏蔽策略");
+		limitHeader.AddToClassList("param-header");
+		detailContent.Add(limitHeader);
+
 		var limitSection = new VisualElement();
 		limitSection.AddToClassList("param-section");
 		var adLimitParaProp = paramProperty.FindPropertyRelative("AdLimitPara");
 
-		var rulesFoldout = CreateParamFoldout("广告屏蔽策略", slotRulesFoldoutExpanded);
+		var rulesFoldout = CreateParamFoldout("广告位屏蔽策略", slotRulesFoldoutExpanded);
 		rulesFoldout.AddToClassList("slot-rules-foldout");
 		rulesFoldout.RegisterValueChangedCallback(evt => slotRulesFoldoutExpanded = evt.newValue);
 		BuildSlotRulesEditor(rulesFoldout, adLimitParaProp, paramProperty);
@@ -1144,10 +1216,6 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		return platform == Platform.TT || platform == Platform.Wx;
 	}
 
-	private static bool PlatformUsesAppIdInsteadOfPackageName(Platform platform) {
-		return platform == Platform.TT || platform == Platform.Wx || platform == Platform.Kwai;
-	}
-
 	private static Platform ReadPlatformFromProperty(SerializedProperty paramProperty) {
 		return AdLimitPresetEditorUtility.ReadPlatform(paramProperty);
 	}
@@ -1155,6 +1223,51 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 	private static void SetPlatformOnProperty(SerializedProperty platformProp, Platform platform) {
 		if (platformProp == null) return;
 		platformProp.intValue = (int)platform;
+	}
+
+	private void BuildPlayTimingSection(VisualElement parent, SerializedProperty paramProperty) {
+		var header = new Label("玩法间隔（CD / 循环自弹）");
+		header.AddToClassList("slot-rules-list-header");
+		parent.Add(header);
+
+		var section = new VisualElement();
+		section.AddToClassList("play-timing-section");
+		parent.Add(section);
+
+		var playTimingProp = paramProperty.FindPropertyRelative("playTiming");
+		if (playTimingProp == null) return;
+
+		var hint = new Label("插屏 CD 默认 60 秒；可勾选「共用 CD」让插屏与循环原生互斥冷却。循环自弹间隔控制 LoopNative 调用频率。");
+		hint.AddToClassList("slot-rules-hint");
+		section.Add(hint);
+
+		var presetRow = new VisualElement();
+		presetRow.AddToClassList("play-timing-preset-row");
+		section.Add(presetRow);
+
+		void AddPresetButton(AdPlayTimingPresetKind kind) {
+			var btn = new Button(() => {
+				AdPlayTimingPresets.ApplyToProperty(playTimingProp, kind);
+				serializedObject.ApplyModifiedProperties();
+				EditorUtility.SetDirty(adParamScriptObject);
+				ShowCenteredNotification($"已应用：{AdPlayTimingPresets.GetDisplayName(kind)}");
+			}) { text = AdPlayTimingPresets.GetDisplayName(kind) };
+			btn.AddToClassList("top-button");
+			btn.AddToClassList("copy-button");
+			presetRow.Add(btn);
+		}
+
+		AddPresetButton(AdPlayTimingPresetKind.InsertCd60);
+		AddPresetButton(AdPlayTimingPresetKind.InsertLoopSharedCd60);
+		AddPresetButton(AdPlayTimingPresetKind.LoopNative30);
+		AddPresetButton(AdPlayTimingPresetKind.LoopNative90);
+
+		AddPropertyField(section, playTimingProp.FindPropertyRelative("loopNativeInterval"), "循环自弹间隔(秒)");
+		AddPropertyField(section, playTimingProp.FindPropertyRelative("loopBannerInterval"), "循环Banner间隔(秒)");
+		AddPropertyField(section, playTimingProp.FindPropertyRelative("useInsertCd"), "开启插屏CD");
+		AddPropertyField(section, playTimingProp.FindPropertyRelative("insertCdSeconds"), "插屏CD(秒)");
+		AddPropertyField(section, playTimingProp.FindPropertyRelative("shareInsertLoopNativeCd"), "插屏与循环原生共用CD");
+		AddPropertyField(section, playTimingProp.FindPropertyRelative("sharedCdSeconds"), "共用CD(秒)");
 	}
 
 	private static VisualElement CreateSectionSpacer() {
@@ -1399,15 +1512,15 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 			return;
 		}
 
-		var result = SkinApplier.ApplySkinByName(param.projectName, confirmOverwrite: true);
-		if (result.message == "已取消") return;
+		// var result = SkinApplier.ApplySkinByName(param.projectName, confirmOverwrite: true);
+		// if (result.message == "已取消") return;
 
-		if (result.success) {
-			ShowCenteredNotification(result.message);
-		}
-		else {
-			EditorUtility.DisplayDialog("换皮失败", result.message, "确定");
-		}
+		// if (result.success) {
+		// 	ShowCenteredNotification(result.message);
+		// }
+		// else {
+		// 	EditorUtility.DisplayDialog("换皮失败", result.message, "确定");
+		// }
 	}
 
 	private void SyncEditorCurrentToRuntimeSO() {
@@ -1813,7 +1926,6 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		public SerializedProperty ParamProperty;
 		public List<Action> SummaryUpdaters = new List<Action>();
 		public Action RefreshPresetDropdown;
-		public Action RefreshAppliedPresetLabel;
 	}
 
 	private void BuildSlotRulesEditor(VisualElement parent, SerializedProperty adLimitParaProp, SerializedProperty paramProperty) {
@@ -1834,6 +1946,8 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		globalContainer.AddToClassList("slot-rules-global");
 		BuildGlobalLimitSettings(globalContainer, adLimitParaProp, paramProperty, wrapper);
 		wrapper.Add(globalContainer);
+
+		BuildPlayTimingSection(wrapper, paramProperty);
 
 		var listHeader = new Label("各广告位套用设置");
 		listHeader.AddToClassList("slot-rules-list-header");
@@ -1883,15 +1997,6 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		var title = new Label("预设策略");
 		title.AddToClassList("slot-rules-preset-title");
 		section.Add(title);
-
-		var currentPresetLabel = new Label();
-		currentPresetLabel.AddToClassList("slot-rules-preset-current");
-		currentPresetLabel.AddToClassList("slot-rules-hint");
-		section.Add(currentPresetLabel);
-
-		void RefreshCurrentPresetLabel() {
-			currentPresetLabel.text = AdLimitPresetEditorUtility.GetAppliedPresetDisplayText(paramProperty, adLimitParaProp);
-		}
 
 		var dropdownRow = new VisualElement();
 		dropdownRow.AddToClassList("slot-rules-preset-dropdown-row");
@@ -2005,14 +2110,12 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 			var preset = AdLimitPresetRegistry.ResolvePresetForApply(selectedPresetId);
 			bool usedFallback = AdLimitPresetRegistry.IsNoPlatformMatchSelection(selectedPresetId);
 			AdLimitPresetEditorUtility.ApplyPresetToProperty(preset, adLimitParaProp, paramProperty);
-			AdLimitPresetEditorUtility.BindAppliedPreset(paramProperty, selectedPresetId, selectedPresetGroup, adLimitParaProp);
 			serializedObject.ApplyModifiedProperties();
 			EditorUtility.SetDirty(adParamScriptObject);
 			ShowCenteredNotification(usedFallback
 				? $"无本平台策略，已应用默认：{preset.DisplayName}"
 				: $"已应用：{preset.DisplayName}");
 			RefreshSlotRulesListAfterPresetApply(parent, adLimitParaProp);
-			RefreshCurrentPresetLabel();
 		}) { text = "应用预设" };
 		applyButton.AddToClassList("top-button");
 		applyButton.AddToClassList("copy-button");
@@ -2031,14 +2134,12 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 			}
 			RefreshPresetDropdownChoices(groupDropdown.index, presetDropdown, descLabel);
 			AdLimitPresetEditorUtility.ApplyPresetToProperty(preset, adLimitParaProp, paramProperty);
-			AdLimitPresetEditorUtility.BindAppliedPreset(paramProperty, selectedPresetId, selectedPresetGroup, adLimitParaProp);
 			serializedObject.ApplyModifiedProperties();
 			EditorUtility.SetDirty(adParamScriptObject);
 			ShowCenteredNotification(usedFallback
 				? $"无本平台策略，已应用默认：{preset.DisplayName}"
 				: $"已匹配并应用：{preset.DisplayName}");
 			RefreshSlotRulesListAfterPresetApply(parent, adLimitParaProp);
-			RefreshCurrentPresetLabel();
 		}) { text = "匹配当前平台" };
 		matchButton.AddToClassList("top-button");
 		matchButton.AddToClassList("add-button");
@@ -2103,18 +2204,10 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		buttonRow.Add(deleteCustomButton);
 
 		RefreshPresetDropdownChoices(groupIndex, presetDropdown, descLabel);
-		RefreshCurrentPresetLabel();
 
 		var slotRulesContext = parent.userData as SlotRulesEditorContext;
 		if (slotRulesContext != null) {
 			slotRulesContext.RefreshPresetDropdown = () => RefreshPresetDropdownChoices(groupDropdown.index, presetDropdown, descLabel);
-			slotRulesContext.RefreshAppliedPresetLabel = RefreshCurrentPresetLabel;
-		}
-
-		parent.TrackPropertyValue(adLimitParaProp, _ => RefreshCurrentPresetLabel());
-		var playTimingProp = paramProperty.FindPropertyRelative("playTiming");
-		if (playTimingProp != null) {
-			parent.TrackPropertyValue(playTimingProp, _ => RefreshCurrentPresetLabel());
 		}
 
 		groupDropdown.RegisterValueChangedCallback(evt => {
@@ -2279,7 +2372,6 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 			foreach (var updater in context.SummaryUpdaters) {
 				updater?.Invoke();
 			}
-			context.RefreshAppliedPresetLabel?.Invoke();
 		}
 	}
 
@@ -2336,18 +2428,8 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		titleRow.Add(summaryLabel);
 
 		var removeButton = new Button(() => {
+			slotRulesProp.DeleteArrayElementAtIndex(index);
 			serializedObject.ApplyModifiedProperties();
-			serializedObject.Update();
-			int removeIndex = -1;
-			for (int i = 0; i < slotRulesProp.arraySize; i++) {
-				var current = slotRulesProp.GetArrayElementAtIndex(i).FindPropertyRelative("slotType");
-				if (current != null && current.enumValueIndex == slotProp.enumValueIndex) {
-					removeIndex = i;
-					break;
-				}
-			}
-			if (removeIndex < 0) return;
-			SerializedPropertyArrayEditorUtility.TryDeleteArrayElementAt(serializedObject, slotRulesProp, removeIndex);
 			EditorUtility.SetDirty(adParamScriptObject);
 			RefreshSlotRulesList(listContainer, adLimitParaProp, wrapper);
 		}) { text = "移除" };
@@ -2399,8 +2481,6 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		});
 		body.Add(slotField);
 
-		AdSlotDefaultCdEditorSection.Build(body, ruleProp, slotType, UpdateSummary);
-
 		var useBlackWhiteProp = ruleProp.FindPropertyRelative("useBlackWhite");
 		var useBlackWhiteField = AddCompactRuleField(body, useBlackWhiteProp, "检查黑白包");
 		var blackWhiteFields = CreateRuleSubFields(body);
@@ -2430,53 +2510,7 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		var useGgField = AddCompactRuleField(ggGroup, useGgProp, "套用：GG值校验");
 		var ggFieldsContainer = CreateRuleSubFields(ggGroup);
 		var ggIndexField = AddCompactRuleField(ggFieldsContainer, ruleProp.FindPropertyRelative("indexOfGG"), "GG参数序号");
-
-		bool isLoopSlot = slotType == AdSlotType.LoopNative || slotType == AdSlotType.LoopBanner;
-
-		VisualElement loopIntervalSection = null;
-		VisualElement loopIntervalFields = null;
-
-		var tierHint = new Label(isLoopSlot
-			? "通过下方 GG1/2/3 的「允许展示」控制各档位是否展示；内置 CD 默认启用，填 0 或 -1 表示无冷却。"
-			: "通过下方 GG1/2/3 的「允许展示」控制各档位是否展示；内置 CD 默认启用，填 0 或 -1 表示无冷却。");
-		tierHint.AddToClassList("slot-rules-hint");
-		ggFieldsContainer.Add(tierHint);
-
-		void EnsureGgTierSettingsForValidation() {
-			if (!useGgProp.boolValue) return;
-			var useGgTierProp = ruleProp.FindPropertyRelative("useGgTierSettings");
-			var tierSettingsProp = ruleProp.FindPropertyRelative("ggTierSettings");
-			useGgTierProp.boolValue = true;
-			if (tierSettingsProp.arraySize == 0) {
-				var ggValueProp = ruleProp.FindPropertyRelative("ggValue");
-				int defaultMin = slotType == AdSlotType.StartTreasure || slotType == AdSlotType.ResultTreasure ? 3 : 2;
-				int minShowLevel = ggValueProp != null && ggValueProp.intValue > 0 ? ggValueProp.intValue : defaultMin;
-				AdSlotGgTierSettingsEditorSection.ApplyMinLevelShowTierSettings(
-					tierSettingsProp, minShowLevel, isLoopSlot);
-				serializedObject.ApplyModifiedProperties();
-			}
-		}
-
-		void UpdateLoopIntervalVisibility() {
-			if (loopIntervalSection == null) return;
-			bool ruleGg = useGgProp.boolValue;
-			bool globalGg = adLimitParaProp.FindPropertyRelative("useGgType").boolValue;
-			bool useTierLoop = ruleGg && globalGg && ruleProp.FindPropertyRelative("useGgTierSettings").boolValue;
-			var useLoopIntervalProp = ruleProp.FindPropertyRelative("useLoopInterval");
-			loopIntervalSection.style.display = useTierLoop ? DisplayStyle.None : DisplayStyle.Flex;
-			if (loopIntervalFields != null) {
-				loopIntervalFields.style.display = useLoopIntervalProp.boolValue ? DisplayStyle.Flex : DisplayStyle.None;
-			}
-		}
-
-		AdSlotGgTierSettingsEditorSection.Build(ggFieldsContainer, ruleProp, serializedObject, () => {
-			serializedObject.ApplyModifiedProperties();
-			EditorUtility.SetDirty(adParamScriptObject);
-			UpdateLoopIntervalVisibility();
-		}, () => {
-			UpdateSummary();
-			UpdateLoopIntervalVisibility();
-		}, isLoopSlot, ggValidationMode: true);
+		var ggValueField = AddCompactRuleField(ggFieldsContainer, ruleProp.FindPropertyRelative("ggValue"), "最低GG值（达到才展示）");
 
 		void UpdateShieldGroupVisibility() {
 			bool visible = useBlackWhiteProp.boolValue;
@@ -2485,42 +2519,13 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		}
 
 		BindToggleSection(useBlackWhiteProp, blackWhiteFields, useBlackWhiteField);
-		BindToggleSection(useGgProp, ggFieldsContainer, useGgField, () => {
-			EnsureGgTierSettingsForValidation();
-			UpdateLoopIntervalVisibility();
-		});
+		BindToggleSection(useGgProp, ggFieldsContainer, useGgField);
 		UpdateShieldGroupVisibility();
-		EnsureGgTierSettingsForValidation();
-
-		if (isLoopSlot) {
-			loopIntervalSection = new VisualElement();
-			loopIntervalSection.AddToClassList("slot-rule-loop-section");
-			body.Add(loopIntervalSection);
-
-			var loopHint = new Label("循环间隔控制 LoopNative / LoopBanner 的 Invoke 频率；按档位配置时以档位为准。");
-			loopHint.AddToClassList("slot-rules-hint");
-			loopIntervalSection.Add(loopHint);
-
-			var useLoopIntervalProp = ruleProp.FindPropertyRelative("useLoopInterval");
-			var loopIntervalToggleField = AddCompactRuleField(loopIntervalSection, useLoopIntervalProp, "启用循环间隔");
-			loopIntervalFields = CreateRuleSubFields(loopIntervalSection);
-			AddCompactRuleField(loopIntervalFields, ruleProp.FindPropertyRelative("loopIntervalSeconds"), "循环间隔(秒)");
-
-			loopIntervalToggleField?.RegisterValueChangeCallback(_ => {
-				UpdateLoopIntervalVisibility();
-				UpdateSummary();
-			});
-			UpdateLoopIntervalVisibility();
-		}
-
 		useBlackWhiteField?.RegisterValueChangeCallback(_ => {
 			UpdateShieldGroupVisibility();
 			UpdateSummary();
 		});
-		useGgField?.RegisterValueChangeCallback(_ => {
-			UpdateSummary();
-			UpdateLoopIntervalVisibility();
-		});
+		useGgField?.RegisterValueChangeCallback(_ => UpdateSummary());
 
 		BindSummaryUpdate(blackWhiteOpenField);
 		BindSummaryUpdate(useLimitTimeField);
@@ -2528,13 +2533,13 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		BindSummaryUpdate(useLocationField);
 		BindSummaryUpdate(useGgField);
 		BindSummaryUpdate(ggIndexField);
+		BindSummaryUpdate(ggValueField);
 
 		return card;
 
-		void BindToggleSection(SerializedProperty toggleProp, VisualElement container, PropertyField toggleField, Action onToggle = null) {
+		void BindToggleSection(SerializedProperty toggleProp, VisualElement container, PropertyField toggleField) {
 			void UpdateVisibility() {
 				container.style.display = toggleProp.boolValue ? DisplayStyle.Flex : DisplayStyle.None;
-				onToggle?.Invoke();
 			}
 			UpdateVisibility();
 			toggleField?.RegisterValueChangeCallback(_ => UpdateVisibility());
@@ -2544,20 +2549,7 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 	private static string GetSlotRuleStrategySummary(SerializedProperty ruleProp, SerializedProperty adLimitParaProp) {
 		if (ruleProp == null) return "不检查";
 
-		var slotProp = ruleProp.FindPropertyRelative("slotType");
-		bool IsLoopSlot() {
-			if (slotProp == null) return false;
-			var slot = (AdSlotType)slotProp.enumValueIndex;
-			return slot == AdSlotType.LoopNative || slot == AdSlotType.LoopBanner;
-		}
-
 		var parts = new List<string>();
-		var slot = slotProp != null ? (AdSlotType)slotProp.enumValueIndex : AdSlotType.OtherNative;
-		string defaultCdSummary = AdSlotDefaultCdEditorSection.GetSummary(ruleProp, slot, adLimitParaProp);
-		if (!string.IsNullOrEmpty(defaultCdSummary)) {
-			parts.Add(defaultCdSummary);
-		}
-
 		if (ruleProp.FindPropertyRelative("useBlackWhite").boolValue) {
 			parts.Add(ruleProp.FindPropertyRelative("blackWhiteOpen").boolValue ? "白包" : "非白包");
 			if (adLimitParaProp != null &&
@@ -2581,23 +2573,8 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 			adLimitParaProp.FindPropertyRelative("useGgType").boolValue &&
 			ruleProp.FindPropertyRelative("useGgType").boolValue) {
 			int ggIndex = ruleProp.FindPropertyRelative("indexOfGG").intValue;
-			bool isLoopSlot = IsLoopSlot();
-			string tierSummary = AdSlotGgTierSettingsEditorSection.GetSummary(ruleProp, isLoopSlot, adLimitParaProp);
-			if (!string.IsNullOrEmpty(tierSummary)) {
-				parts.Add($"GG[{ggIndex}]·{tierSummary}");
-			}
-			else {
-				parts.Add($"GG[{ggIndex}]");
-			}
-		}
-		else {
-			bool isLoopSlot = IsLoopSlot();
-			if (isLoopSlot) {
-				string loopSummary = AdSlotGgTierSettingsEditorSection.GetSummary(ruleProp, true, adLimitParaProp);
-				if (!string.IsNullOrEmpty(loopSummary)) {
-					parts.Add(loopSummary);
-				}
-			}
+			int ggValue = ruleProp.FindPropertyRelative("ggValue").intValue;
+			parts.Add($"GG[{ggIndex}]≥{ggValue}");
 		}
 
 		return parts.Count > 0 ? string.Join(" · ", parts) : "不检查";
@@ -2700,26 +2677,7 @@ public partial class AdParamWndEditorUiBuilder : EditorWindow {
 		ruleProp.FindPropertyRelative("useLocation").boolValue = rule.useLocation;
 		ruleProp.FindPropertyRelative("useGgType").boolValue = rule.useGgType;
 		ruleProp.FindPropertyRelative("indexOfGG").intValue = rule.indexOfGG;
-		ruleProp.FindPropertyRelative("useGgTierSettings").boolValue = rule.useGgTierSettings;
-		CopyGgTierSettingsToProperty(ruleProp.FindPropertyRelative("ggTierSettings"), rule.ggTierSettings);
-		ruleProp.FindPropertyRelative("slotCdSeconds").floatValue = rule.slotCdSeconds;
-		ruleProp.FindPropertyRelative("useLoopInterval").boolValue = rule.useLoopInterval;
-		ruleProp.FindPropertyRelative("loopIntervalSeconds").floatValue = rule.loopIntervalSeconds;
-	}
-
-	static void CopyGgTierSettingsToProperty(SerializedProperty listProp, List<AdSlotGgTierSetting> settings) {
-		if (listProp == null) return;
-		listProp.ClearArray();
-		if (settings == null) return;
-		for (int i = 0; i < settings.Count; i++) {
-			listProp.InsertArrayElementAtIndex(i);
-			var item = listProp.GetArrayElementAtIndex(i);
-			item.FindPropertyRelative("ggLevel").intValue = settings[i].ggLevel;
-			item.FindPropertyRelative("allowShow").boolValue = settings[i].allowShow;
-			item.FindPropertyRelative("slotCdSeconds").floatValue = settings[i].slotCdSeconds;
-			item.FindPropertyRelative("useLoopInterval").boolValue = settings[i].useLoopInterval;
-			item.FindPropertyRelative("loopIntervalSeconds").floatValue = settings[i].loopIntervalSeconds;
-		}
+		ruleProp.FindPropertyRelative("ggValue").intValue = rule.ggValue;
 	}
 
 	private static void CopySerializableDateTime(SerializedProperty prop, SerializableDateTime value) {

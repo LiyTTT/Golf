@@ -184,7 +184,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &11
 GameObject:
   m_ObjectHideFlags: 0
@@ -1441,7 +1441,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: b1c2d3e4f5a60718293a4b5c6d7e8f90, type: 3}
     m_FontSize: 146
     m_FontStyle: 1
     m_BestFit: 0
@@ -1453,7 +1453,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Importante mise \xE0 jour de la politique de confidentialit\xE9\n"
+  m_Text: Privacy Update
 --- !u!114 &82
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1512,7 +1512,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: b1c2d3e4f5a60718293a4b5c6d7e8f90, type: 3}
     m_FontSize: 118
     m_FontStyle: 0
     m_BestFit: 0
@@ -1524,10 +1524,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 0.9
-  m_Text: "Nous avons mis \xE0 jour notre politique de confidentialit\xE9 et nos
-    conditions de service pour \xEAtre en conformit\xE9 avec le r\xE8glement g\xE9n\xE9ral
-    sur la protection des donn\xE9es de l'UE (GDPR).\r\nVous trouverez plus d'informations
-    ici:"
+  m_Text: We updated our Privacy Policy and Terms of Use to comply with the EU General
+    Data Protection Regulation (GDPR). See details below.
 --- !u!114 &84
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1680,7 +1678,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: b1c2d3e4f5a60718293a4b5c6d7e8f90, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -1828,7 +1826,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: b1c2d3e4f5a60718293a4b5c6d7e8f90, type: 3}
     m_FontSize: 118
     m_FontStyle: 0
     m_BestFit: 0
@@ -1840,7 +1838,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Politique de confidentialit\xE9 et conditions"
+  m_Text: Privacy & Terms
 --- !u!114 &97
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2048,7 +2046,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: b1c2d3e4f5a60718293a4b5c6d7e8f90, type: 3}
     m_FontSize: 160
     m_FontStyle: 0
     m_BestFit: 0
@@ -2195,7 +2193,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: b1c2d3e4f5a60718293a4b5c6d7e8f90, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0

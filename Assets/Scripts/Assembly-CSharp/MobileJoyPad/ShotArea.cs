@@ -80,7 +80,7 @@ namespace MobileJoyPad
 		}
 
 		/// <summary>
-		/// 复位触摸状态。抖音/WebGL 等宿主可能丢失 PointerUp，导致第二次挥杆无效。
+		/// Reset touch state in case the host drops PointerUp after a swing.
 		/// </summary>
 		public void ResetTouchState(bool invokeRelease = false)
 		{
@@ -96,7 +96,7 @@ namespace MobileJoyPad
 
 		public void OnPointerDown(PointerEventData ped)
 		{
-			// 宿主丢 Up / 多指干扰时 _touches 会卡住，新按下前强制复位
+			// Clear stale touches before a new press if PointerUp was missed or multitouch interfered.
 			if (_touches > 0 || _activePointerId != -1)
 			{
 				ResetTouchState(false);

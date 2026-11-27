@@ -255,7 +255,7 @@ namespace Game.Scene.MainScene.UI
 				SkinShopCardWorld skinShopCardWorld = m_worldCards[l];
 				skinShopCardWorld.onSelect = (Action<int, bool>)Delegate.Combine(skinShopCardWorld.onSelect, new Action<int, bool>(OnWorldSelect));
 			}
-			// Soon 占位卡隐藏，不再实例化
+			// Skip the Soon placeholder card.
 			// if (m_soonWorldCardPrefab != null)
 			// {
 			// 	UnityEngine.Object.Instantiate(m_soonWorldCardPrefab, m_worldScrollRect.content);
@@ -356,13 +356,13 @@ namespace Game.Scene.MainScene.UI
 			int characterId = m_characterSelectedCard;
 			bool isPremium = m_isCharacterSelectedCardPremium;
 			UIManager.sceneManager.ShowRewardedClaim(
-				"免费试用",
-				"观看激励视频可免费试用该角色",
+				"Free Trial",
+				"Watch an ad to try this golfer.",
 				delegate
 				{
 					GrantCharacterFreeTry(characterId, isPremium);
 				},
-				"免费试用已生效");
+				"Trial started.");
 		}
 
 		private void GrantCharacterFreeTry(int characterId, bool isPremium)
@@ -584,7 +584,7 @@ namespace Game.Scene.MainScene.UI
 		}
 
 		/// <summary>
-		/// 未解锁球手按列表顺序对应后续里程碑距离，避免所有球手都显示同一个条件。
+		/// Show each locked golfer's distance milestone in list order.
 		/// </summary>
 		private void SetLockedCharacterMissionText(int characterId)
 		{
@@ -759,7 +759,7 @@ namespace Game.Scene.MainScene.UI
 			{
 				ApplicationManager.datas.selectedBallId = ballId;
 				UIManager.sceneManager.UpdateBall();
-				// 临时球仍可显示购买永久
+				// Show the permanent unlock option for temporary balls.
 				if (!ApplicationManager.datas.IsBallUnlocked(ballId) && ApplicationManager.datas.GetBallCount(ballId) > 0)
 				{
 					m_buyButton.gameObject.SetActive(true);
@@ -767,7 +767,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			else if (ballId == 1)
 			{
-				// 金球未拥有：显示免费试用 / VIP
+				// Offer the VIP trial if the Golden Ball is locked.
 				m_tryButton.gameObject.SetActive(true);
 				m_ballCards[ballId].SetState(AShopCard.State.LockedSelected);
 			}
@@ -845,8 +845,8 @@ namespace Game.Scene.MainScene.UI
 		private void OnFreeTryBallButtonPressed()
 		{
 			UIManager.sceneManager.ShowRewardedClaim(
-				"获取金球",
-				"观看激励视频可永久解锁金球",
+				"Get Golden Ball",
+				"Watch an ad to keep the Golden Ball.",
 				delegate
 				{
 					ApplicationManager.datas.UnlockBall(1);
@@ -868,7 +868,7 @@ namespace Game.Scene.MainScene.UI
 					}
 					UIManager.sceneManager.UpdateBall();
 				},
-				"金球已解锁");
+				"Golden Ball unlocked.");
 		}
 
 		private void OnBuyBallClick()

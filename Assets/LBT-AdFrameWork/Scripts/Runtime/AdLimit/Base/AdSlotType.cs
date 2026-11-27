@@ -46,13 +46,5 @@ namespace LBT.AdFrame {
 		public static AdSlotType[] AllTypes() {
 			return (AdSlotType[])System.Enum.GetValues(typeof(AdSlotType));
 		}
-
-		public static bool SupportsBuiltInCd(AdSlotType slot) {
-			return true;
-		}
-
-		public static bool IsLoopSlot(AdSlotType slot) {
-			return slot == AdSlotType.LoopNative || slot == AdSlotType.LoopBanner;
-		}
 	}
 }

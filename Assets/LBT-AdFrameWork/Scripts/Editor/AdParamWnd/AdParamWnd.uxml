@@ -20,7 +20,9 @@
             </ui:VisualElement>
             <ui:VisualElement class="toolbar-divider" />
             <ui:VisualElement class="tool-group tool-group--right">
-                <ui:Label name="version-label" text="v12.0" class="version-label" />
+                <ui:Button name="check-update-button" text="检查更新" class="top-button copy-button toolbar-update-button" tooltip="从服务器检查并下载广告参数编辑器热更" />
+                <ui:Button name="publish-button" text="发布版本" class="top-button add-button toolbar-update-button" tooltip="上传热更包（需本机发布权限）" />
+                <ui:Label name="version-label" text="v12.9" class="version-label" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:TwoPaneSplitView name="content-split" fixed-pane-index="0" fixed-pane-initial-dimension="400" class="content-container">

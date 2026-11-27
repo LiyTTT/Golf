@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7174018549980391765}
   - component: {fileID: 7174018549980391768}
   - component: {fileID: 7174018549980391767}
-  - component: {fileID: 1704456559571989324}
+  - component: {fileID: 7174018549980391769}
   m_Layer: 5
   m_Name: LiveText
   m_TagString: Untagged
@@ -81,7 +81,7 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: "\u4E3B\u9875>\u5F00\u59CB\u6E38\u620F>\u5173\u5361\u9009\u62E9"
---- !u!114 &1704456559571989324
+--- !u!114 &7174018549980391769
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -90,6 +90,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 7174018549980391764}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a25b6b6ae66f6045bc50a23cf4a9226, type: 3}
+  m_Script: {fileID: 11500000, guid: ddc6df05a398565449ef99679d7e7529, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isActive: 1
+  platforms: 640000000e000000

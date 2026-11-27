@@ -35,7 +35,6 @@ namespace LBT.AdFrame {
 			switch (platform) {
 				case Platform.Kwai:
 				case Platform.TT:
-				case Platform.TikTok:
 				case Platform.Wx:
 				case Platform.Blibli:
 				case Platform.Editor:

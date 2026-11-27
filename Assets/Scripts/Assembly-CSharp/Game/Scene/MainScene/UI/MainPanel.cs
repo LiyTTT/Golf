@@ -73,7 +73,7 @@ namespace Game.Scene.MainScene.UI
 		private Camera m_portraitGaugeCamera;
 
 		[SerializeField]
-		[Tooltip("以 768 像素画面宽度为基准。X 正值向右，Y 正值向上。")]
+		[Tooltip("Relative to a 768 px viewport. Positive X points right and positive Y points up.")]
 		private Vector2 m_portraitGaugeOffsetPixels = new Vector2(24f, 20f);
 
 		private RectTransform m_gaugeRect;
@@ -288,7 +288,7 @@ namespace Game.Scene.MainScene.UI
 			{
 				UIShopButton obj = m_upgradeButtons[i];
 				obj.onPurchase = (Action)Delegate.Combine(obj.onPurchase, new Action(CoinPurchase));
-				// 进主界面时按当前金币刷新力量/速度/弹跳遮罩
+				// Refresh the upgrade overlays from the current coin balance on entry.
 				obj.RefreshUpgradeState();
 			}
 			m_clubHouseBoutton.onClick += OpenClubHouse;
@@ -498,8 +498,8 @@ namespace Game.Scene.MainScene.UI
 		private void RefreshDirectBonusOffer()
 		{
 			bool diamondOffer = m_bonusStage == BonusStage.Diamonds;
-			m_portraitBonusOffer.text = diamondOffer ? "金球 ×10 · 金币收益 ×3" : "金球 ×1 · 金币收益 ×3";
-			m_portraitBonusAction.text = diamondOffer ? $"{m_goldenBallDiamondButton.cost} 钻石兑换" : "观看视频激活";
+			m_portraitBonusOffer.text = diamondOffer ? "10 Golden Balls · 3x Coins" : "1 Golden Ball · 3x Coins";
+			m_portraitBonusAction.text = diamondOffer ? $"{m_goldenBallDiamondButton.cost.ToString("N0", ApplicationManager.currentCulture)} Gems" : "Watch Ad";
 		}
 
 		private void RefreshDirectBonusButton()
@@ -582,13 +582,13 @@ namespace Game.Scene.MainScene.UI
 				}
 				else
 				{
-					Toast.ShowToast($"钻石不足，需要 {m_goldenBallDiamondButton.cost} 钻石", ToastLength.LENGTH_SHORT);
+					Toast.ShowToast($"You need {m_goldenBallDiamondButton.cost.ToString("N0", ApplicationManager.currentCulture)} gems.", ToastLength.LENGTH_SHORT);
 				}
 				return;
 			}
 			if (!ApplicationManager.canWatchRewardedVideo)
 			{
-				Toast.ShowToast("当前无法播放激励视频", ToastLength.LENGTH_SHORT);
+				Toast.ShowToast("Ad unavailable. Try again.", ToastLength.LENGTH_SHORT);
 				return;
 			}
 			m_waitingForDirectBonusAd = true;

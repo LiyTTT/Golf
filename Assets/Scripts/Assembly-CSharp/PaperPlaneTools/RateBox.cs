@@ -93,22 +93,22 @@ namespace PaperPlaneTools
 
 		public void Show(string title, string message, string rateButtonTitle, string postponeButtonTilte, string rejectButtonTitle = null)
 		{
-			// 评分弹窗已全局禁用
+			// The rating prompt is disabled globally.
 		}
 
 		public void Show()
 		{
-			// 评分弹窗已全局禁用
+			// The rating prompt is disabled globally.
 		}
 
 		public void ForceShow(string title, string message, string rateButtonTitle, string postponeButtonTilte, string rejectButtonTitle = null)
 		{
-			// 评分弹窗已全局禁用
+			// The rating prompt is disabled globally.
 		}
 
 		public void ForceShow()
 		{
-			// 评分弹窗已全局禁用
+			// The rating prompt is disabled globally.
 		}
 
 		public void IncrementCustomCounter(int value = 1)

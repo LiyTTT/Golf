@@ -61,7 +61,10 @@ namespace Game.Scene
 		{
 			if (!ApplicationManager.isInitialized)
 			{
-				SceneManager.LoadScene(0);
+				if (gameObject.scene.name != "InitScene")
+				{
+					SceneManager.LoadScene("InitScene");
+				}
 				return;
 			}
 			ApplicationManager.SetCurrentSceneManager(this);

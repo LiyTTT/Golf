@@ -1,23 +1,6 @@
 using System.Collections.Generic;
 
 namespace LBT.AdFrame {
-	static class AdLimitPresetApplyHelpers {
-		internal static void ApplyGgProfile(AdLimitPara limitPara, AdParam adParam, GgBehaviorProfileKind kind) {
-			if (adParam.playTiming == null) {
-				adParam.playTiming = new AdPlayTimingPara();
-			}
-			GgBehaviorProfileLibrary.ApplyFull(limitPara, adParam.playTiming, kind, false, adParam.platform);
-		}
-
-		internal static void ApplyLocationThreeDayGg(AdLimitPara limitPara, AdParam adParam, GgBehaviorProfileKind kind) {
-			if (adParam.playTiming == null) {
-				adParam.playTiming = new AdPlayTimingPara();
-			}
-			GgBehaviorProfileLibrary.ApplyLocationThreeDayWithGgShield(limitPara, kind, adParam.platform);
-			GgBehaviorProfileLibrary.ApplyPlayTiming(adParam.playTiming, kind, adParam.platform);
-		}
-	}
-
 	static class FanZongPresets {
 		internal static readonly IAdLimitPreset[] All = {
 			new AdLimitPresetDefinition(
@@ -31,16 +14,16 @@ namespace LBT.AdFrame {
 				"fanzong_vivo_rpk_xiaodeng",
 				"VIVO RPK · 小邓",
 				AdLimitPresetGroup.FanZong,
-				"GG三档 + 小邓：暂停/结算原生(Pause+Result)；Other原生；无Insert。GG1暂停结算CD60无自弹；GG2/3 Other+循环自弹；GG3双宝箱。",
+				"循环自弹/CD/双宝箱等玩法逻辑需在项目中单独配置；此处仅配置 GG 三档基础屏蔽。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.VivoRpk),
-				(p, ad) => AdLimitPresetApplyHelpers.ApplyGgProfile(p, ad, GgBehaviorProfileKind.XiaoDeng)),
+				(p, _) => AdLimitPresetBuilder.ApplyGgTierStandard(p)),
 			new AdLimitPresetDefinition(
 				"fanzong_vivo_rpk_xiaowei",
 				"VIVO RPK · 小韦",
 				AdLimitPresetGroup.FanZong,
-				"GG三档 + 小韦：暂停/结算原生(Pause+Result)；Other原生；无Insert。GG1暂停结算无CD；GG2/3 Other+40s自弹；GG3宝箱。",
+				"循环自弹/插屏 CD 等玩法逻辑需在项目中单独配置；此处仅配置 GG 三档基础屏蔽。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.VivoRpk),
-				(p, ad) => AdLimitPresetApplyHelpers.ApplyGgProfile(p, ad, GgBehaviorProfileKind.XiaoWei)),
+				(p, _) => AdLimitPresetBuilder.ApplyGgTierStandard(p)),
 			new AdLimitPresetDefinition(
 				"fanzong_vivo_apk",
 				"VIVO APK · 少量地区+3工作日",
@@ -59,16 +42,16 @@ namespace LBT.AdFrame {
 				"fanzong_oppo_rpk_xiaodeng",
 				"OPPO RPK · 小邓",
 				AdLimitPresetGroup.FanZong,
-				"GG三档 + 小邓(OPPO)：暂停/结算原生+Other原生；无Insert。GG1暂停结算CD60；GG2 Other CD60+100s自弹(最小20s)。",
+				"插屏 CD/循环自弹等玩法逻辑需项目内配置；此处配置 GG 三档。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.OppoRpk),
-				(p, ad) => AdLimitPresetApplyHelpers.ApplyGgProfile(p, ad, GgBehaviorProfileKind.XiaoDeng)),
+				(p, _) => AdLimitPresetBuilder.ApplyGgTierStandard(p)),
 			new AdLimitPresetDefinition(
 				"fanzong_oppo_rpk_xiaowei",
 				"OPPO RPK · 小韦",
 				AdLimitPresetGroup.FanZong,
-				"GG三档 + 小韦(OPPO)：暂停/结算原生+Other原生；无Insert。GG1暂停结算CD90；GG2/3 90s自弹。",
+				"90S 循环自弹等玩法逻辑需项目内配置；此处配置 GG 三档。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.OppoRpk),
-				(p, ad) => AdLimitPresetApplyHelpers.ApplyGgProfile(p, ad, GgBehaviorProfileKind.XiaoWei)),
+				(p, _) => AdLimitPresetBuilder.ApplyGgTierStandard(p)),
 			new AdLimitPresetDefinition(
 				"fanzong_oppo_apk",
 				"OPPO APK · 无屏蔽",
@@ -85,16 +68,16 @@ namespace LBT.AdFrame {
 				"yezi_vivo_rpk_formal",
 				"VIVO RPK · 正规包",
 				AdLimitPresetGroup.YeZi,
-				"无Banner/自弹/宝箱；OtherNative 套用开放日期(3工作日)+工作时段屏蔽。Pause/Result/Reward/Splash 不检查。",
+				"无 Banner/自弹/宝箱，开放日期屏蔽(3工作日)，OtherNative 仍受日期限制。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.VivoRpk),
 				(p, _) => AdLimitPresetBuilder.ApplyYeZiFormalVivoRpk(p)),
 			new AdLimitPresetDefinition(
 				"yezi_vivo_rpk_switch",
 				"VIVO RPK · 开关0/1/2",
 				AdLimitPresetGroup.YeZi,
-				"开关0正规(无Other/宝箱)；1提AP(有Other)；2提激励(有Other+宝箱)。永久禁Banner/自弹。",
+				"GG0正规；GG1提AP无宝箱；GG2提激励有宝箱。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.VivoRpk),
-				(p, _) => AdLimitPresetBuilder.ApplyYeZiVivoRpkSwitch(p)),
+				(p, _) => AdLimitPresetBuilder.ApplyGgTierYeZi(p)),
 			new AdLimitPresetDefinition(
 				"yezi_vivo_apk",
 				"VIVO APK · 少量地区+3工作日",
@@ -106,16 +89,16 @@ namespace LBT.AdFrame {
 				"yezi_oppo_rpk_new",
 				"OPPO RPK · 新包(不接开关)",
 				AdLimitPresetGroup.YeZi,
-				"无屏蔽；禁Banner/自弹/宝箱；OtherNative 放行。Pause/Result 用不同ID请在广告ID区配置。",
+				"Pause/Result/Other 无屏蔽；Pause+Result 与 Other 用不同 ID 请在广告 ID 区配置。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.OppoRpk),
 				(p, _) => AdLimitPresetBuilder.ApplyYeZiOppoRpkNoSwitch(p)),
 			new AdLimitPresetDefinition(
 				"yezi_oppo_rpk_switch",
 				"OPPO RPK · 开关0/1/2",
 				AdLimitPresetGroup.YeZi,
-				"开关0正规；1/2 正规+OtherNative+激励。永久禁Banner/自弹/宝箱。",
+				"GG0/1/2 均为正规+OtherNative+激励，无自弹无宝箱。",
 				AdLimitPresetMatchers.PlatformAndRpk(Platform.OppoRpk),
-				(p, _) => AdLimitPresetBuilder.ApplyYeZiOppoRpkSwitch(p)),
+				(p, _) => AdLimitPresetBuilder.ApplyGgTierYeZi(p)),
 			new AdLimitPresetDefinition(
 				"yezi_oppo_apk",
 				"OPPO APK · 工作时间屏蔽",
@@ -409,7 +392,7 @@ namespace LBT.AdFrame {
 				AdLimitPresetMatchers.PlatformAndApk(Platform.XmApk),
 				(p, _) => AdLimitPresetBuilder.ApplyFormalBlockBannerOther(p)),
 			new AdLimitPresetDefinition(
-				"common_honor_apk_formal", 
+				"common_honor_apk_formal",
 				"荣耀 APK · 正规包",
 				AdLimitPresetGroup.Common,
 				"Banner+OtherNative 全部屏蔽。",
@@ -436,13 +419,6 @@ namespace LBT.AdFrame {
 				"开放日期屏蔽 5 个工作日。",
 				ctx => true,
 				(p, _) => AdLimitPresetBuilder.ApplyFiveDayBannerOther(p)),
-			new AdLimitPresetDefinition(
-				"common_location_3day_gg_standard",
-				"通用 · 地区+3天+GG三档",
-				AdLimitPresetGroup.Common,
-				"少量地区+3工作日+GG1/2/3：Banner/Other 受地区/日期/GG 控制；同步写入玩法间隔。",
-				ctx => true,
-				(p, ad) => AdLimitPresetApplyHelpers.ApplyLocationThreeDayGg(p, ad, GgBehaviorProfileKind.Standard)),
 		};
 	}
 

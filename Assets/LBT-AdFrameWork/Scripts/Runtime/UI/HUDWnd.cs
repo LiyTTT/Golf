@@ -65,14 +65,14 @@ public class HUDMgr {
 
 public class HUDMessage {
 	public int ID = 101;
-	public string Title = "提示";
-	public string Content = "提示内容";
+	public string Title = "Prompt";
+	public string Content = "Prompt content";
 	public bool BtnShow = false;
 	public bool MiddleBtnShow = false;
 	public bool CloseBtnEnable = false;
 	public bool CloseEnable = true;
-	public string ConfirmText = "确认";
-	public string CancelText = "取消";
+	public string ConfirmText = "Confirm";
+	public string CancelText = "Cancel";
 	public Action ShowAction = null;
 	public Action ConfirmAction = null;
 	public Action CancelAction = null;
@@ -83,8 +83,8 @@ public class HUDMessage {
 	public bool CloseOnCancel = true;
 
 	public HUDMessage() {
-		Title = "提示";
-		Content = "提示内容";
+		Title = "Prompt";
+		Content = "Prompt content";
 	}
 
 	public HUDMessage(string _title, string _content) {

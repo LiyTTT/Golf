@@ -1,3 +1,4 @@
+#if UNITY_IOS || UNITY_WEBGL || UNITY_EDITOR
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -145,3 +146,4 @@ public class MoPubBinding
 	[DllImport("__Internal")]
 	private static extern void _moPubShowRewardedVideo(string adUnitId, string currencyName, int currencyAmount, string customData);
 }
+#endif

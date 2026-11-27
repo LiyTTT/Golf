@@ -58,7 +58,7 @@ public class Advise : MonoBehaviour {
 
 		SetAdviseImg();
 
-#if !UNITY_WEBGL || WEB_KUAISHOU || WEB_TT || WEB_VIVO || WEB_WEIXIN || WEB_BLIBLI || WEB_EDITOR
+#if !UNITY_WEBGL || WEB_KUAISHOU || WEB_TT || WEB_VIVO || WEB_WEIXIN || WEB_BLIBLI || WEB_EDITOR || WEB_TIKTOK
 		PlayerPrefs.SetInt("PrivacyWnd", 1);
 #endif
 		if (PlayerPrefs.GetInt("PrivacyWnd", 0) <= 0) {// 首次进入,打开隐私界面

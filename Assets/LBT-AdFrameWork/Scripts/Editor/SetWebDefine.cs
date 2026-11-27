@@ -1,12 +1,12 @@
-using System.Collections.Generic;
-using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
 #if UNITY_EDITOR
 [InitializeOnLoad]
 public class SetWebDefine {
-	public static readonly string[] DefineSymbolList = {
+	private static int selectedPlatformIndex = 4;
+	private static string defineSymbols;
+	private static readonly string[] defineSymbolList = {
 		"WEB_VIVO",
 		"WEB_OPPO",
 		"WEB_HUAWEI",
@@ -14,146 +14,74 @@ public class SetWebDefine {
 		"WEB_HONOR",
 		"WEB_KUAISHOU",
 		"WEB_TT",
-		"WEB_TICKTOK",
+		"WEB_TIKTOK",
 		"WEB_WEIXIN",
 		"WEB_BLIBLI",
-		"WEB_EDITOR",
+		"WEB_EDITOR"
 	};
 
-	static readonly Dictionary<Platform, string> PlatformDefineMap = new Dictionary<Platform, string> {
-		{ Platform.VivoRpk, "WEB_VIVO" },
-		{ Platform.VivoApk, "WEB_VIVO" },
-		{ Platform.OppoRpk, "WEB_OPPO" },
-		{ Platform.OppoApk, "WEB_OPPO" },
-		{ Platform.HwRpk, "WEB_HUAWEI" },
-		{ Platform.HwApk, "WEB_HUAWEI" },
-		{ Platform.XmRpk, "WEB_XIAOMI" },
-		{ Platform.XmApk, "WEB_XIAOMI" },
-		{ Platform.HonorRpk, "WEB_HONOR" },
-		{ Platform.HonorApk, "WEB_HONOR" },
-		{ Platform.Kwai, "WEB_KUAISHOU" },
-		{ Platform.TT, "WEB_TT" },
-		{ Platform.TikTok, "WEB_TICKTOK" },
-		{ Platform.Wx, "WEB_WEIXIN" },
-		{ Platform.Blibli, "WEB_BLIBLI" },
-		{ Platform.Editor, "WEB_EDITOR" },
-	};
-
-	static readonly Dictionary<string, Platform> DefinePlatformMap = BuildDefinePlatformMap();
-
-	static Dictionary<string, Platform> BuildDefinePlatformMap() {
-		var map = new Dictionary<string, Platform>();
-		foreach (var pair in PlatformDefineMap) {
-			if (!map.ContainsKey(pair.Value)) {
-				map[pair.Value] = pair.Key;
-			}
+	public static void ApplyDefineSymbols() {
+		defineSymbols = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.WebGL);
+		// 处理每个平台的宏定义
+		for (int i = 0; i < defineSymbolList.Length; i++) {
+			UpdateDefineSymbol(defineSymbolList[i], selectedPlatformIndex == i);
 		}
-		return map;
+		// 清理多余的分号
+		defineSymbols = defineSymbols.Replace(";;", ";").Trim(';');
+		PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.WebGL, defineSymbols);
+		Debug.Log($"平台设置已更新: {defineSymbolList[selectedPlatformIndex]} 已启用");
 	}
 
-	public static string GetWebGLDefineSymbols() {
-		return PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.WebGL);
-	}
+	private static void UpdateDefineSymbol(string symbol, bool enable) {
+		bool containsSymbol = defineSymbols.Contains(symbol);
 
-	public static List<string> GetActiveWebDefineMacros() {
-		var symbols = GetWebGLDefineSymbols();
-		var result = new List<string>();
-		foreach (var symbol in DefineSymbolList) {
-			if (ContainsSymbol(symbols, symbol)) {
-				result.Add(symbol);
-			}
+		if (enable && !containsSymbol) {
+			defineSymbols += (defineSymbols.Length > 0 ? ";" : "") + symbol;
 		}
-		return result;
-	}
-
-	public static string GetDefineSymbol(Platform platform) {
-		return PlatformDefineMap.TryGetValue(platform, out var symbol) ? symbol : null;
-	}
-
-	public static Platform? GetPlatformFromDefineSymbol(string symbol) {
-		if (string.IsNullOrEmpty(symbol)) {
-			return null;
+		else if (!enable && containsSymbol) {
+			defineSymbols = defineSymbols.Replace(symbol + ";", "")
+									   .Replace(";" + symbol, "")
+									   .Replace(symbol, "");
 		}
-		return DefinePlatformMap.TryGetValue(symbol, out var platform) ? platform : (Platform?)null;
-	}
-
-	public static int? GetMacroIndex(string symbol) {
-		if (string.IsNullOrEmpty(symbol)) {
-			return null;
-		}
-		for (int i = 0; i < DefineSymbolList.Length; i++) {
-			if (DefineSymbolList[i] == symbol) {
-				return i;
-			}
-		}
-		return null;
-	}
-
-	public static bool ContainsSymbol(string symbols, string symbol) {
-		if (string.IsNullOrWhiteSpace(symbols) || string.IsNullOrEmpty(symbol)) {
-			return false;
-		}
-		return symbols.Split(';').Select(s => s.Trim()).Any(s => s == symbol);
-	}
-
-	public static string GetPlatformDescription(Platform platform) {
-		switch (platform) {
-			case Platform.VivoRpk:
-			case Platform.VivoApk: return "VIVO平台";
-			case Platform.OppoRpk:
-			case Platform.OppoApk: return "OPPO平台";
-			case Platform.HwRpk:
-			case Platform.HwApk: return "华为平台";
-			case Platform.XmRpk:
-			case Platform.XmApk: return "小米平台";
-			case Platform.HonorRpk:
-			case Platform.HonorApk: return "荣耀平台";
-			case Platform.Kwai: return "快手平台";
-			case Platform.TT: return "抖音平台";
-			case Platform.TikTok: return "TikTok平台";
-			case Platform.Wx: return "微信平台";
-			case Platform.Blibli: return "Blibli平台";
-			case Platform.Editor: return "Editor调试";
-			default: return platform.ToString();
-		}
-	}
-
-	public static string GetPlatformDescription(int index) {
-		if (index < 0 || index >= DefineSymbolList.Length) {
-			return "未知平台";
-		}
-		var platform = GetPlatformFromDefineSymbol(DefineSymbolList[index]);
-		return platform.HasValue ? GetPlatformDescription(platform.Value) : "未知平台";
 	}
 
 	public static void SetWebDefineSymbols(Platform platform) {
-		var targetSymbol = GetDefineSymbol(platform);
-		if (string.IsNullOrEmpty(targetSymbol)) {
-			Debug.LogWarning($"平台 {platform} 无对应 WebGL 宏，跳过设置。");
-			return;
+		switch (platform) {
+			case Platform.VivoRpk:
+				selectedPlatformIndex = 0;
+				break;
+			case Platform.OppoRpk:
+				selectedPlatformIndex = 1;
+				break;
+			case Platform.HwRpk:
+				selectedPlatformIndex = 2;
+				break;
+			case Platform.XmRpk:
+				selectedPlatformIndex = 3;
+				break;
+			case Platform.HonorRpk:
+				selectedPlatformIndex = 4;
+				break;
+			case Platform.Kwai:
+				selectedPlatformIndex = 5;
+				break;
+			case Platform.TT:
+				selectedPlatformIndex = 6;
+				break;
+			case Platform.TikTok:
+				selectedPlatformIndex = 7;
+				break;
+			case Platform.Wx:
+				selectedPlatformIndex = 8;
+				break;
+			case Platform.Blibli:
+				selectedPlatformIndex = 9;
+				break;
+			case Platform.Editor:
+				selectedPlatformIndex = 10;
+				break;
 		}
-
-		var defineSymbols = GetWebGLDefineSymbols();
-		for (int i = 0; i < DefineSymbolList.Length; i++) {
-			UpdateDefineSymbol(ref defineSymbols, DefineSymbolList[i], DefineSymbolList[i] == targetSymbol);
-		}
-
-		defineSymbols = defineSymbols.Replace(";;", ";").Trim(';');
-		PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.WebGL, defineSymbols);
-		Debug.Log($"平台设置已更新: {platform} → {targetSymbol} 已启用");
-	}
-
-	static void UpdateDefineSymbol(ref string symbols, string symbol, bool enable) {
-		bool hasSymbol = ContainsSymbol(symbols, symbol);
-		if (enable && !hasSymbol) {
-			symbols += (symbols.Length > 0 ? ";" : "") + symbol;
-		}
-		else if (!enable && hasSymbol) {
-			var parts = symbols.Split(';')
-				.Select(s => s.Trim())
-				.Where(s => !string.IsNullOrEmpty(s) && s != symbol);
-			symbols = string.Join(";", parts);
-		}
+		ApplyDefineSymbols();
 	}
 }
 #endif

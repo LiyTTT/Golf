@@ -55,7 +55,7 @@ public class ShopCard : MonoBehaviour
 		}
 		if (!object.ReferenceEquals(m_priceText, null))
 		{
-			m_priceText.text = "激励视频";
+			m_priceText.text = "Watch Ad";
 		}
 		if (!object.ReferenceEquals(m_hardCurrencyAmountText, null))
 		{

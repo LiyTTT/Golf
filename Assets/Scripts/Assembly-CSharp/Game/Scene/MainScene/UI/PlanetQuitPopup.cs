@@ -81,7 +81,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			else if (!completed)
 			{
-				m_newPlanetText.text = ScriptLocalization.want_to_go_tooltip + LocalizationManager.GetTermTranslation(destination.name) + " ?";
+				m_newPlanetText.text = ScriptLocalization.want_to_go_tooltip + " " + LocalizationManager.GetTermTranslation(destination.name) + "?";
 			}
 			base.onConfirm -= LoadWorld;
 			base.onConfirm += LoadWorld;

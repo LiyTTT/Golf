@@ -178,7 +178,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnBuyIAP(GameAssets.IAPAsset.Id IAPProductId)
 		{
-			// 不再走真实内购，改为 HUD + 激励视频发奖
+			// Grant the reward through the ad-supported HUD.
 			UIManager.sceneManager.ClaimIapProductByRewarded(IAPProductId);
 		}
 

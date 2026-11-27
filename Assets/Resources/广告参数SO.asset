@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "\u5E7F\u544A\u53C2\u6570SO"
   m_EditorClassIdentifier: 
   adParams:
-  - projectName: "\u53D1\u6CC4\u89E3\u538B\u5927\u4F5C\u6218"
+  - projectName: Golf Orbit
     platform: 100
     VersionCode: 1
     VersionName: 1.0.0
@@ -22,7 +22,7 @@ MonoBehaviour:
     AppId: tte31395ae7d762df807
     ClientId: ClientId
     UsingTextArea: 0
-    YSCompany: "\u53A6\u95E8\u683C\u62C7\u79D1\u6280\u6709\u9650\u516C\u53F8"
+    YSCompany: Xiamen Gemu Technology Co., Ltd.
     YSCompanyTextArea: 
     startAllData:
       company: 
@@ -72,26 +72,7 @@ MonoBehaviour:
         useLocation: 0
         useGgType: 1
         indexOfGG: 0
-        useGgTierSettings: 1
-        ggTierSettings:
-        - ggLevel: 1
-          allowShow: 0
-          slotCdSeconds: 0
-          useLoopInterval: 0
-          loopIntervalSeconds: 30
-        - ggLevel: 2
-          allowShow: 1
-          slotCdSeconds: 0
-          useLoopInterval: 0
-          loopIntervalSeconds: 30
-        - ggLevel: 3
-          allowShow: 1
-          slotCdSeconds: 0
-          useLoopInterval: 0
-          loopIntervalSeconds: 30
-        slotCdSeconds: 0
-        useLoopInterval: 0
-        loopIntervalSeconds: 30
+        ggValue: 2
       - slotType: 3
         useBlackWhite: 1
         blackWhiteOpen: 1
@@ -100,26 +81,7 @@ MonoBehaviour:
         useLocation: 0
         useGgType: 1
         indexOfGG: 0
-        useGgTierSettings: 1
-        ggTierSettings:
-        - ggLevel: 1
-          allowShow: 0
-          slotCdSeconds: 0
-          useLoopInterval: 0
-          loopIntervalSeconds: 30
-        - ggLevel: 2
-          allowShow: 1
-          slotCdSeconds: 0
-          useLoopInterval: 0
-          loopIntervalSeconds: 30
-        - ggLevel: 3
-          allowShow: 1
-          slotCdSeconds: 0
-          useLoopInterval: 0
-          loopIntervalSeconds: 30
-        slotCdSeconds: 0
-        useLoopInterval: 0
-        loopIntervalSeconds: 30
+        ggValue: 2
     playTiming:
       loopNativeInterval: 75
       loopBannerInterval: 30
@@ -127,16 +89,9 @@ MonoBehaviour:
       insertCdSeconds: 0
       shareInsertLoopNativeCd: 0
       sharedCdSeconds: 60
-      useLoopCd: 0
-      loopCdSeconds: 60
-      useGgTierPlayStrategy: 0
-      ggTierStrategies: []
     HKT_PKG: 
     Changle: 
     PackType: 0
     PuryingPackName: com.sjf.jklsd.xyx.huawei
     PuryingAppID: C109429909
-    appliedPresetId: __no_platform_match__
-    appliedPresetGroup: 5
-    appliedPresetSnapshot: 
   currentParamIndex: 0

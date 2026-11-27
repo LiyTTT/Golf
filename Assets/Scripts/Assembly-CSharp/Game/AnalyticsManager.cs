@@ -39,7 +39,7 @@ namespace Game
 			{
 				Amplitude.Instance.logEvent(eventName);
 			}
-			if (useTenjinAnalytics)
+			if (useTenjinAnalytics && ApplicationManager.isAnalyticsEnabled)
 			{
 				BaseTenjin instance = Tenjin.getInstance("Q2VWXVRY1DWGVPZGTJENMPVHXEJAFQRX");
 				instance.SendEvent(eventName);

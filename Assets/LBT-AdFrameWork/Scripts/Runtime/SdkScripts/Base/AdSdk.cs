@@ -108,14 +108,6 @@ namespace LBT.AdFrame {
 			// 震动
 		}
 
-		/// <summary>添加桌面快捷方式。</summary>
-		public virtual void AddShortcut() {
-			Debug.Log("当前平台未实现 AddShortcut");
-		}
 
-		/// <summary>检查是否已添加桌面。onResult(true)=已添加。</summary>
-		public virtual void CheckShortcut(Action<bool> onResult = null) {
-			onResult?.Invoke(false);
-		}
 	}
 }

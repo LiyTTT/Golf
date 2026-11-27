@@ -30,7 +30,7 @@ namespace LBT.AdFrame {
 		public static PackType CurPackType = PackType.正常包;
 		public Platform Platform = Platform.VivoApk;
 		private SelectedDatesScriptObject selectedDatesSO;
-		public static float LoopNativeTime = 75f;
+		public static float LoopNativeTime = 30f;
 		public static float LoopBannerTime = 30f;
 		public static Action OnLoginSuccess;
 		public static Action OnLoginFail;
@@ -106,12 +106,9 @@ namespace LBT.AdFrame {
 				selectedDatesSO = Resources.Load<SelectedDatesScriptObject>("特殊屏蔽SO");
 			}
 			GetParamData();
-			Platform sdkPlatform = Platform;
-#if UNITY_EDITOR && !UNITY_WEBGL
-			// 渠道登录实现需要对应的构建目标，桌面预览走现有 EditorSdk。
-			sdkPlatform = Platform.Editor;
-#endif
-			switch (sdkPlatform) {
+			// 工厂创建SDK实例
+			// CurSdk = AdSdkFactory.CreateAdSdk(Platform);
+			switch (Platform) {
 				case Platform.VivoRpk:
 					CurSdk = gameObject.AddComponent<VivoRpkSdk>();
 					break;
@@ -157,6 +154,9 @@ namespace LBT.AdFrame {
 				case Platform.VivoApk:
 				case Platform.OppoApk:
 					CurSdk = gameObject.AddComponent<AndroidApkSdk>();
+					break;
+				case Platform.TikTok:
+					CurSdk = gameObject.AddComponent<TikTokSdk>();
 					break;
 				default:
 					CurSdk = gameObject.AddComponent<EditorSdk>();
@@ -221,82 +221,17 @@ namespace LBT.AdFrame {
 		static void ApplyPlayTimingFromParam(AdParam adParam) {
 			if (adParam == null) return;
 			AdPlayTimingController.Init(adParam.playTiming);
-			RefreshLoopTimes();
-		}
-
-		static void RefreshLoopTimes() {
-			var adParam = GetStaticAdParam();
-			if (Instance != null && CurLimit != null) {
-				LoopNativeTime = CurLimit.GetLoopInterval(AdSlotType.LoopNative);
-				LoopBannerTime = CurLimit.GetLoopInterval(AdSlotType.LoopBanner);
-				return;
-			}
-			LoopNativeTime = GgTierPlayStrategyResolver.ResolveLoopNativeInterval(adParam?.playTiming);
+			LoopNativeTime = AdPlayTimingController.LoopNativeInterval;
 			LoopBannerTime = AdPlayTimingController.LoopBannerInterval;
-		}
-
-		public static void RefreshPlayTimingForCurrentGg() {
-			ApplyPlayTimingFromParam(GetStaticAdParam());
 		}
 
 		public void LoopBanner() {
 #if WEB_TT || WEB_WEIXIN // 不支持LOOPBANNER的平台
 			return;
 #endif
-			RefreshLoopTimes();
-			if (CurLimit != null && !CurLimit.IsLoopPollEnabled(AdSlotType.LoopBanner)) {
-				HasLoopBanner = true;
-				Invoke(nameof(LoopBanner), LoopBannerTime);
-				return;
-			}
-			if (CurLimit != null && !TryPassLoopSlotCd(AdSlotType.LoopBanner, LoopBannerTime, nameof(LoopBanner))) {
-				return;
-			}
 			ShowBanner(AdSlotType.LoopBanner);
-			if (CurLimit != null) {
-				MarkLoopSlotCdShown(AdSlotType.LoopBanner);
-			}
 			HasLoopBanner = true;
 			Invoke(nameof(LoopBanner), LoopBannerTime);
-		}
-
-		bool TryPassLoopSlotCd(AdSlotType slot, float retrySeconds, string invokeMethod) {
-			var resolved = CurLimit.GetResolvedSlotCd(slot);
-			if (resolved.cd.HasCooldown) {
-				if (!AdPlayTimingController.CanShowSlotCd(slot, resolved.cd.useSlotCd, resolved.cd.slotCdSeconds, resolved.group)) {
-					Debug.Log($"{Const.AdFrameName} {slot} 内置CD({resolved.cd.slotCdSeconds}s)冷却中，跳过展示");
-					ScheduleLoopRetry(invokeMethod, retrySeconds);
-					return false;
-				}
-				return true;
-			}
-			if (slot == AdSlotType.LoopNative && !AdPlayTimingController.CanShowLoopCd()) {
-				Debug.Log($"{Const.AdFrameName} LoopNative 全局CD冷却中，跳过展示");
-				ScheduleLoopRetry(invokeMethod, retrySeconds);
-				return false;
-			}
-			return true;
-		}
-
-		void MarkLoopSlotCdShown(AdSlotType slot) {
-			var resolved = CurLimit.GetResolvedSlotCd(slot);
-			if (resolved.cd.HasCooldown) {
-				AdPlayTimingController.MarkSlotShown(slot, resolved.cd.useSlotCd, resolved.cd.slotCdSeconds, resolved.group);
-				return;
-			}
-			if (slot == AdSlotType.LoopNative) {
-				AdPlayTimingController.MarkLoopShown();
-			}
-		}
-
-		void ScheduleLoopRetry(string invokeMethod, float retrySeconds) {
-			if (invokeMethod == nameof(LoopNative)) {
-				HasLoopNative = true;
-				Invoke(nameof(LoopNative), retrySeconds);
-				return;
-			}
-			HasLoopBanner = true;
-			Invoke(nameof(LoopBanner), retrySeconds);
 		}
 
 		public void CancelLoopBanner() {
@@ -307,37 +242,19 @@ namespace LBT.AdFrame {
 
 		private static bool hasEyeTip = false;
 		public void LoopNative() {
-#if WEB_WEIXIN // 微信仍不支持 LoopNative；抖音 WEB_TT 已开启
+#if WEB_TT || WEB_WEIXIN// 不支持LoopNative的平台
 			return;
 #endif
 			if (!hasEyeTip && Time.time > 3 * 60) {
 				hasEyeTip = true;
 			}
-			var adParam = GetStaticAdParam();
-			RefreshLoopTimes();
-			bool loopPollEnabled = CurLimit != null
-				? CurLimit.IsLoopPollEnabled(AdSlotType.LoopNative)
-				: GgTierPlayStrategyResolver.IsLoopAutoPollEnabled(adParam?.playTiming);
-			if (!loopPollEnabled) {
+			if (!AdPlayTimingController.CanShowLoopNative()) {
 				HasLoopNative = true;
 				Invoke(nameof(LoopNative), LoopNativeTime);
 				return;
 			}
-			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.LoopNative)) {
-				HasLoopNative = true;
-				Invoke(nameof(LoopNative), LoopNativeTime);
-				return;
-			}
-			if (CurLimit != null && !TryPassLoopSlotCd(AdSlotType.LoopNative, LoopNativeTime, nameof(LoopNative))) {
-				return;
-			}
-			CurSdk.ShowNativeAd(NativeType.Loop);
-			if (CurLimit != null) {
-				MarkLoopSlotCdShown(AdSlotType.LoopNative);
-			}
-			else {
-				AdPlayTimingController.MarkLoopShown();
-			}
+			ShowNative(NativeType.Loop);
+			AdPlayTimingController.MarkLoopNativeShown();
 			HasLoopNative = true;
 			Invoke(nameof(LoopNative), LoopNativeTime);
 		}
@@ -349,13 +266,9 @@ namespace LBT.AdFrame {
 		}
 
 		public void ShowBanner(AdSlotType slot = AdSlotType.Banner) {
-			if (CurLimit == null || !CurLimit.CanShowSlot(slot)) {
-				return;
+			if (CurLimit.CanShowSlot(slot)) {
+				CurSdk.ShowBannerAd();
 			}
-			if (!TryPassSlotCd(slot)) {
-				return;
-			}
-			CurSdk.ShowBannerAd();
 		}
 
 		#region 其他原生
@@ -363,45 +276,9 @@ namespace LBT.AdFrame {
 		public void ShowNative(NativeType _nativeType = NativeType.Other) {
 			Debug.Log($"{Const.AdFrameName} {_nativeType} Native ");
 			var slot = AdSlotTypeUtility.FromNativeType(_nativeType);
-			if (CurLimit == null || !CurLimit.CanShowSlot(slot)) {
+			if (!CurLimit.CanShowSlot(slot)) {
 				return;
 			}
-			if (slot == AdSlotType.LoopNative) {
-				if (CurLimit != null) {
-					var loopSlotCd = CurLimit.GetResolvedSlotCd(AdSlotType.LoopNative);
-					if (loopSlotCd.cd.HasCooldown) {
-						if (!AdPlayTimingController.CanShowSlotCd(
-							AdSlotType.LoopNative, loopSlotCd.cd.useSlotCd, loopSlotCd.cd.slotCdSeconds, loopSlotCd.group)) {
-							Debug.Log($"{Const.AdFrameName} LoopNative 内置CD({loopSlotCd.cd.slotCdSeconds}s)冷却中，跳过展示");
-							return;
-						}
-						AdPlayTimingController.MarkSlotShown(
-							AdSlotType.LoopNative, loopSlotCd.cd.useSlotCd, loopSlotCd.cd.slotCdSeconds, loopSlotCd.group);
-					}
-					else if (!AdPlayTimingController.CanShowLoopCd()) {
-						Debug.Log($"{Const.AdFrameName} LoopNative 全局CD冷却中，跳过展示");
-						return;
-					}
-					else {
-						AdPlayTimingController.MarkLoopShown();
-					}
-				}
-				else if (!AdPlayTimingController.CanShowLoopCd()) {
-					Debug.Log($"{Const.AdFrameName} LoopNative 全局CD冷却中，跳过展示");
-					return;
-				}
-				else {
-					AdPlayTimingController.MarkLoopShown();
-				}
-				CurSdk.ShowNativeAd(_nativeType);
-				return;
-			}
-			var resolved = CurLimit.GetResolvedSlotCd(slot);
-			if (!AdPlayTimingController.CanShowSlotCd(slot, resolved.cd.useSlotCd, resolved.cd.slotCdSeconds, resolved.group)) {
-				Debug.Log($"{Const.AdFrameName} {_nativeType} 广告位CD({resolved.cd.slotCdSeconds}s)冷却中，跳过展示");
-				return;
-			}
-			AdPlayTimingController.MarkSlotShown(slot, resolved.cd.useSlotCd, resolved.cd.slotCdSeconds, resolved.group);
 			CurSdk.ShowNativeAd(_nativeType);
 		}
 		#endregion
@@ -410,40 +287,17 @@ namespace LBT.AdFrame {
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Reward)) {
 				return;
 			}
-			if (!TryPassSlotCd(AdSlotType.Reward)) {
-				return;
-			}
 			CurSdk.Reward(_rewardSuccess);
 		}
 		public void ShowInsert() {
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Insert)) {
-				Debug.Log($"{Const.AdFrameName} ShowInsert 被限制策略拦截，跳过展示");
 				return;
 			}
-			if (CurLimit != null) {
-				var resolved = CurLimit.GetResolvedSlotCd(AdSlotType.Insert);
-				if (resolved.cd.HasCooldown) {
-					if (!AdPlayTimingController.CanShowSlotCd(AdSlotType.Insert, resolved.cd.useSlotCd, resolved.cd.slotCdSeconds, resolved.group)) {
-						Debug.Log($"{Const.AdFrameName} 插屏 CD({resolved.cd.slotCdSeconds}s)冷却中，跳过展示");
-						return;
-					}
-					AdPlayTimingController.MarkSlotShown(AdSlotType.Insert, resolved.cd.useSlotCd, resolved.cd.slotCdSeconds, resolved.group);
-				}
-				else if (!AdPlayTimingController.CanShowInsert()) {
-					Debug.Log($"{Const.AdFrameName} 插屏 CD 冷却中，跳过展示");
-					return;
-				}
-				else {
-					AdPlayTimingController.MarkInsertShown();
-				}
-			}
-			else if (!AdPlayTimingController.CanShowInsert()) {
+			if (!AdPlayTimingController.CanShowInsert()) {
 				Debug.Log($"{Const.AdFrameName} 插屏 CD 冷却中，跳过展示");
 				return;
 			}
-			else {
-				AdPlayTimingController.MarkInsertShown();
-			}
+			AdPlayTimingController.MarkInsertShown();
 			CurSdk.ShowInsertAd();
 		}
 
@@ -451,28 +305,7 @@ namespace LBT.AdFrame {
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Splash)) {
 				return;
 			}
-			if (!TryPassSlotCd(AdSlotType.Splash)) {
-				return;
-			}
 			CurSdk.ShowSplashAd();
-		}
-
-		bool TryPassSlotCd(AdSlotType slot) {
-			if (CurLimit == null) {
-				return true;
-			}
-			var slotCd = CurLimit.GetResolvedSlotCd(slot);
-			if (!slotCd.cd.HasCooldown) {
-				return true;
-			}
-			if (!AdPlayTimingController.CanShowSlotCd(
-				slot, slotCd.cd.useSlotCd, slotCd.cd.slotCdSeconds, slotCd.group)) {
-				Debug.Log($"{Const.AdFrameName} {AdSlotTypeUtility.GetDisplayName(slot)} 内置CD({slotCd.cd.slotCdSeconds}s)冷却中，跳过展示");
-				return false;
-			}
-			AdPlayTimingController.MarkSlotShown(
-				slot, slotCd.cd.useSlotCd, slotCd.cd.slotCdSeconds, slotCd.group);
-			return true;
 		}
 
 		public void Vibrate(long milliseconds = 100) {
@@ -485,24 +318,6 @@ namespace LBT.AdFrame {
 				return CurLimit.CanShowSlot(slot);
 			}
 			return false;
-		}
-
-		/// <summary>添加桌面快捷方式。</summary>
-		public void AddShortcut() {
-			if (CurSdk == null) {
-				Debug.LogWarning($"{Const.AdFrameName} AddShortcut: CurSdk 为空");
-				return;
-			}
-			CurSdk.AddShortcut();
-		}
-
-		/// <summary>检查是否已添加桌面。</summary>
-		public void CheckShortcut(Action<bool> onResult = null) {
-			if (CurSdk == null) {
-				onResult?.Invoke(false);
-				return;
-			}
-			CurSdk.CheckShortcut(onResult);
 		}
 	}
 }

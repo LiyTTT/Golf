@@ -1,18 +1,17 @@
 %YAML 1.1
-%TAG !u! tag:yousandi.cn,2023:
+%TAG !u! tag:unity3d.com,2011:
 --- !u!1 &1656018149044006173
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149044006174}
   - component: {fileID: 1656018149044006168}
   - component: {fileID: 1656018149044006175}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32,6 +31,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018149490205054}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -82,12 +82,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149128096472}
   - component: {fileID: 1656018149128096473}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: ToggleBgm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -110,11 +109,12 @@ RectTransform:
   - {fileID: 1656018149825656199}
   - {fileID: 1656018149788500266}
   m_Father: {fileID: 1656018150491618521}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 58.4}
-  m_SizeDelta: {x: 270, y: 75}
+  m_AnchoredPosition: {x: -32.0525, y: 58.4}
+  m_SizeDelta: {x: 334.1049, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1656018149128096473
 MonoBehaviour:
@@ -170,7 +170,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149365388314}
   - component: {fileID: 8261934329759264593}
@@ -179,7 +179,6 @@ GameObject:
   - component: {fileID: 3238530027371151888}
   - component: {fileID: -3400885234313020638}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: SettingsWnd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,6 +200,7 @@ RectTransform:
   - {fileID: 1656018149375697732}
   - {fileID: 1656018150491618521}
   m_Father: {fileID: 0}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -239,9 +239,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 200
   m_TargetDisplay: 0
@@ -262,7 +260,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1280, y: 720}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0.5
+  m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -301,20 +299,18 @@ MonoBehaviour:
   portraitResolution: {x: 720, y: 1280}
   scaleMode: 1
   matchMode: 0
-  matchWidthOrHeight: 0.5
 --- !u!1 &1656018149375697755
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149375697732}
   - component: {fileID: 1656018149375697734}
   - component: {fileID: 1656018149375697733}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Bg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -334,6 +330,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018149365388314}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -384,13 +381,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149490205054}
   - component: {fileID: 1656018149490205048}
   - component: {fileID: 1656018149490205055}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -411,6 +407,7 @@ RectTransform:
   m_Children:
   - {fileID: 1656018149044006174}
   m_Father: {fileID: 1656018149128096472}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
@@ -461,13 +458,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149698654033}
   - component: {fileID: 1656018149698654035}
   - component: {fileID: 1656018149698654034}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -488,6 +484,7 @@ RectTransform:
   m_Children:
   - {fileID: 1656018150452056665}
   m_Father: {fileID: 1656018149989654156}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
@@ -538,13 +535,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149788500266}
   - component: {fileID: 1656018149788500244}
   - component: {fileID: 1656018149788500267}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -564,6 +560,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018149128096472}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
@@ -614,13 +611,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149825656199}
   - component: {fileID: 1656018149825656193}
   - component: {fileID: 1656018149825656192}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -640,11 +636,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018149128096472}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -143.7, y: 0.000072956}
-  m_SizeDelta: {x: 106.2617, y: 76.113}
+  m_AnchoredPosition: {x: -171.17351, y: 0.000072956}
+  m_SizeDelta: {x: 161.2088, y: 76.113}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1656018149825656193
 CanvasRenderer:
@@ -687,19 +684,18 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u97F3\u4E50"
+  m_Text: Music
 --- !u!1 &1656018149989654147
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018149989654156}
   - component: {fileID: 1656018149989654157}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: ToggleFx
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -722,11 +718,12 @@ RectTransform:
   - {fileID: 1656018150721774496}
   - {fileID: 1656018150482425894}
   m_Father: {fileID: 1656018150491618521}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -83.25}
-  m_SizeDelta: {x: 270, y: 75}
+  m_AnchoredPosition: {x: -32.052, y: -83.25}
+  m_SizeDelta: {x: 334.1, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1656018149989654157
 MonoBehaviour:
@@ -782,14 +779,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018150021367931}
   - component: {fileID: 1656018150021367910}
   - component: {fileID: 1656018150021367909}
   - component: {fileID: 1656018150021367908}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: CloseBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -809,6 +805,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018150491618521}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -903,13 +900,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018150452056665}
   - component: {fileID: 1656018150452056667}
   - component: {fileID: 1656018150452056666}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -929,6 +925,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018149698654033}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -979,13 +976,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018150482425894}
   - component: {fileID: 1656018150482425888}
   - component: {fileID: 1656018150482425895}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1005,10 +1001,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018149989654156}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 7.1, y: 0}
+  m_AnchoredPosition: {x: 7.100006, y: 0}
   m_SizeDelta: {x: 74, y: 54}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &1656018150482425888
@@ -1055,13 +1052,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018150491618521}
   - component: {fileID: 1656018150491618523}
   - component: {fileID: 1656018150491618522}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1085,6 +1081,7 @@ RectTransform:
   - {fileID: 1656018149128096472}
   - {fileID: 1656018149989654156}
   m_Father: {fileID: 1656018149365388314}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1135,13 +1132,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018150721774496}
   - component: {fileID: 1656018150721774498}
   - component: {fileID: 1656018150721774497}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1161,11 +1157,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018149989654156}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -143.7, y: 0.000072956}
-  m_SizeDelta: {x: 106.2617, y: 76.113}
+  m_AnchoredPosition: {x: -163.54198, y: 0.000072956}
+  m_SizeDelta: {x: 145.9457, y: 76.113}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1656018150721774498
 CanvasRenderer:
@@ -1208,20 +1205,19 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u97F3\u6548"
+  m_Text: Sound
 --- !u!1 &1656018150964659076
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 7
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 1656018150964659077}
   - component: {fileID: 1656018150964659079}
   - component: {fileID: 1656018150964659078}
   m_Layer: 5
-  m_HasEditorInfo: 1
   m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1241,11 +1237,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1656018150491618521}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 160, y: 68.7723}
+  m_AnchoredPosition: {x: -18.3157, y: 0}
+  m_SizeDelta: {x: 196.6313, y: 68.7723}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1656018150964659079
 CanvasRenderer:
@@ -1288,4 +1285,4 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8BBE\u7F6E"
+  m_Text: Settings

@@ -185104,8 +185104,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1003.4498, y: -638.125}
-  m_SizeDelta: {x: 1986.8997, y: 1256.25}
+  m_AnchoredPosition: {x: 1003.4498, y: -1638.125}
+  m_SizeDelta: {x: 1986.8997, y: 3256.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2099
 RectTransform:
@@ -185748,7 +185748,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 609.1499, y: -207.36}
-  m_SizeDelta: {x: 625, y: 354.72}
+  m_SizeDelta: {x: 756.25, y: 354.72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2129
 RectTransform:
@@ -189917,7 +189917,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -407}
+  m_AnchoredPosition: {x: 0, y: -407.0005}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2328
@@ -193693,8 +193693,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1895, y: -325}
-  m_SizeDelta: {x: 1400, y: 381.25}
+  m_AnchoredPosition: {x: 1820, y: -325}
+  m_SizeDelta: {x: 531.25, y: 381.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2507
 RectTransform:
@@ -194713,7 +194713,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 156, y: 0}
+  m_AnchoredPosition: {x: 475, y: 0}
   m_SizeDelta: {x: 1180, y: 410}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2555
@@ -196500,7 +196500,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1003.4498, y: -1531.25}
+  m_AnchoredPosition: {x: 1003.4498, y: -3531.25}
   m_SizeDelta: {x: 1986.8997, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2640
@@ -197012,7 +197012,7 @@ RectTransform:
   m_Father: {fileID: 2279}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
-  m_AnchorMin: {x: 0, y: 0.63836026}
+  m_AnchorMin: {x: 0, y: 0.8383685}
   m_AnchorMax: {x: 1, y: 0.99999994}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -197708,7 +197708,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -407}
+  m_AnchoredPosition: {x: 0, y: -407.0005}
   m_SizeDelta: {x: 0, y: -0.000061035156}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2698
@@ -197921,7 +197921,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 156, y: 0}
+  m_AnchoredPosition: {x: 475, y: 0}
   m_SizeDelta: {x: 1180, y: 410}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2708
@@ -198106,7 +198106,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 2745, y: -325}
+  m_AnchoredPosition: {x: 2385.625, y: -325}
   m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2717
@@ -199100,7 +199100,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0.00019662199}
-  m_SizeDelta: {x: -50, y: 1616.25}
+  m_SizeDelta: {x: -50, y: 3616.25}
   m_Pivot: {x: 0, y: 1}
 --- !u!224 &2765
 RectTransform:
@@ -199224,7 +199224,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1003.4498, y: -1361.25}
+  m_AnchoredPosition: {x: 1003.4498, y: -3361.25}
   m_SizeDelta: {x: 1986.8997, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2771
@@ -200533,7 +200533,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0.43268755, y: 1}
-  m_AnchoredPosition: {x: 73.296875, y: -167.10156}
+  m_AnchoredPosition: {x: 73.29639, y: -167.10156}
   m_SizeDelta: {x: -155.8999, y: -1157.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2833
@@ -201925,7 +201925,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -201959,7 +201959,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -201993,7 +201993,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 160
     m_FontStyle: 0
     m_BestFit: 0
@@ -202005,7 +202005,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5B8C\u7F8E\uFF01"
+  m_Text: Perfect!
 --- !u!114 &2970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202069,7 +202069,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 110
     m_FontStyle: 0
     m_BestFit: 0
@@ -202081,7 +202081,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u8BD5\u7528 3 \u5929\uFF0C\u4E4B\u540E\u6BCF\u5468 {[WEEKLY_PRICE]}"
+  m_Text: 3 days free, then {[WEEKLY_PRICE]}/week
 --- !u!114 &2973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202103,7 +202103,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 180
     m_FontStyle: 0
     m_BestFit: 0
@@ -202115,7 +202115,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5F00\u59CB"
+  m_Text: Start
 --- !u!114 &2974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202167,7 +202167,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 210
     m_FontStyle: 0
     m_BestFit: 0
@@ -202179,7 +202179,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01"
+  m_Text: Coins
 --- !u!114 &2976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202475,7 +202475,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 110
     m_FontStyle: 0
     m_BestFit: 0
@@ -202487,7 +202487,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4FF1\u4E50\u90E8"
+  m_Text: Club
 --- !u!114 &2985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202509,7 +202509,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -202636,7 +202636,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 220
     m_FontStyle: 0
     m_BestFit: 0
@@ -202648,7 +202648,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6BCF\u5E74"
+  m_Text: Yearly
 --- !u!114 &2990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202670,7 +202670,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -202784,7 +202784,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -202796,7 +202796,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9690\u79C1\u653F\u7B56\u4E0E\u6761\u6B3E"
+  m_Text: Privacy & Terms
 --- !u!114 &2995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202921,7 +202921,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -202933,7 +202933,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5426"
+  m_Text: No
 --- !u!114 &3000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202955,7 +202955,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -202967,7 +202967,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u662F\uFF01"
+  m_Text: Yes
 --- !u!114 &3001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202989,7 +202989,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -203001,7 +203001,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9000\u51FA\u6E38\u620F\uFF1F"
+  m_Text: Quit Game?
 --- !u!114 &3002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203182,7 +203182,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -203194,7 +203194,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4E3B\u9898"
+  m_Text: Theme
 --- !u!114 &3009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203356,7 +203356,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 110
     m_FontStyle: 0
     m_BestFit: 0
@@ -203368,7 +203368,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u7403 x10"
+  m_Text: 10 Golden Balls
 --- !u!114 &3015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203421,7 +203421,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 16
     m_FontStyle: 1
     m_BestFit: 0
@@ -203433,7 +203433,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u63D0\u4EA4"
+  m_Text: Submit
 --- !u!114 &3018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203574,7 +203574,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -203586,7 +203586,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u518D\u6765\u4E00\u6B21"
+  m_Text: Play Again
 --- !u!114 &3024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203608,7 +203608,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -203620,7 +203620,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u53D6\u6D88"
+  m_Text: Cancel
 --- !u!114 &3025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203642,7 +203642,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 224
     m_FontStyle: 0
     m_BestFit: 1
@@ -203654,7 +203654,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8FD9\u9897\u661F\u7403\u5DF2\u901A\u5173\uFF0C\u8981\u518D\u73A9\u4E00\u6B21\u5417\uFF1F"
+  m_Text: Planet cleared. Play again?
 --- !u!114 &3026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203760,7 +203760,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 120
     m_FontStyle: 0
     m_BestFit: 0
@@ -203772,7 +203772,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5DF2\u7ECF\u8BA2\u9605\u8FC7\u4E86\uFF1F\u7ACB\u5373\u6062\u590D\u8D2D\u4E70\u3002"
+  m_Text: Subscribed already? Restore purchases.
 --- !u!114 &3029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203921,7 +203921,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -203933,7 +203933,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5927\u5956"
+  m_Text: Jackpot
 --- !u!114 &3035
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204082,7 +204082,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -204295,7 +204295,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 250
     m_FontStyle: 0
     m_BestFit: 0
@@ -204307,7 +204307,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5956\u52B1"
+  m_Text: Bonus
 --- !u!114 &3049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204329,7 +204329,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 130
     m_FontStyle: 0
     m_BestFit: 0
@@ -204341,7 +204341,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7EA2\u5B9D\u77F3\u6D74\u76C6"
+  m_Text: Tub of Gems
 --- !u!114 &3050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204566,7 +204566,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -204578,7 +204578,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u662F\uFF01"
+  m_Text: Yes
 --- !u!114 &3057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204600,7 +204600,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -204634,7 +204634,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 250
     m_FontStyle: 0
     m_BestFit: 1
@@ -204811,7 +204811,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 214
     m_FontStyle: 0
     m_BestFit: 1
@@ -204823,7 +204823,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u7FFB\u500D\uFF01"
+  m_Text: Boost Coins
 --- !u!114 &3066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205017,7 +205017,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -205029,7 +205029,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u6536\u76CA x3"
+  m_Text: 3x Coins
 --- !u!114 &3073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205138,7 +205138,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -205552,7 +205552,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -205564,7 +205564,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8FBE\u5230 <color=#FFDA3D>300 \u82F1\u5C3A</color> \u89E3\u9501\u65B0\u7403\u624B\uFF01"
+  m_Text: Reach <color=#FFDA3D>300 ft</color> to unlock a golfer!
 --- !u!114 &3089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205865,7 +205865,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 180
     m_FontStyle: 0
     m_BestFit: 0
@@ -205877,7 +205877,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8F6C\u76D8\u5DF2\u5C31\u7EEA\uFF01"
+  m_Text: Wheel Ready!
 --- !u!114 &3100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205899,7 +205899,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 280
     m_FontStyle: 0
     m_BestFit: 1
@@ -205911,7 +205911,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u53D1\u5C04\uFF01"
+  m_Text: Launch
 --- !u!114 &3101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206262,7 +206262,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 90
     m_FontStyle: 0
     m_BestFit: 0
@@ -206274,7 +206274,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u8BD5\u7528"
+  m_Text: Free Trial
 --- !u!114 &3115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206410,7 +206410,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 2
     m_BestFit: 1
@@ -206422,7 +206422,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u529B\u91CF"
+  m_Text: Power
 --- !u!114 &3119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206528,7 +206528,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -206540,7 +206540,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u91D1\u7403"
+  m_Text: Free Golden Ball
 --- !u!114 &3122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206656,7 +206656,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 250
     m_FontStyle: 0
     m_BestFit: 0
@@ -206668,7 +206668,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4F60\u559C\u6B22 Golf Orbit \u5417\uFF1F"
+  m_Text: Enjoying Golf Orbit?
 --- !u!114 &3126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206725,7 +206725,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 174
     m_FontStyle: 0
     m_BestFit: 0
@@ -206737,7 +206737,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6FC0\u52B1\u89C6\u9891"
+  m_Text: Watch Ad
 --- !u!114 &3129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206846,7 +206846,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 160
     m_FontStyle: 0
     m_BestFit: 1
@@ -206858,7 +206858,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7A0D\u540E\u4E5F\u53EF\u5728\u4FF1\u4E50\u90E8\u7684\u300C\u4E16\u754C\u300D\u9875\u524D\u5F80\u3002"
+  m_Text: Visit it later from the Club.
 --- !u!114 &3133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207187,7 +207187,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 195
     m_FontStyle: 0
     m_BestFit: 1
@@ -207199,7 +207199,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5927\u5956"
+  m_Text: Jackpot
 --- !u!114 &3148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207328,7 +207328,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 290
     m_FontStyle: 0
     m_BestFit: 0
@@ -207362,7 +207362,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 220
     m_FontStyle: 0
     m_BestFit: 0
@@ -207374,7 +207374,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7F51\u7EDC\u9519\u8BEF"
+  m_Text: Network Error
 --- !u!114 &3154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207445,7 +207445,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -207620,7 +207620,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 224
     m_FontStyle: 0
     m_BestFit: 1
@@ -207632,7 +207632,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8981\u524D\u5F80\u8FD9\u9897\u661F\u7403\u5F00\u59CB\u5192\u9669\u5417\uFF1F"
+  m_Text: Travel to this planet?
 --- !u!114 &3161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207654,7 +207654,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -207666,7 +207666,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u597D\u7684\uFF0C\u8C22\u8C22\uFF01"
+  m_Text: Thanks!
 --- !u!114 &3162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207688,7 +207688,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -208214,7 +208214,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -208226,7 +208226,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "VIP \u6BCF\u65E5\u5956\u52B1\uFF01"
+  m_Text: VIP Reward
 --- !u!114 &3178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208248,7 +208248,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 32
     m_FontStyle: 0
     m_BestFit: 0
@@ -208260,7 +208260,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u95EE\u9898\u53CD\u9988"
+  m_Text: Feedback
 --- !u!114 &3179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208399,7 +208399,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -208433,7 +208433,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 181
     m_FontStyle: 0
     m_BestFit: 0
@@ -208445,7 +208445,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u89E3\u9501\u9AD8\u7EA7\u7248"
+  m_Text: Unlock Premium
 --- !u!114 &3184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208517,7 +208517,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 206
     m_FontStyle: 0
     m_BestFit: 1
@@ -208529,7 +208529,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8981\u5728\u8FD9\u9897\u661F\u7403\u91CD\u65B0\u5F00\u59CB\u5192\u9669\u5417\uFF1F"
+  m_Text: Restart this planet?
 --- !u!114 &3187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208551,7 +208551,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 2
     m_BestFit: 1
@@ -208563,7 +208563,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u5F39\u8DF3"
+  m_Text: Bounce
 --- !u!114 &3188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208615,7 +208615,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -208651,7 +208651,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 16
     m_FontStyle: 1
     m_BestFit: 0
@@ -208663,7 +208663,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u53D6\u6D88"
+  m_Text: Cancel
 --- !u!114 &3191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208889,7 +208889,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -208901,7 +208901,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9886\u53D6"
+  m_Text: Claim
 --- !u!114 &3199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209187,7 +209187,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 238
     m_FontStyle: 0
     m_BestFit: 1
@@ -209199,7 +209199,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u563F\uFF01\u9001\u4F60\u4E00\u4E2A\u514D\u8D39\u91D1\u7403\uFF0C\u5FEB\u6765\u8BD5\u8BD5\u5427\uFF01"
+  m_Text: Try a free Golden Ball!
 --- !u!114 &3208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209221,7 +209221,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 190
     m_FontStyle: 0
     m_BestFit: 0
@@ -209233,7 +209233,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6BCF\u6708"
+  m_Text: Monthly
 --- !u!114 &3209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209255,7 +209255,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -209518,7 +209518,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -209530,7 +209530,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8BA2\u9605\u6761\u6B3E"
+  m_Text: Subscription Terms
 --- !u!114 &3220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209692,7 +209692,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 242
     m_FontStyle: 0
     m_BestFit: 1
@@ -209704,7 +209704,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u524D\u5F80\u4E0B\u4E00\u661F\u7403"
+  m_Text: Next Planet
 --- !u!114 &3226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210445,7 +210445,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 160
     m_FontStyle: 0
     m_BestFit: 0
@@ -210457,7 +210457,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8BA2\u9605\u6761\u6B3E"
+  m_Text: Subscription Terms
 --- !u!114 &3251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210598,7 +210598,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -210610,7 +210610,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9690\u79C1\u653F\u7B56\u4E0E\u4F7F\u7528\u6761\u6B3E"
+  m_Text: Privacy & Terms
 --- !u!114 &3258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210632,7 +210632,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 120
     m_FontStyle: 0
     m_BestFit: 0
@@ -211093,7 +211093,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 16
     m_FontStyle: 1
     m_BestFit: 0
@@ -211105,7 +211105,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u62A5\u544A\u95EE\u9898"
+  m_Text: Report a Bug
 --- !u!114 &3274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211207,7 +211207,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -211219,7 +211219,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u77E5\u9053\u4E86\uFF01"
+  m_Text: Got it!
 --- !u!114 &3278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211256,7 +211256,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -211268,7 +211268,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "5 \u4F4D\u4E13\u5C5E\u7403\u624B"
+  m_Text: 5 VIP Golfers
 --- !u!114 &3280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211409,7 +211409,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 147
     m_FontStyle: 0
     m_BestFit: 1
@@ -211421,7 +211421,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4E4B\u540E\u53EF\u968F\u65F6\u5728\u4FF1\u4E50\u90E8\u9009\u62E9\u8FD9\u4F4D\u7403\u624B\uFF01"
+  m_Text: Switch golfers anytime in the Club.
 --- !u!114 &3285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212132,7 +212132,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -212144,7 +212144,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8BA2\u9605\u6761\u6B3E"
+  m_Text: Subscription Terms
 --- !u!114 &3309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212203,7 +212203,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 297
     m_FontStyle: 0
     m_BestFit: 1
@@ -212215,7 +212215,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6B63\u5728\u63A5\u8FD1\u65B0\u661F\u7403\uFF01"
+  m_Text: New Planet Ahead
 --- !u!114 &3311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212384,7 +212384,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 170
     m_FontStyle: 0
     m_BestFit: 0
@@ -212396,7 +212396,9 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1.2
-  m_Text: "\u5012\u8BA1\u65F6\u51CF\u534A\n\uFF08\u65B0\u65F6\u95F4 = 01:56:12\uFF09"
+  m_Text: 'Halve the timer
+
+    (01:56:12)'
 --- !u!114 &3317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212554,7 +212556,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 160
     m_FontStyle: 1
     m_BestFit: 0
@@ -212759,7 +212761,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 80
     m_FontStyle: 0
     m_BestFit: 0
@@ -212771,7 +212773,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5F00\u59CB"
+  m_Text: Start
 --- !u!114 &3329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212873,7 +212875,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 270
     m_FontStyle: 0
     m_BestFit: 1
@@ -212885,7 +212887,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u89E3\u9501\u65B0\u89D2\u8272\uFF01"
+  m_Text: New Golfer
 --- !u!114 &3333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213004,7 +213006,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -213016,7 +213018,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6700\u53D7\u6B22\u8FCE\uFF01"
+  m_Text: Most Popular
 --- !u!114 &3337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213723,7 +213725,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -213735,7 +213737,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u52A0\u901F"
+  m_Text: Speed Up
 --- !u!114 &3360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213915,7 +213917,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -213927,7 +213929,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8D2D\u4E70\u5DF2\u6062\u590D"
+  m_Text: Purchase Restored
 --- !u!114 &3365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214133,7 +214135,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -214382,7 +214384,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 50
+  m_Spacing: 200
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -214817,7 +214819,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -214829,7 +214831,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5426"
+  m_Text: No
 --- !u!114 &3396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214851,7 +214853,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -214863,7 +214865,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u65CB\u8F6C"
+  m_Text: Spin
 --- !u!114 &3397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215067,7 +215069,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -215079,7 +215081,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "5 \u4F4D\u4E13\u5C5E\u7403\u624B"
+  m_Text: 5 VIP Golfers
 --- !u!114 &3404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215382,7 +215384,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -215394,7 +215396,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8BF7\u68C0\u67E5\u7F51\u7EDC\u8FDE\u63A5"
+  m_Text: Check your connection.
 --- !u!114 &3414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215446,7 +215448,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 218
     m_FontStyle: 0
     m_BestFit: 1
@@ -215458,7 +215460,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u672C\u5C40\u91D1\u5E01"
+  m_Text: Coins Earned
 --- !u!114 &3416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215547,7 +215549,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 160
     m_FontStyle: 0
     m_BestFit: 0
@@ -215593,7 +215595,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 181
     m_FontStyle: 0
     m_BestFit: 0
@@ -215605,7 +215607,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6062\u590D\u8D2D\u4E70"
+  m_Text: Restore Purchases
 --- !u!114 &3421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215627,7 +215629,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -215639,7 +215641,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4E16\u754C"
+  m_Text: Worlds
 --- !u!114 &3422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215691,7 +215693,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 16
     m_FontStyle: 0
     m_BestFit: 0
@@ -215703,7 +215705,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6B63\u5728\u63D0\u4EA4\u95EE\u9898\u53CD\u9988"
+  m_Text: Sending Report...
 --- !u!114 &3424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216072,7 +216074,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 220
     m_FontStyle: 0
     m_BestFit: 0
@@ -216136,7 +216138,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 90
     m_FontStyle: 0
     m_BestFit: 0
@@ -216148,7 +216150,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u6536\u76CA x3"
+  m_Text: 3x Coins
 --- !u!114 &3440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216170,7 +216172,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 119
     m_FontStyle: 0
     m_BestFit: 1
@@ -216331,7 +216333,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 236
     m_FontStyle: 0
     m_BestFit: 1
@@ -216343,7 +216345,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7559\u5728\u5F53\u524D\u661F\u7403"
+  m_Text: Stay Here
 --- !u!114 &3446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216445,7 +216447,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -216539,7 +216541,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -216603,7 +216605,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 245
     m_FontStyle: 0
     m_BestFit: 0
@@ -216637,7 +216639,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 120
     m_FontStyle: 0
     m_BestFit: 0
@@ -216649,7 +216651,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "+ \u89E3\u9501\u5168\u90E8 VIP \u5185\u5BB9"
+  m_Text: Unlock All VIP Perks
 --- !u!114 &3455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216846,7 +216848,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -216989,7 +216991,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -217001,7 +217003,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u662F\uFF01"
+  m_Text: Yes
 --- !u!114 &3470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217053,7 +217055,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -217065,7 +217067,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9886\u53D6\u5E76\u518D\u8F6C\u4E00\u6B21"
+  m_Text: Claim & Spin
 --- !u!114 &3472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217102,7 +217104,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -217300,7 +217302,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 130
     m_FontStyle: 0
     m_BestFit: 0
@@ -217312,7 +217314,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4E00\u628A\u7EA2\u5B9D\u77F3"
+  m_Text: Handful of Gems
 --- !u!114 &3481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217426,7 +217428,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 120
     m_FontStyle: 0
     m_BestFit: 0
@@ -217438,7 +217440,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5DF2\u7ECF\u8BA2\u9605\u8FC7\u4E86\uFF1F\u7ACB\u5373\u6062\u590D\u8D2D\u4E70\u3002"
+  m_Text: Subscribed already? Restore purchases.
 --- !u!114 &3486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217608,7 +217610,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 230
     m_FontStyle: 0
     m_BestFit: 1
@@ -217620,7 +217622,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5904\u7406\u4E2D"
+  m_Text: Processing...
 --- !u!114 &3492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217784,7 +217786,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -217796,13 +217798,19 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "VIP \u8BA2\u9605\u4E3A\u6BCF\u5468\u8BA2\u9605\uFF0C\u542B 3 \u5929\u514D\u8D39\u8BD5\u7528\uFF1B\u8BD5\u7528\u7ED3\u675F\u540E\u5C06\u6309
-    {[WEEKLY_PRICE]} \u6536\u8D39\u3002\u8BA2\u9605\u540E\u53EF\u89E3\u9501\uFF1A5
-    \u4F4D\u4E13\u5C5E\u7403\u624B\u3001\u6C38\u4E45\u91D1\u7403\uFF08\u91D1\u5E01\u6536\u76CA
-    x3\uFF09\u4EE5\u53CA\u65E0\u5E7F\u544A\u3002\u8BA2\u9605\u81EA\u52A8\u7EED\u8BA2\uFF0C\u9664\u975E\u5728\u5468\u671F\u7ED3\u675F\u524D
-    24 \u5C0F\u65F6\u5173\u95ED\u3002\u8D2D\u4E70\u786E\u8BA4\u540E\u5C06\u4ECE iTunes
-    \u8D26\u6237\u6263\u6B3E\u3002\u7EED\u8BA2\u5C06\u5728\u5F53\u524D\u5468\u671F\u7ED3\u675F\u524D
-    24 \u5C0F\u65F6\u5185\u6263\u6B3E\u3002\u53EF\u5728\u8D26\u6237\u8BBE\u7F6E\u4E2D\u7BA1\u7406\u8BA2\u9605\u5E76\u5173\u95ED\u81EA\u52A8\u7EED\u8BA2\u3002\u82E5\u8D2D\u4E70\u8BA2\u9605\uFF0C\u514D\u8D39\u8BD5\u7528\u5269\u4F59\u65F6\u95F4\u5C06\u88AB\u4F5C\u5E9F\u3002\u66F4\u591A\u4FE1\u606F\u8BF7\u67E5\u770B\u4E0B\u65B9\u94FE\u63A5\uFF1A"
+  m_Text: 'VIP subscription offers a weekly subscription, you will have a 3-days
+    FREE trial period, after this period you will be charged {[WEEKLY_PRICE]}. After
+    buying the subscription, you will unlock the following features: 5 exclusive
+    golfers, permanent golden ball multiplying your gold earning by 3 and NO ADS.
+    This is an Auto-renewable subscription. The subscription is renewed unless you
+    turn it off 24 hours before the period ends. Your account will be charged for
+    renewal as well. Payment will be charged to iTunes Account at confirmation of
+    purchase. Account will be charged for renewal within 24-hours prior to the end
+    of the current period, and identify the cost of the renewal. Subscriptions may
+    be managed by the user and auto-renewal may be turned off by going to the user''s
+    Account Settings after purchase. Any unused portion of a free trial period, if
+    offered, will be forfeited when the user purchases a subscription to that publication,
+    where applicable. For more information, check the links below:'
 --- !u!114 &3497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217938,7 +217946,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -218138,7 +218146,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -218498,7 +218506,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -218532,7 +218540,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -218544,7 +218552,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u8BBE\u7F6E"
+  m_Text: Settings
 --- !u!114 &3519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218626,7 +218634,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -218742,7 +218750,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -218754,7 +218762,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u65E0\u5E7F\u544A"
+  m_Text: No Ads
 --- !u!114 &3526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218963,7 +218971,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 232
     m_FontStyle: 0
     m_BestFit: 1
@@ -218975,7 +218983,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u51FA\u5B8C\u7F8E\u4E00\u51FB\u524D\u5F80\u65B0\u661F\u7403\uFF01"
+  m_Text: Make a perfect shot to reach it!
 --- !u!114 &3533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218997,7 +219005,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -219236,7 +219244,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -219248,7 +219256,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u65E0\u5E7F\u544A"
+  m_Text: No Ads
 --- !u!114 &3543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219341,7 +219349,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -219353,7 +219361,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u529B\u91CF+ 80%"
+  m_Text: Power +80%
 --- !u!114 &3547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219375,7 +219383,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -219387,7 +219395,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u597D\u7684"
+  m_Text: OK
 --- !u!114 &3548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219409,7 +219417,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -219443,7 +219451,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 1
@@ -219455,7 +219463,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01 x100\uFF01\uFF01"
+  m_Text: 100x Coins!
 --- !u!114 &3550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219514,7 +219522,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -219526,7 +219534,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u53D6\u6D88"
+  m_Text: Cancel
 --- !u!114 &3552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219611,7 +219619,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -219645,7 +219653,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -219759,7 +219767,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 90
     m_FontStyle: 0
     m_BestFit: 0
@@ -219771,7 +219779,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u6536\u76CA x3"
+  m_Text: 3x Coins
 --- !u!114 &3561
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219888,7 +219896,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -220277,7 +220285,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -220289,7 +220297,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5F39\u8DF3+ 70%"
+  m_Text: Bounce +70%
 --- !u!114 &3577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220393,7 +220401,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -220405,7 +220413,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5546\u5E97"
+  m_Text: Shop
 --- !u!114 &3581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220483,7 +220491,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -220495,7 +220503,9 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u51FA\u8D85\u8FC7 200 \u82F1\u5C3A\u5165\u6D1E\n\u5373\u53EF\u89E3\u9501\u65B0\u89D2\u8272"
+  m_Text: 'Hole out past 200 ft
+
+    to unlock a golfer.'
 --- !u!114 &3584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220517,7 +220527,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 110
     m_FontStyle: 0
     m_BestFit: 0
@@ -220529,7 +220539,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "VIP \u91D1\u7403"
+  m_Text: VIP Golden Ball
 --- !u!114 &3585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220766,7 +220776,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -220778,13 +220788,19 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "VIP \u8BA2\u9605\u4E3A\u6BCF\u5468\u8BA2\u9605\uFF0C\u542B 3 \u5929\u514D\u8D39\u8BD5\u7528\uFF1B\u8BD5\u7528\u7ED3\u675F\u540E\u5C06\u6309
-    {[WEEKLY_PRICE]} \u6536\u8D39\u3002\u8BA2\u9605\u540E\u53EF\u89E3\u9501\uFF1A5
-    \u4F4D\u4E13\u5C5E\u7403\u624B\u3001\u6C38\u4E45\u91D1\u7403\uFF08\u91D1\u5E01\u6536\u76CA
-    x3\uFF09\u4EE5\u53CA\u65E0\u5E7F\u544A\u3002\u8BA2\u9605\u81EA\u52A8\u7EED\u8BA2\uFF0C\u9664\u975E\u5728\u5468\u671F\u7ED3\u675F\u524D
-    24 \u5C0F\u65F6\u5173\u95ED\u3002\u8D2D\u4E70\u786E\u8BA4\u540E\u5C06\u4ECE iTunes
-    \u8D26\u6237\u6263\u6B3E\u3002\u7EED\u8BA2\u5C06\u5728\u5F53\u524D\u5468\u671F\u7ED3\u675F\u524D
-    24 \u5C0F\u65F6\u5185\u6263\u6B3E\u3002\u53EF\u5728\u8D26\u6237\u8BBE\u7F6E\u4E2D\u7BA1\u7406\u8BA2\u9605\u5E76\u5173\u95ED\u81EA\u52A8\u7EED\u8BA2\u3002\u82E5\u8D2D\u4E70\u8BA2\u9605\uFF0C\u514D\u8D39\u8BD5\u7528\u5269\u4F59\u65F6\u95F4\u5C06\u88AB\u4F5C\u5E9F\u3002\u66F4\u591A\u4FE1\u606F\u8BF7\u67E5\u770B\u4E0B\u65B9\u94FE\u63A5\uFF1A"
+  m_Text: 'VIP subscription offers a weekly subscription, you will have a 3-days
+    FREE trial period, after this period you will be charged {[WEEKLY_PRICE]}. After
+    buying the subscription, you will unlock the following features: 5 exclusive
+    golfers, permanent golden ball multiplying your gold earning by 3 and NO ADS.
+    This is an Auto-renewable subscription. The subscription is renewed unless you
+    turn it off 24 hours before the period ends. Your account will be charged for
+    renewal as well. Payment will be charged to iTunes Account at confirmation of
+    purchase. Account will be charged for renewal within 24-hours prior to the end
+    of the current period, and identify the cost of the renewal. Subscriptions may
+    be managed by the user and auto-renewal may be turned off by going to the user''s
+    Account Settings after purchase. Any unused portion of a free trial period, if
+    offered, will be forfeited when the user purchases a subscription to that publication,
+    where applicable. For more information, check the links below:'
 --- !u!114 &3594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220836,7 +220852,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -221181,7 +221197,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 250
     m_FontStyle: 0
     m_BestFit: 0
@@ -221193,7 +221209,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u613F\u610F\u7ED9 Golf Orbit \u8BC4\u5206\u5417\uFF1F"
+  m_Text: Rate Golf Orbit?
 --- !u!114 &3608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221241,7 +221257,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -221253,7 +221269,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u4FF1\u4E50\u90E8"
+  m_Text: Club
 --- !u!114 &3610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221349,7 +221365,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -221361,7 +221377,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u597D\u7684"
+  m_Text: OK
 --- !u!114 &3614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221413,7 +221429,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -221425,7 +221441,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9886\u53D6\u5927\u5956"
+  m_Text: Claim Jackpot
 --- !u!114 &3616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221447,7 +221463,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -221459,7 +221475,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8F68\u9053\u661F\u7403\u9009\u62E9"
+  m_Text: Choose a Planet
 --- !u!114 &3617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222128,7 +222144,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -222140,7 +222156,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7ACB\u5373\u8D2D\u4E70\uFF01"
+  m_Text: Buy
 --- !u!114 &3641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222162,7 +222178,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -222174,7 +222190,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u8BD5\u7528"
+  m_Text: Free Trial
 --- !u!114 &3642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222196,7 +222212,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -222208,7 +222224,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u8BD5\u7528"
+  m_Text: Free Trial
 --- !u!114 &3643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222403,7 +222419,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -222415,7 +222431,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u6536\u76CA\u52A0\u6210"
+  m_Text: Coin Boost
 --- !u!114 &3650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222828,7 +222844,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -222840,7 +222856,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "0 \u82F1\u5C3A"
+  m_Text: 0 ft
 --- !u!114 &3665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223051,7 +223067,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -223063,7 +223079,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u6536\u76CA x3"
+  m_Text: 3x Coins
 --- !u!114 &3672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223085,7 +223101,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -223179,7 +223195,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 24
     m_FontStyle: 2
     m_BestFit: 0
@@ -223191,7 +223207,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6458\u8981"
+  m_Text: Summary
 --- !u!114 &3676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223267,7 +223283,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -223279,7 +223295,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6700\u53D7\u6B22\u8FCE\uFF01"
+  m_Text: Most Popular
 --- !u!114 &3678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223346,7 +223362,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -223358,7 +223374,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "5 \u4F4D\u4E13\u5C5E\u7403\u624B"
+  m_Text: 5 VIP Golfers
 --- !u!114 &3681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223604,7 +223620,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 110
     m_FontStyle: 0
     m_BestFit: 0
@@ -223616,7 +223632,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u7403 x1"
+  m_Text: 1 Golden Ball
 --- !u!114 &3690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223795,19 +223811,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 181
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 1
     m_MaxSize: 200
-    m_Alignment: 4
+    m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 0
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5F00\u542F\u9707\u52A8"
+  m_Text: Vibration On
 --- !u!114 &3697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224216,7 +224232,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -224228,7 +224244,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6700\u53D7\u6B22\u8FCE\uFF01"
+  m_Text: Most Popular
 --- !u!114 &3708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224250,7 +224266,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 16
     m_FontStyle: 0
     m_BestFit: 0
@@ -224415,7 +224431,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -224427,7 +224443,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5426 ads"
+  m_Text: No Ads
 --- !u!114 &3713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225150,7 +225166,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -225238,7 +225254,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 240
     m_FontStyle: 0
     m_BestFit: 0
@@ -225250,7 +225266,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "UI \u8C03\u8BD5\u9762\u677F"
+  m_Text: UI Debug
 --- !u!114 &3739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225533,7 +225549,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -225803,7 +225819,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -225815,7 +225831,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6B22\u8FCE\u6765\u5230 Golf Orbit\uFF01"
+  m_Text: Welcome to Golf Orbit!
 --- !u!114 &3756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225867,7 +225883,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -225879,7 +225895,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u79BB\u7EBF\u671F\u95F4\u7403\u7AE5\u5E2E\u4F60\u8D5A\u4E86"
+  m_Text: Your caddie earned coins while you were away.
 --- !u!114 &3758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225938,7 +225954,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 180
     m_FontStyle: 0
     m_BestFit: 0
@@ -225950,7 +225966,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5F00\u59CB"
+  m_Text: Start
 --- !u!114 &3760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226069,7 +226085,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -226081,7 +226097,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9886\u53D6"
+  m_Text: Claim
 --- !u!114 &3764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226133,7 +226149,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -226385,7 +226401,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -226397,7 +226413,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u51FA\u53D1"
+  m_Text: Let's Go
 --- !u!114 &3773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226449,7 +226465,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -226760,7 +226776,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -226824,7 +226840,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 180
     m_FontStyle: 0
     m_BestFit: 1
@@ -226955,7 +226971,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -226967,7 +226983,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5426"
+  m_Text: No
 --- !u!114 &3791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226989,7 +227005,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -227001,7 +227017,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6BCF\u65E5\u5956\u52B1\uFF01"
+  m_Text: Daily Reward
 --- !u!114 &3792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227180,7 +227196,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -227192,7 +227208,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4FE1\u606F"
+  m_Text: Info
 --- !u!114 &3798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227376,7 +227392,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -227731,7 +227747,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -227743,7 +227759,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7403"
+  m_Text: Ball
 --- !u!114 &3818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227765,7 +227781,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 90
     m_FontStyle: 0
     m_BestFit: 0
@@ -227777,7 +227793,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u6536\u76CA x3"
+  m_Text: 3x Coins
 --- !u!114 &3819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227978,7 +227994,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 115
     m_FontStyle: 0
     m_BestFit: 1
@@ -227990,7 +228006,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u7403 \xD71 \xB7 \u91D1\u5E01\u6536\u76CA \xD73"
+  m_Text: "1 Golden Ball \xB7 3x Coins"
 --- !u!114 &3826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228124,7 +228140,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -228136,7 +228152,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5E78\u8FD0\u8F6C\u76D8"
+  m_Text: Lucky Wheel
 --- !u!114 &3831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228322,7 +228338,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -228393,7 +228409,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 16
     m_FontStyle: 2
     m_BestFit: 0
@@ -228405,7 +228421,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8BF4\u660E\n"
+  m_Text: Details
 --- !u!114 &3839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228513,7 +228529,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -228525,7 +228541,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01X3"
+  m_Text: 3x Coins
 --- !u!114 &3843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228547,7 +228563,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 165
     m_FontStyle: 0
     m_BestFit: 0
@@ -228559,7 +228575,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9690\u79C1\u653F\u7B56\u4E0E\n\u4F7F\u7528\u6761\u6B3E"
+  m_Text: Privacy & Terms
 --- !u!114 &3844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228838,7 +228854,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -228850,7 +228866,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5927\u5956"
+  m_Text: Jackpot
 --- !u!114 &3853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229016,7 +229032,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -229028,7 +229044,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u901F\u5EA6+ 80%"
+  m_Text: Speed +80%
 --- !u!114 &3858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229358,7 +229374,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -229839,7 +229855,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 110
     m_FontStyle: 0
     m_BestFit: 0
@@ -229851,7 +229867,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u8BD5\u7528 3 \u5929\uFF0C\u4E4B\u540E\u6BCF\u5468 {[WEEKLY_PRICE]}"
+  m_Text: 3 days free, then {[WEEKLY_PRICE]}/week
 --- !u!114 &3886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229933,7 +229949,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -229945,7 +229961,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6BCF\u5929\uFF01"
+  m_Text: Daily!
 --- !u!114 &3889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230073,8 +230089,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3844}
   m_HandleRect: {fileID: 2664}
   m_Direction: 2
-  m_Value: 1.0000004
-  m_Size: 0.36163962
+  m_Value: 1.0000001
+  m_Size: 0.16163154
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -230374,19 +230390,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 181
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 1
     m_MaxSize: 200
-    m_Alignment: 4
+    m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 0
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5F00\u542F\u97F3\u6548"
+  m_Text: Sound On
 --- !u!114 &3902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230505,7 +230521,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -230860,7 +230876,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -230872,7 +230888,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7403\u624B"
+  m_Text: Golfer
 --- !u!114 &3918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230931,7 +230947,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -231492,7 +231508,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -231538,7 +231554,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 0
@@ -231976,7 +231992,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 120
     m_FontStyle: 0
     m_BestFit: 0
@@ -232246,7 +232262,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -232306,7 +232322,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -232340,7 +232356,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -232352,7 +232368,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7ED3\u675F\u672C\u5C40"
+  m_Text: End Round
 --- !u!114 &3969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232374,7 +232390,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -232386,7 +232402,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u518D\u8BD5\u4E00\u6B21\uFF1F"
+  m_Text: Retry?
 --- !u!114 &3970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232498,7 +232514,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -232712,7 +232728,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -232724,7 +232740,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9886\u53D6"
+  m_Text: Claim
 --- !u!114 &3981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232772,7 +232788,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 2
     m_BestFit: 1
@@ -232784,7 +232800,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u901F\u5EA6"
+  m_Text: Speed
 --- !u!114 &3983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232806,7 +232822,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 120
     m_FontStyle: 0
     m_BestFit: 0
@@ -232870,7 +232886,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -233438,7 +233454,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 180
     m_FontStyle: 0
     m_BestFit: 1
@@ -233755,7 +233771,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -233767,7 +233783,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6700\u53D7\u6B22\u8FCE\uFF01"
+  m_Text: Most Popular
 --- !u!114 &4015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233789,7 +233805,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -233801,7 +233817,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9009\u62E9\u65B0\u9AD8\u5C14\u592B\u7403\u624B\uFF01"
+  m_Text: Choose a Golfer
 --- !u!114 &4016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233953,7 +233969,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 130
     m_FontStyle: 0
     m_BestFit: 0
@@ -233965,7 +233981,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4E00\u628A\u7EA2\u5B9D\u77F3"
+  m_Text: Handful of Gems
 --- !u!114 &4021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234832,7 +234848,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -234976,7 +234992,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -234988,7 +235004,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4FDD\u7559\u5F53\u524D\u7403\u624B"
+  m_Text: Keep Golfer
 --- !u!114 &4058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235322,7 +235338,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -235386,7 +235402,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 1
@@ -235946,7 +235962,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 100
     m_FontStyle: 0
     m_BestFit: 0
@@ -235958,7 +235974,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u6536\u76CA x3"
+  m_Text: 3x Coins
 --- !u!114 &4093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236342,7 +236358,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 130
     m_FontStyle: 0
     m_BestFit: 0
@@ -236354,7 +236370,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4E00\u628A\u7EA2\u5B9D\u77F3"
+  m_Text: Handful of Gems
 --- !u!114 &4107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237052,7 +237068,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 1
@@ -237224,7 +237240,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -237236,7 +237252,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u5347\u7EA7"
+  m_Text: Upgrade
 --- !u!222 &308063426
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -237435,7 +237451,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 220
     m_FontStyle: 0
     m_BestFit: 1
@@ -237629,7 +237645,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 250
     m_FontStyle: 0
     m_BestFit: 0
@@ -237641,7 +237657,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "X3\u9886\u53D6"
+  m_Text: Claim 3x
 --- !u!222 &425656894
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -237709,7 +237725,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -237721,7 +237737,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7194\u5CA9\u4E16\u754C"
+  m_Text: Lava Planet
 --- !u!222 &465062518
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -238354,7 +238370,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 1
@@ -238366,7 +238382,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u89C2\u770B\u6FC0\u52B1\u89C6\u9891\n\u83B7\u5F97\u5927\u91CF\u91D1\u5E01\u5956\u52B1"
+  m_Text: Watch an ad to earn coins.
 --- !u!222 &660134138
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -238434,7 +238450,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 1
@@ -238631,7 +238647,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -243}
+  m_AnchoredPosition: {x: 0, y: -270}
   m_SizeDelta: {x: 1300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &708994061
@@ -238777,7 +238793,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 230
     m_FontStyle: 0
     m_BestFit: 1
@@ -238789,7 +238805,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u89C2\u770B\u89C6\u9891\uFF0C\u56DE\u5230\u679C\u5CAD\u8D77\u70B9\u518D\u63A8\u4E00\u6746\u3002"
+  m_Text: Watch an ad to putt again from the start.
 --- !u!222 &740402878
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -238933,7 +238949,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -238945,7 +238961,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u5207\u6362\u661F\u7403"
+  m_Text: Switch Planet
 --- !u!222 &786073966
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -239041,6 +239057,7 @@ GameObject:
   - component: {fileID: 913429424}
   - component: {fileID: 913429427}
   - component: {fileID: 913429426}
+  - component: {fileID: 913429428}
   m_Layer: 0
   m_Name: "\u91D1\u5E01\u503C"
   m_TagString: Untagged
@@ -239065,8 +239082,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 956.5, y: 145}
-  m_SizeDelta: {x: 581, y: 350}
+  m_AnchoredPosition: {x: 1025.9, y: 145}
+  m_SizeDelta: {x: 475, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &913429426
 MonoBehaviour:
@@ -239089,19 +239106,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
-    m_BestFit: 1
+    m_BestFit: 0
     m_MinSize: 1
     m_MaxSize: 200
-    m_Alignment: 4
+    m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 0
-    m_HorizontalOverflow: 0
+    m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 420
+  m_Text: 4200
 --- !u!222 &913429427
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -239110,6 +239127,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 913429423}
   m_CullTransparentMesh: 0
+--- !u!114 &913429428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913429423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 2
+  m_VerticalFit: 0
 --- !u!114 &920000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239598,7 +239629,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 210
     m_FontStyle: 0
     m_BestFit: 0
@@ -239610,7 +239641,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u94BB\u77F3"
+  m_Text: Gems
 --- !u!1 &925000025
 GameObject:
   m_ObjectHideFlags: 0
@@ -239875,7 +239906,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 245
     m_FontStyle: 0
     m_BestFit: 0
@@ -240086,7 +240117,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 609.1499, y: -207.36}
-  m_SizeDelta: {x: 625, y: 354.72}
+  m_SizeDelta: {x: 756.25, y: 354.72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &925000047
 CanvasRenderer:
@@ -240117,7 +240148,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 174
     m_FontStyle: 0
     m_BestFit: 0
@@ -240129,7 +240160,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6FC0\u52B1\u89C6\u9891"
+  m_Text: Watch Ad
 --- !u!1 &925000049
 GameObject:
   m_ObjectHideFlags: 0
@@ -240294,7 +240325,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -240306,7 +240337,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u5546\u5E97"
+  m_Text: Shop
 --- !u!1 &925593402
 GameObject:
   m_ObjectHideFlags: 0
@@ -240491,7 +240522,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 270
     m_FontStyle: 0
     m_BestFit: 0
@@ -240503,7 +240534,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u672C\u6B21\u5956\u52B1"
+  m_Text: Reward
 --- !u!1 &930000007
 GameObject:
   m_ObjectHideFlags: 0
@@ -240698,7 +240729,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 270
     m_FontStyle: 0
     m_BestFit: 0
@@ -240710,7 +240741,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u89E3\u9501\u65B0\u7403\u624B"
+  m_Text: New Golfer
 --- !u!114 &930000019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240784,7 +240815,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -240796,7 +240827,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u89C2\u770B\u89C6\u9891"
+  m_Text: Watch Ad
 --- !u!222 &979219570
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -240841,7 +240872,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -245}
-  m_SizeDelta: {x: 448, y: 190.7}
+  m_SizeDelta: {x: 660, y: 190.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1022644389
 MonoBehaviour:
@@ -240864,7 +240895,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 1
@@ -240876,7 +240907,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u4FF1\u4E50\u90E8"
+  m_Text: Club
 --- !u!222 &1022644390
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -240960,7 +240991,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -240972,7 +241003,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u5347\u7EA7"
+  m_Text: Upgrade
 --- !u!222 &1051448227
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -241535,7 +241566,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 250
     m_FontStyle: 0
     m_BestFit: 1
@@ -241547,7 +241578,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u70B9\u51FB\u5C4F\u5E55\u6325\u6746"
+  m_Text: Tap to Swing
 --- !u!222 &1172414291
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -241615,7 +241646,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 1
@@ -241771,7 +241802,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -241783,7 +241814,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u672C\u5C40\u7ED3\u7B97"
+  m_Text: Results
 --- !u!222 &1267160374
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -241867,7 +241898,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 150
     m_FontStyle: 0
     m_BestFit: 0
@@ -241879,7 +241910,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u514D\u8D39\u5347\u7EA7"
+  m_Text: Upgrade
 --- !u!222 &1290488823
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -242646,7 +242677,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 200
     m_FontStyle: 0
     m_BestFit: 0
@@ -242658,7 +242689,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9886\u53D6"
+  m_Text: Claim
 --- !u!222 &1412967660
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -242778,7 +242809,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 12}
+  m_AnchoredPosition: {x: 0, y: -1}
   m_SizeDelta: {x: 1300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1442305051
@@ -242802,7 +242833,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 124
     m_FontStyle: 0
     m_BestFit: 1
@@ -242814,7 +242845,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u89C2\u770B\u89C6\u9891\u6FC0\u6D3B"
+  m_Text: Watch Ad
 --- !u!222 &1442305052
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -242882,7 +242913,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -242894,7 +242925,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u7194\u5CA9\u4E16\u754C"
+  m_Text: Lava Planet
 --- !u!222 &1475102571
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -243323,7 +243354,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -294}
-  m_SizeDelta: {x: 1500, y: 500}
+  m_SizeDelta: {x: 2400, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1615580035
 MonoBehaviour:
@@ -243346,7 +243377,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 0
@@ -243358,7 +243389,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6B22\u8FCE\u56DE\u6765\uFF01"
+  m_Text: Welcome Back!
 --- !u!222 &1615580036
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -243426,7 +243457,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 262
     m_FontStyle: 0
     m_BestFit: 1
@@ -243653,7 +243684,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 23
     m_FontStyle: 0
     m_BestFit: 1
@@ -243721,7 +243752,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 623.5, y: 123}
+  m_AnchoredPosition: {x: 684.7, y: 123}
   m_SizeDelta: {x: 231, y: 306}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1719038896
@@ -243821,7 +243852,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -243833,7 +243864,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u91D1\u5E01\u83B7\u53D6"
+  m_Text: Get Coins
 --- !u!222 &1746873858
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -243987,7 +244018,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -243999,7 +244030,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "8888\u82F1\u5C3A"
+  m_Text: 8,888 ft
 --- !u!222 &1787659042
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -244126,7 +244157,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -174}
-  m_SizeDelta: {x: 1247, y: 30}
+  m_SizeDelta: {x: 1263.4, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1952468250
 MonoBehaviour:
@@ -244160,7 +244191,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 7
-  m_Spacing: -73
+  m_Spacing: -11.8
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -244480,7 +244511,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ee8bf779b915e2f40b7996d4f3010b74, type: 3}
+    m_Font: {fileID: 12800000, guid: 4e692f36faa27f046869c0b8b05aa0d0, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -244492,7 +244523,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u679C\u5CAD\u518D\u8BD5\u4E00\u6B21"
+  m_Text: Putt Again
 --- !u!222 &2133387549
 CanvasRenderer:
   m_ObjectHideFlags: 0

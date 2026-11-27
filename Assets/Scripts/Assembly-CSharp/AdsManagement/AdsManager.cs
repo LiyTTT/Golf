@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AdsManagement
 {
 	/// <summary>
-	/// Golf Orbit 广告入口 → 转发到 LBT-AdFrameWork AdMgr。
+	/// Golf Orbit ad entry points delegate to AdMgr.
 	/// </summary>
 	public static class AdsManager
 	{
@@ -66,7 +66,7 @@ namespace AdsManagement
 		}
 
 		/// <summary>
-		/// Unity Editor 运行，或广告参数平台为 Editor 时，激励视频直接发奖。
+		/// Simulate rewarded ads when running in Unity Editor or using the Editor ad platform.
 		/// </summary>
 		public static bool ShouldSimulateRewardedReward()
 		{
@@ -115,7 +115,7 @@ namespace AdsManagement
 					isInitialized = true;
 					Debug.Log("[AdsManager] LBT AdMgr initialized, platform=" + mgr.Platform);
 #if WEB_TT
-					// 抖音：启动循环插屏（LoopNative → TTSdk 插屏）
+					// Start the repeating Douyin interstitial through TTSdk.
 					if (!AdMgr.HasLoopNative)
 					{
 						mgr.LoopNative();
@@ -159,7 +159,7 @@ namespace AdsManagement
 				Debug.Log("[AdsManager] ShowInterstitial → AdMgr.ShowInsert");
 				AdMgr.Instance.ShowInsert();
 				s_lastInterstitialRealtime = Time.realtimeSinceStartup;
-				// LBT 插屏多数平台无统一关闭回调，结束后通知 Closed 以延续游戏流程
+				// Most platforms lack a shared close callback. Notify Closed so play can resume.
 				if (onEvent != null)
 				{
 					onEvent(InterstitialEvent.Closed);
@@ -187,10 +187,10 @@ namespace AdsManagement
 
 		public static void ShowRewardedVideo(string placementId, Action<RewardedVideoEvent> onEvent)
 		{
-			// Editor 环境 / 广告参数平台=Editor：不播真广告，直接发奖
+			// Grant the reward immediately in Editor mode.
 			if (ShouldSimulateRewardedReward())
 			{
-				Debug.Log("[AdsManager] Editor 平台模拟激励视频成功，直接发放奖励");
+				Debug.Log("[AdsManager] Simulated a successful rewarded ad and granted the reward.");
 				if (onEvent != null)
 				{
 					onEvent(RewardedVideoEvent.Opened);
@@ -298,7 +298,7 @@ namespace AdsManagement
 				AdMgr.Instance.ShowReward(delegate
 				{
 					gotReward = true;
-					// Editor / 部分 SDK 只走 success 回调，没有 Close 事件
+					// Editor and some SDKs send only the success callback.
 					completeClose();
 				});
 				if (!finished)
@@ -323,7 +323,7 @@ namespace AdsManagement
 			}
 			if (!isFinished() && onTimeoutFail != null)
 			{
-				Debug.LogWarning("[AdsManager] 激励视频超时无回调");
+				Debug.LogWarning("[AdsManager] Rewarded ad callback timed out.");
 				onTimeoutFail();
 			}
 		}
@@ -334,7 +334,7 @@ namespace AdsManagement
 		}
 
 		/// <summary>
-		/// 展示原生广告（抖音等平台会落到插屏）。
+		/// Show a native ad. Some platforms, including Douyin, use an interstitial.
 		/// </summary>
 		public static void ShowNative(NativeType nativeType = NativeType.Other)
 		{

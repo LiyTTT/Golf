@@ -18,9 +18,9 @@ public class LogOffBtn : MonoBehaviour {
 	private void BtnOnClick() {
 		//FINISH: 注销功能
 		HUDMessage msg = new HUDMessage {
-			Title = "是否注销",
-			Content = "注销后将退出游戏并清除游戏内的所有数据\n是否注销?",
-			ConfirmText = "注销",
+			Title = "Log out?",
+			Content = "After logging out, you will exit the game and all in-game data will be cleared.\nAre you sure you want to log out?",
+			ConfirmText = "Log out",
 			BtnShow = true,
 			ConfirmAction = () => {
 				PlayerPrefs.DeleteAll();

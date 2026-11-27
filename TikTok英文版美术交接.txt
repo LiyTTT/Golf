@@ -1,0 +1,41 @@
+Golf Orbit · TikTok 英文版美术交接
+
+启动页和游戏内的可编辑文字已改为英文。下面列出原本把中文压进图片里的资源，以及需要提供英文原图的情况。美术换图时沿用现有画布比例和透明边距，英文标题尽量一行。
+
+需 TikTok 英文宿主截图
+
+目录  Assets/LBT-AdFrameWork/Extra/Sprites/UI
+
+原图                         页面                 原图内容                          英文替换
+SideBarWnd/tu.png             侧边栏奖励           国内宿主菜单和导航                用英文宿主截取实际菜单入口
+SideBarWnd/tu2.png            侧边栏奖励           国内宿主的侧边栏和最近游玩项      用英文宿主截取 Golf Orbit 的入口
+FeedSubWnd/exp1.png           订阅奖励             国内宿主的订阅授权示意            用英文宿主截取实际 Allow 对话框
+
+当前以上三个位置已用英文步骤代替原图，玩家仍能操作和领取奖励。TikTok 宿主的入口与授权页面需要用真机确认。若发布方案要求保留真实示意图，使用上述英文截图再验收一次。
+
+启动流程
+
+TikTok 英文版直接从 InitScene 加载游戏。AdviseScene 及其旧 Logo、健康游戏忠告和年龄标识供其他渠道复用。
+
+已用文字替换的按钮和标题
+
+原图                                              英文
+TT/1shouye_ceib.png                                Sidebar
+TT/1shouye_dingy.png                               Subscribe
+TT/1shouye_dingy1.png                              Reminders
+TT/1shouye_tianjia.png                             Shortcut
+Btn/fenxiang.png                                   Share
+Btn/ic0.png                                        Privacy
+Btn/ic1.png                                        More Games
+Btn/ic2.png                                        Delete Account
+SideBarWnd/侧边栏进入领奖励.png                     Sidebar Reward
+Treasure/dakai.png                                 Open Chest
+Treasure/wenzi.png                                 Tap to open the chest!
+Treasure/icon_native.png                           AD
+
+现有图片源文件保留供国内渠道或编辑器使用。Assets/Texture_new 中的带字旧按钮与旧版设计截图，以及 Assets/换皮 中的国内版标题素材，经场景和运行时预制体引用核对，当前英文 UI 无需替换这些参考素材。
+
+发布验收
+
+Unity 当前使用 WEB_EDITOR 预览配置。TikTok 宿主原生对话框、平台导流按钮的显示和权限、广告回调以及后台游戏名需在实际 TikTok 渠道包核对。英文隐私窗沿用仓库原有政策内容的译文和既有平台显示条件。若渠道使用自己的英文政策，换成已确认的渠道版政策和公司英文名称。
+

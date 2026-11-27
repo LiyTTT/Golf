@@ -1,0 +1,37 @@
+<!--
+  link.xml — shipped INSIDE the com.tiktok.minigame unitypackage.
+
+  WHY
+  TTSDK deserializes native callback payloads with LitJson, which constructs
+  the result/model types by reflection (Activator.CreateInstance). The CP's
+  mini-game build is IL2CPP + managed stripping. The UnityLinker sees no
+  direct `new` for these result types' parameterless constructors and strips
+  them, so on a real device Activator.CreateInstance throws:
+
+      System.MissingMethodException: Default constructor not found for type
+      TTSDK.TTGetEntranceMissionRewardResult
+        at System.RuntimeType.CreateInstanceMono (...)
+
+  GeneralCallbackResult carries [Preserve], but [Preserve] does NOT inherit,
+  and its concrete result subclasses (TTGetEntranceMissionRewardResult,
+  TTCheckBalanceResult, TTGetLocationSuccessCallbackResult, TTScanCode/
+  ShowModal/ShowToast/ShowActionSheet*Result, TTGetShortcutMissionRewardResult)
+  are reflection-only — every one is a stripping candidate. The entrance-
+  mission callback merely surfaced it first.
+
+  FIX
+  Preserve the whole runtime assembly `ttsdk` so the linker keeps all
+  constructors/members in any consumer's IL2CPP/WebGL build. Assembly-wide is
+  intentional: it also covers nested DTOs and result types added by future SDK
+  versions, which a per-type list would miss. This file is copied into the
+  package by DllBuilder (CopyRawContent copies the WebGL/ folder), so every CP
+  that imports the package is protected automatically — no action on their side.
+
+  NOTE: in this SDK *source* repo the runtime assembly is named
+  `com.tiktok.ttsdk` (asmdef), not `ttsdk`, so this rule is inert here; it only
+  binds in the shipped package, where DllBuilder compiles the runtime dll as
+  `ttsdk.dll`.
+-->
+<linker>
+  <assembly fullname="ttsdk" preserve="all"/>
+</linker>

@@ -6,6 +6,7 @@ namespace Game.Types
 		French = 1,
 		German = 2,
 		Italian = 3,
-		Spanish = 4
+		Spanish = 4,
+		English = 5
 	}
 }

@@ -14,7 +14,6 @@ namespace LBT.AdFrame {
 
 		protected List<AdSlotLimitRule> slotRules = new List<AdSlotLimitRule>();
 		protected AdLimitPara limitPara;
-		protected AdPlayTimingPara playTimingPara;
 		private static SelectedDatesScriptObject selectedDatesSO;
 
 		static bool locationReady;
@@ -38,7 +37,6 @@ namespace LBT.AdFrame {
 			}
 			else {
 				GgReady = true;
-				NotifyGgPlayTimingReady();
 			}
 		}
 
@@ -76,7 +74,6 @@ namespace LBT.AdFrame {
 
 		protected void LoadSlotRules(AdParam _param) {
 			limitPara = _param != null ? _param.AdLimitPara : null;
-			playTimingPara = _param != null ? _param.playTiming : null;
 			slotRules = limitPara != null ? limitPara.slotRules : null;
 			if (slotRules == null) {
 				slotRules = new List<AdSlotLimitRule>();
@@ -93,36 +90,6 @@ namespace LBT.AdFrame {
 			return null;
 		}
 
-		public SlotCdConfig GetSlotCdConfig(AdSlotType slot) {
-			return GetResolvedSlotCd(slot).cd;
-		}
-
-		public float GetLoopInterval(AdSlotType slot) {
-			var rule = FindSlotRule(slot);
-			return GgTierPlayStrategyResolver.ResolveLoopInterval(rule, playTimingPara, slot);
-		}
-
-		public bool IsLoopPollEnabled(AdSlotType slot) {
-			var rule = FindSlotRule(slot);
-			return GgTierPlayStrategyResolver.IsLoopPollEnabled(rule, playTimingPara, slot);
-		}
-
-		public ResolvedSlotCd GetResolvedSlotCd(AdSlotType slot) {
-			var rule = FindSlotRule(slot);
-			SlotCdConfig ruleCd;
-			if (rule != null) {
-				ruleCd = SlotCdConfigUtility.FromSeconds(rule.slotCdSeconds);
-			}
-			else {
-				ruleCd = AdSlotLimitRuleDefaults.GetDefaultSlotCd(slot);
-			}
-			return GgTierPlayStrategyResolver.ResolveSlotCd(playTimingPara, slot, ruleCd, rule);
-		}
-
-		static void NotifyGgPlayTimingReady() {
-			AdMgr.RefreshPlayTimingForCurrentGg();
-		}
-
 		protected bool EvaluateSlotRule(AdSlotType slot) {
 			var rule = FindSlotRule(slot);
 			if (rule == null) {
@@ -130,10 +97,6 @@ namespace LBT.AdFrame {
 					case AdSlotType.Reward:
 					case AdSlotType.PauseNative:
 					case AdSlotType.ResultNative:
-					case AdSlotType.Splash:
-					case AdSlotType.Insert:
-					case AdSlotType.LoopNative:
-						// 无单独规则时默认放行：抖音等小游戏结算插屏 / 循环插屏依赖此路径
 						return true;
 					default:
 						return false;
@@ -165,14 +128,13 @@ namespace LBT.AdFrame {
 				}
 				int gg = GetGGType(rule.indexOfGG);
 				if (gg < 0) {
-					LogSlotBlocked(slot, $"GG[{rule.indexOfGG}]- 无效 - {gg}");
+					LogSlotBlocked(slot, $"GG[{rule.indexOfGG}]无效");
 					return false;
 				}
-			}
-
-			if (!GgTierPlayStrategyResolver.IsSlotAllowedForCurrentGgTier(rule)) {
-				LogSlotBlocked(slot, $"GG{GetGGType(rule.indexOfGG)}档位不展示");
-				return false;
+				if (gg < rule.ggValue) {
+					LogSlotBlocked(slot, $"GG[{rule.indexOfGG}]={gg}<{rule.ggValue}");
+					return false;
+				}
 			}
 			return true;
 		}
@@ -348,7 +310,6 @@ namespace LBT.AdFrame {
 			getGGTypes = ggValues;
 			GgReady = true;
 			Debug.Log($"{Const.AdFrameName} GG=[{string.Join(",", getGGTypes)}] GD={Gd}");
-			NotifyGgPlayTimingReady();
 		}
 
 		private static void ParseGgResponse(string data, int[] ggValues, int index) {

@@ -42,7 +42,7 @@ namespace Game.Scene.MainScene.UI
 		}
 
 		/// <summary>
-		/// 圆头像优先 shopHead，中心大图用 shopPreview；任一可用即可显示。
+		/// Prefer shopHead for the round portrait and shopPreview for the large preview.
 		/// </summary>
 		private static Sprite ResolveGolferIcon(Game.GameAssets.GolferData data)
 		{

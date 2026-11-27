@@ -136,33 +136,22 @@
 }
 
 .ad-param-foldout {
-    margin: 6px 0;
-    padding: 0;
-    border-radius: 4px;
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 3px;
 }
 
-/* 仅折叠标题行响应 hover，避免整块区域误高亮 */
+.ad-param-foldout:hover {
+    background-color: var(--unity-colors-highlight-background-inactive);
+}
+
 .ad-param-foldout > Toggle {
-    margin-left: 0;
-    padding: 6px 8px;
-    border-radius: 4px;
-    background-color: var(--ad-panel-header-bg);
-    border-left-width: 3px;
-    border-left-color: var(--ad-accent);
-    -unity-font-style: bold;
+    margin-left: -13px;
+    padding: 2px;
 }
 
 .ad-param-foldout > Toggle:hover {
-    background-color: var(--unity-colors-button-background-hover);
-}
-
-.ad-param-foldout > Toggle:focus {
-    background-color: var(--unity-colors-button-background-hover);
-}
-
-.ad-param-foldout .unity-foldout__content {
-    margin-top: 4px;
-    padding-left: 4px;
+    background-color: var(--unity-colors-highlight-background);
 }
 
 .ad-param-help-box {
@@ -204,9 +193,7 @@
 
 .main-container {
     flex-grow: 1;
-    flex-shrink: 1;
     flex-direction: column;
-    min-height: 0;
     background-color: var(--ad-content-bg);
 }
 
@@ -1364,11 +1351,7 @@ Section {
 }
 
 .slot-rules-foldout {
-    margin-top: 0;
-}
-
-.slot-rules-foldout > Toggle {
-    margin-bottom: 4px;
+    margin-top: 2px;
 }
 
 .slot-rules-global {
@@ -1708,82 +1691,4 @@ Section {
 
 .unity-theme-dark .welcome-icon {
     opacity: 0.55;
-}
-
-.sub-nav-bar {
-    flex-direction: row;
-    align-items: center;
-    padding: 4px 16px;
-    background-color: var(--unity-colors-inspector_titlebar-background);
-    border-bottom-width: 1px;
-    border-bottom-color: var(--unity-colors-default-border);
-    flex-shrink: 0;
-}
-
-.sub-nav-tab {
-    height: 26px;
-    padding: 0 14px;
-    margin-right: 6px;
-    border-radius: 4px;
-    font-size: 13px;
-}
-
-.sub-nav-tab:hover {
-    background-color: var(--unity-colors-button-background-hover);
-}
-
-.sub-nav-tab-active {
-    background-color: rgb(44, 93, 156);
-    border-color: rgb(60, 109, 172);
-    color: white;
-    -unity-font-style: bold;
-}
-
-.sub-nav-tab-warning {
-    color: rgb(255, 180, 80);
-}
-
-.sub-nav-tab-warning.sub-nav-tab-active {
-    background-color: rgb(200, 120, 0);
-    border-color: rgb(160, 90, 0);
-    color: white;
-}
-
-.view-host {
-    flex-direction: column;
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-height: 0;
-}
-
-.tab-view-root {
-    flex-direction: column;
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-height: 0;
-}
-
-.update-view-root {
-    flex-direction: column;
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.help-nav {
-    border-right-width: 1px;
-    border-right-color: var(--unity-colors-default-border);
-}
-
-.help-nav-btn {
-    -unity-text-align: middle-left;
-    height: 28px;
-    margin-bottom: 2px;
-    padding-left: 8px;
-}
-
-.help-nav-btn-active {
-    background-color: rgba(44, 93, 156, 0.85);
-    color: white;
 }

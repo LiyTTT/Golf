@@ -1,3 +1,4 @@
+#if UNITY_IOS || UNITY_WEBGL || UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -517,3 +518,4 @@ public class MoPubiOS : MoPubBase
 	[DllImport("__Internal")]
 	private static extern string _moPubPreviouslyConsentedVendorListVersion();
 }
+#endif

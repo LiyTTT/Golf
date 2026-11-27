@@ -6,7 +6,7 @@ using UnityEngine.XR;
 using WeChatWASM;
 #endif
 
-#if UNITY_WEBGL && WEB_TT
+#if UNITY_WEBGL && (WEB_TT || WEB_TIKTOK)
 using TTSDK;
 using TTSDK.UNBridgeLib.LitJson;
 #endif
@@ -21,10 +21,11 @@ public class AddShortcutBtn : MonoBehaviour {
 			btn.onClick.AddListener(AddShortcut);
 		}
 		gameObject.SetActive(false);
-#if UNITY_WEBGL && WEB_TT
-        TT.CheckShortcut((bool had) =>{
-            gameObject.SetActive(!had);
-        });
+#if UNITY_WEBGL && (WEB_TT || WEB_TIKTOK)
+        gameObject.SetActive(true);
+        // TT.CheckShortcut((bool had) =>{
+        //     gameObject.SetActive(!had);
+        // });
 #endif
 #if UNITY_WEBGL && WEB_BLIBLI
         var option = new CheckShortcutOption()
@@ -59,7 +60,7 @@ public class AddShortcutBtn : MonoBehaviour {
 	/// 添加到桌面按钮点击事件
 	/// </summary>
 	void AddShortcut() {
-#if UNITY_WEBGL && WEB_TT
+#if UNITY_WEBGL && (WEB_TT || WEB_TIKTOK)
         // 字节跳动平台：添加快捷方式到桌面
         TT.AddShortcut((bool added) => {
             gameObject.SetActive(!added);

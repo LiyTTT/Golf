@@ -53,20 +53,8 @@ MonoBehaviour:
   GoogleLiveSyncIsUptoDate: 1
   Assets: []
   mLanguages:
-  - Name: Chinese
-    Code: zh-CN
-    Flags: 0
-  - Name: French
-    Code: fr
-    Flags: 0
-  - Name: German
-    Code: de
-    Flags: 0
-  - Name: Italian
-    Code: it
-    Flags: 0
-  - Name: Spanish
-    Code: es
+  - Name: English
+    Code: en
     Flags: 0
   IgnoreDeviceLanguage: 1
   _AllowUnloadingLanguages: 1
@@ -75,1585 +63,1023 @@ MonoBehaviour:
     TermType: 0
     Description:
     Languages:
-    - 广告加载中...
-    - 广告加载中...
-    - 广告加载中...
-    - 广告加载中...
-    - 广告加载中...
-    Flags: 0000000000
+    - "Loading ad..."
+    Flags: 00
     Languages_Touch: []
   - Term: albatros
     TermType: 0
     Description:
     Languages:
-    - 信天翁！
-    - 信天翁！
-    - 信天翁！
-    - 信天翁！
-    - 信天翁！
-    Flags: 0000000000
+    - "Albatross!"
+    Flags: 00
     Languages_Touch: []
   - Term: already_completed_planet
     TermType: 0
     Description:
     Languages:
-    - 你已经通关这颗星球了，接下来想做什么？
-    - 你已经通关这颗星球了，接下来想做什么？
-    - 你已经通关这颗星球了，接下来想做什么？
-    - 你已经通关这颗星球了，接下来想做什么？
-    - 你已经通关这颗星球了，接下来想做什么？
-    Flags: 0000000000
+    - "Planet cleared. Play again?"
+    Flags: 00
     Languages_Touch: []
   - Term: already_subscribed
     TermType: 0
     Description:
     Languages:
-    - 已经订阅过了？立即恢复购买。
-    - 已经订阅过了？立即恢复购买。
-    - 已经订阅过了？立即恢复购买。
-    - 已经订阅过了？立即恢复购买。
-    - 已经订阅过了？立即恢复购买。
-    Flags: 0000000000
+    - "Subscribed already? Restore purchases."
+    Flags: 00
     Languages_Touch: []
   - Term: animation_intro
     TermType: 0
     Description:
     Languages:
-    - 畅游宇宙中的每一片果岭！
-    - 畅游宇宙中的每一片果岭！
-    - 畅游宇宙中的每一片果岭！
-    - 畅游宇宙中的每一片果岭！
-    - 畅游宇宙中的每一片果岭！
-    Flags: 0000000000
+    - "Tee off across the universe!"
+    Flags: 00
     Languages_Touch: []
   - Term: back_to_shop
     TermType: 0
     Description:
     Languages:
-    - 返回商店
-    - 返回商店
-    - 返回商店
-    - 返回商店
-    - 返回商店
-    Flags: 0000000000
+    - "Back to Shop"
+    Flags: 00
     Languages_Touch: []
   - Term: ball
     TermType: 0
     Description:
     Languages:
-    - 球
-    - 球
-    - 球
-    - 球
-    - 球
-    Flags: 0000000000
+    - "Ball"
+    Flags: 00
     Languages_Touch: []
   - Term: ball_blue_tooltip
     TermType: 0
     Description:
     Languages:
-    - 速度球：速度 x2
-    - 速度球：速度 x2
-    - 速度球：速度 x2
-    - 速度球：速度 x2
-    - 速度球：速度 x2
-    Flags: 0000000000
+    - "Speed Ball: 2x speed"
+    Flags: 00
     Languages_Touch: []
   - Term: ball_golden_tooltip
     TermType: 0
     Description:
     Languages:
-    - 金球：金币收益 x3
-    - 金球：金币收益 x3
-    - 金球：金币收益 x3
-    - 金球：金币收益 x3
-    - 金球：金币收益 x3
-    Flags: 0000000000
+    - "Golden Ball: 3x coins"
+    Flags: 00
     Languages_Touch: []
   - Term: ball_orange_tooltip
     TermType: 0
     Description:
     Languages:
-    - 弹力球：弹跳 x2
-    - 弹力球：弹跳 x2
-    - 弹力球：弹跳 x2
-    - 弹力球：弹跳 x2
-    - 弹力球：弹跳 x2
-    Flags: 0000000000
+    - "Bounce Ball: 2x bounce"
+    Flags: 00
     Languages_Touch: []
   - Term: ball_red_tooltip
     TermType: 0
     Description:
     Languages:
-    - 力量球：力量 x2
-    - 力量球：力量 x2
-    - 力量球：力量 x2
-    - 力量球：力量 x2
-    - 力量球：力量 x2
-    Flags: 0000000000
+    - "Power Ball: 2x power"
+    Flags: 00
     Languages_Touch: []
   - Term: ball_violet_tooltip
     TermType: 0
     Description:
     Languages:
-    - 特制球：收益与力量 x3
-    - 特制球：收益与力量 x3
-    - 特制球：收益与力量 x3
-    - 特制球：收益与力量 x3
-    - 特制球：收益与力量 x3
-    Flags: 0000000000
+    - "Extra Ball: 3x coins and power"
+    Flags: 00
     Languages_Touch: []
   - Term: best_offer
     TermType: 0
     Description:
     Languages:
-    - 超值优惠！
-    - 超值优惠！
-    - 超值优惠！
-    - 超值优惠！
-    - 超值优惠！
-    Flags: 0000000000
+    - "Best Value"
+    Flags: 00
     Languages_Touch: []
   - Term: birdie
     TermType: 0
     Description:
     Languages:
-    - 小鸟球！
-    - 小鸟球！
-    - 小鸟球！
-    - 小鸟球！
-    - 小鸟球！
-    Flags: 0000000000
+    - "Birdie!"
+    Flags: 00
     Languages_Touch: []
   - Term: bonus
     TermType: 0
     Description:
     Languages:
-    - 奖励
-    - 奖励
-    - 奖励
-    - 奖励
-    - 奖励
-    Flags: 0000000000
+    - "Bonus"
+    Flags: 00
     Languages_Touch: []
   - Term: bounce
     TermType: 0
     Description:
     Languages:
-    - 弹跳
-    - 弹跳
-    - 弹跳
-    - 弹跳
-    - 弹跳
-    Flags: 0000000000
+    - "Bounce"
+    Flags: 00
     Languages_Touch: []
   - Term: bounce_upgrade_tooltip
     TermType: 0
     Description:
     Languages:
-    - "弹跳+ {0}%"
-    - "弹跳+ {0}%"
-    - "弹跳+ {0}%"
-    - "弹跳+ {0}%"
-    - "弹跳+ {0}%"
-    Flags: 0000000000
+    - "Bounce +{0}%"
+    Flags: 00
     Languages_Touch: []
   - Term: buy
     TermType: 0
     Description:
     Languages:
-    - 立即购买！
-    - 立即购买！
-    - 立即购买！
-    - 立即购买！
-    - 立即购买！
-    Flags: 0000000000
+    - "Buy"
+    Flags: 00
     Languages_Touch: []
   - Term: check_connection_tooltip
     TermType: 0
     Description:
     Languages:
-    - 请检查网络连接
-    - 请检查网络连接
-    - 请检查网络连接
-    - 请检查网络连接
-    - 请检查网络连接
-    Flags: 0000000000
+    - "Check your connection."
+    Flags: 00
     Languages_Touch: []
   - Term: choose_new_golfer
     TermType: 0
     Description:
     Languages:
-    - 选择新高尔夫球手！
-    - 选择新高尔夫球手！
-    - 选择新高尔夫球手！
-    - 选择新高尔夫球手！
-    - 选择新高尔夫球手！
-    Flags: 0000000000
+    - "Choose a Golfer"
+    Flags: 00
     Languages_Touch: []
   - Term: club_house
     TermType: 0
     Description:
     Languages:
-    - 俱乐部
-    - 俱乐部
-    - 俱乐部
-    - 俱乐部
-    - 俱乐部
-    Flags: 0000000000
+    - "Club"
+    Flags: 00
     Languages_Touch: []
   - Term: collect
     TermType: 0
     Description:
     Languages:
-    - 领取
-    - 领取
-    - 领取
-    - 领取
-    - 领取
-    Flags: 0000000000
+    - "Claim"
+    Flags: 00
     Languages_Touch: []
   - Term: cool
     TermType: 0
     Description:
     Languages:
-    - 酷！
-    - 酷！
-    - 酷！
-    - 酷！
-    - 酷！
-    Flags: 0000000000
+    - "Cool!"
+    Flags: 00
     Languages_Touch: []
   - Term: daily_reward
     TermType: 0
     Description:
     Languages:
-    - 每日奖励！
-    - 每日奖励！
-    - 每日奖励！
-    - 每日奖励！
-    - 每日奖励！
-    Flags: 0000000000
+    - "Daily Reward"
+    Flags: 00
     Languages_Touch: []
   - Term: distance_unit_abrevation
     TermType: 0
     Description:
     Languages:
-    - 英尺
-    - 英尺
-    - 英尺
-    - 英尺
-    - 英尺
-    Flags: 0000000000
+    - "ft"
+    Flags: 00
     Languages_Touch: []
   - Term: divide_countdown_tooltip
     TermType: 0
     Description:
     Languages:
-    - 倒计时减半（新时间 =
-    - 倒计时减半（新时间 =
-    - 倒计时减半（新时间 =
-    - 倒计时减半（新时间 =
-    - 倒计时减半（新时间 =
-    Flags: 0000000000
+    - "Halve the timer ("
+    Flags: 00
     Languages_Touch: []
   - Term: do_it_again
     TermType: 0
     Description:
     Languages:
-    - 再来一次！
-    - 再来一次！
-    - 再来一次！
-    - 再来一次！
-    - 再来一次！
-    Flags: 0000000000
+    - "Play Again"
+    Flags: 00
     Languages_Touch: []
   - Term: do_you_like
     TermType: 0
     Description:
     Languages:
-    - 你喜欢 Golf Orbit 吗？
-    - 你喜欢 Golf Orbit 吗？
-    - 你喜欢 Golf Orbit 吗？
-    - 你喜欢 Golf Orbit 吗？
-    - 你喜欢 Golf Orbit 吗？
-    Flags: 0000000000
+    - "Enjoying Golf Orbit?"
+    Flags: 00
     Languages_Touch: []
   - Term: eagle
     TermType: 0
     Description:
     Languages:
-    - 老鹰球！
-    - 老鹰球！
-    - 老鹰球！
-    - 老鹰球！
-    - 老鹰球！
-    Flags: 0000000000
+    - "Eagle!"
+    Flags: 00
     Languages_Touch: []
   - Term: earning_multiplier
     TermType: 0
     Description:
     Languages:
-    - 收益加成！
-    - 收益加成！
-    - 收益加成！
-    - 收益加成！
-    - 收益加成！
-    Flags: 0000000000
+    - "Coin Boost"
+    Flags: 00
     Languages_Touch: []
   - Term: earth_planet
     TermType: 0
     Description:
     Languages:
-    - 地球
-    - 地球
-    - 地球
-    - 地球
-    - 地球
-    Flags: 0000000000
+    - "Earth"
+    Flags: 00
     Languages_Touch: []
   - Term: exclusive_golfers_tooltip
     TermType: 0
     Description:
     Languages:
-    - 5 位专属球手
-    - 5 位专属球手
-    - 5 位专属球手
-    - 5 位专属球手
-    - 5 位专属球手
-    Flags: 0000000000
+    - "5 VIP Golfers"
+    Flags: 00
     Languages_Touch: []
   - Term: free
     TermType: 0
     Description:
     Languages:
-    - 免费！
-    - 免费！
-    - 免费！
-    - 免费！
-    - 免费！
-    Flags: 0000000000
+    - "Free"
+    Flags: 00
     Languages_Touch: []
   - Term: free_golden_ball
     TermType: 0
     Description:
     Languages:
-    - 免费金球
-    - 免费金球
-    - 免费金球
-    - 免费金球
-    - 免费金球
-    Flags: 0000000000
+    - "Free Golden Ball"
+    Flags: 00
     Languages_Touch: []
   - Term: free_play
     TermType: 0
     Description:
     Languages:
-    - 免费畅玩！
-    - 免费畅玩！
-    - 免费畅玩！
-    - 免费畅玩！
-    - 免费畅玩！
-    Flags: 0000000000
+    - "Play Free"
+    Flags: 00
     Languages_Touch: []
   - Term: free_try
     TermType: 0
     Description:
     Languages:
-    - 免费试用
-    - 免费试用
-    - 免费试用
-    - 免费试用
-    - 免费试用
-    Flags: 0000000000
+    - "Free Trial"
+    Flags: 00
     Languages_Touch: []
   - Term: gdpr_update
     TermType: 0
     Description:
     Languages:
-    - "我们已更新隐私政策和服务条款，以符合欧盟《通用数据保护条例》(GDPR)。\\n更多信息请见："
-    - "我们已更新隐私政策和服务条款，以符合欧盟《通用数据保护条例》(GDPR)。\\n更多信息请见："
-    - "我们已更新隐私政策和服务条款，以符合欧盟《通用数据保护条例》(GDPR)。\\n更多信息请见："
-    - "我们已更新隐私政策和服务条款，以符合欧盟《通用数据保护条例》(GDPR)。\\n更多信息请见："
-    - "我们已更新隐私政策和服务条款，以符合欧盟《通用数据保护条例》(GDPR)。\\n更多信息请见："
-    Flags: 0000000000
+    - "We updated our Privacy Policy and Terms of Use to comply with the EU General Data Protection Regulation (GDPR). See details below."
+    Flags: 00
     Languages_Touch: []
   - Term: general
     TermType: 0
     Description:
     Languages:
-    - 通用
-    - 通用
-    - 通用
-    - 通用
-    - 通用
-    Flags: 0000000000
+    - "General"
+    Flags: 00
     Languages_Touch: []
   - Term: gold_earning_x3
     TermType: 0
     Description:
     Languages:
-    - 金币收益 x3
-    - 金币收益 x3
-    - 金币收益 x3
-    - 金币收益 x3
-    - 金币收益 x3
-    Flags: 0000000000
+    - "3x Coins"
+    Flags: 00
     Languages_Touch: []
   - Term: gold_earnings_tooltip
     TermType: 0
     Description:
     Languages:
-    - 金币收益 x3
-    - 金币收益 x3
-    - 金币收益 x3
-    - 金币收益 x3
-    - 金币收益 x3
-    Flags: 0000000000
+    - "3x Coins"
+    Flags: 00
     Languages_Touch: []
   - Term: golden_ball_description
     TermType: 0
     Description:
     Languages:
-    - 嘿！送你一个免费金球，快来试试吧！
-    - 嘿！送你一个免费金球，快来试试吧！
-    - 嘿！送你一个免费金球，快来试试吧！
-    - 嘿！送你一个免费金球，快来试试吧！
-    - 嘿！送你一个免费金球，快来试试吧！
-    Flags: 0000000000
+    - "Try a free Golden Ball!"
+    Flags: 00
     Languages_Touch: []
   - Term: golden_ball_x1
     TermType: 0
     Description:
     Languages:
-    - 金球 x1
-    - 金球 x1
-    - 金球 x1
-    - 金球 x1
-    - 金球 x1
-    Flags: 0000000000
+    - "1 Golden Ball"
+    Flags: 00
     Languages_Touch: []
   - Term: golden_ball_x10
     TermType: 0
     Description:
     Languages:
-    - 金球 x10
-    - 金球 x10
-    - 金球 x10
-    - 金球 x10
-    - 金球 x10
-    Flags: 0000000000
+    - "10 Golden Balls"
+    Flags: 00
     Languages_Touch: []
   - Term: golfer
     TermType: 0
     Description:
     Languages:
-    - 球手
-    - 球手
-    - 球手
-    - 球手
-    - 球手
-    Flags: 0000000000
+    - "Golfer"
+    Flags: 00
     Languages_Touch: []
   - Term: got_it
     TermType: 0
     Description:
     Languages:
-    - 知道了！
-    - 知道了！
-    - 知道了！
-    - 知道了！
-    - 知道了！
-    Flags: 0000000000
+    - "Got it!"
+    Flags: 00
     Languages_Touch: []
   - Term: graphics
     TermType: 0
     Description:
     Languages:
-    - 画质
-    - 画质
-    - 画质
-    - 画质
-    - 画质
-    Flags: 0000000000
+    - "Graphics"
+    Flags: 00
     Languages_Touch: []
   - Term: great
     TermType: 0
     Description:
     Languages:
-    - 太棒了！
-    - 太棒了！
-    - 太棒了！
-    - 太棒了！
-    - 太棒了！
-    Flags: 0000000000
+    - "Great!"
+    Flags: 00
     Languages_Touch: []
   - Term: hit_the_ball
     TermType: 0
     Description:
     Languages:
-    - 用力击球，让它进入轨道，前往这颗新星球！
-    - 用力击球，让它进入轨道，前往这颗新星球！
-    - 用力击球，让它进入轨道，前往这颗新星球！
-    - 用力击球，让它进入轨道，前往这颗新星球！
-    - 用力击球，让它进入轨道，前往这颗新星球！
-    Flags: 0000000000
+    - "Hit hard to reach orbit!"
+    Flags: 00
     Languages_Touch: []
   - Term: hope_you_dont
     TermType: 0
     Description:
     Languages:
-    - 你不在时我替你打了几杆，希望你不介意！
-    - 你不在时我替你打了几杆，希望你不介意！
-    - 你不在时我替你打了几杆，希望你不介意！
-    - 你不在时我替你打了几杆，希望你不介意！
-    - 你不在时我替你打了几杆，希望你不介意！
-    Flags: 0000000000
+    - "Your caddie earned coins while you were away."
+    Flags: 00
     Languages_Touch: []
   - Term: i_give_up
     TermType: 0
     Description:
     Languages:
-    - 我放弃了……
-    - 我放弃了……
-    - 我放弃了……
-    - 我放弃了……
-    - 我放弃了……
-    Flags: 0000000000
+    - "End Round"
+    Flags: 00
     Languages_Touch: []
   - Term: important_policy_updates
     TermType: 0
     Description:
     Languages:
-    - 重要政策更新
-    - 重要政策更新
-    - 重要政策更新
-    - 重要政策更新
-    - 重要政策更新
-    Flags: 0000000000
+    - "Privacy Update"
+    Flags: 00
     Languages_Touch: []
   - Term: in_the_lava
     TermType: 0
     Description:
     Languages:
-    - 掉进岩浆了！
-    - 掉进岩浆了！
-    - 掉进岩浆了！
-    - 掉进岩浆了！
-    - 掉进岩浆了！
-    Flags: 0000000000
+    - "Lava!"
+    Flags: 00
     Languages_Touch: []
   - Term: in_the_water
     TermType: 0
     Description:
     Languages:
-    - 掉进水里了！
-    - 掉进水里了！
-    - 掉进水里了！
-    - 掉进水里了！
-    - 掉进水里了！
-    Flags: 0000000000
+    - "Water!"
+    Flags: 00
     Languages_Touch: []
   - Term: jackpot
     TermType: 0
     Description:
     Languages:
-    - 大奖
-    - 大奖
-    - 大奖
-    - 大奖
-    - 大奖
-    Flags: 0000000000
+    - "Jackpot"
+    Flags: 00
     Languages_Touch: []
   - Term: jackpot_popup_collected
     TermType: 0
     Description:
     Languages:
-    - 已领取金币
-    - 已领取金币
-    - 已领取金币
-    - 已领取金币
-    - 已领取金币
-    Flags: 0000000000
+    - "Coins Won"
+    Flags: 00
     Languages_Touch: []
   - Term: jackpot_popup_title
     TermType: 0
     Description:
     Languages:
-    - 大奖
-    - 大奖
-    - 大奖
-    - 大奖
-    - 大奖
-    Flags: 0000000000
+    - "Jackpot"
+    Flags: 00
     Languages_Touch: []
   - Term: keep_current_golfer
     TermType: 0
     Description:
     Languages:
-    - 保留当前球手
-    - 保留当前球手
-    - 保留当前球手
-    - 保留当前球手
-    - 保留当前球手
-    Flags: 0000000000
+    - "Keep Golfer"
+    Flags: 00
     Languages_Touch: []
   - Term: launch
     TermType: 0
     Description:
     Languages:
-    - 发射
-    - 发射
-    - 发射
-    - 发射
-    - 发射
-    Flags: 0000000000
+    - "Launch"
+    Flags: 00
     Languages_Touch: []
   - Term: lava_planet
     TermType: 0
     Description:
     Languages:
-    - 熔岩星球
-    - 熔岩星球
-    - 熔岩星球
-    - 熔岩星球
-    - 熔岩星球
-    Flags: 0000000000
+    - "Lava Planet"
+    Flags: 00
     Languages_Touch: []
   - Term: lets_go
     TermType: 0
     Description:
     Languages:
-    - 出发！
-    - 出发！
-    - 出发！
-    - 出发！
-    - 出发！
-    Flags: 0000000000
+    - "Let's Go"
+    Flags: 00
     Languages_Touch: []
   - Term: lucky_wheel_ready
     TermType: 0
     Description:
     Languages:
-    - 转盘已就绪！
-    - 转盘已就绪！
-    - 转盘已就绪！
-    - 转盘已就绪！
-    - 转盘已就绪！
-    Flags: 0000000000
+    - "Wheel Ready!"
+    Flags: 00
     Languages_Touch: []
   - Term: maybe_later
     TermType: 0
     Description:
     Languages:
-    - 稍后再说
-    - 稍后再说
-    - 稍后再说
-    - 稍后再说
-    - 稍后再说
-    Flags: 0000000000
+    - "Maybe Later"
+    Flags: 00
     Languages_Touch: []
   - Term: mission_new_golfer
     TermType: 0
     Description:
     Languages:
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新球手！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新球手！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新球手！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新球手！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新球手！"
-    Flags: 0000000000
+    - "Next golfer at <color=#FFDA3D>{0} ft</color>"
+    Flags: 00
     Languages_Touch: []
   - Term: mission_new_planet
     TermType: 0
     Description:
     Languages:
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新星球！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新星球！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新星球！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新星球！"
-    - "达到 <color=#FFDA3D>{0} 英尺</color> 解锁新星球！"
-    Flags: 0000000000
+    - "Next planet at <color=#FFDA3D>{0} ft</color>"
+    Flags: 00
     Languages_Touch: []
   - Term: mission_orbit
     TermType: 0
     Description:
     Languages:
-    - "打出 <color=#FFDA3D>完美一击</color> 前往新星球！"
-    - "打出 <color=#FFDA3D>完美一击</color> 前往新星球！"
-    - "打出 <color=#FFDA3D>完美一击</color> 前往新星球！"
-    - "打出 <color=#FFDA3D>完美一击</color> 前往新星球！"
-    - "打出 <color=#FFDA3D>完美一击</color> 前往新星球！"
-    Flags: 0000000000
+    - "Make a <color=#FFDA3D>Perfect Shot</color> to reach a new planet!"
+    Flags: 00
     Languages_Touch: []
   - Term: mission_orbit_clubhouse
     TermType: 0
     Description:
     Languages:
-    - 把球送入轨道！
-    - 把球送入轨道！
-    - 把球送入轨道！
-    - 把球送入轨道！
-    - 把球送入轨道！
-    Flags: 0000000000
+    - "Send the ball into orbit!"
+    Flags: 00
     Languages_Touch: []
   - Term: mission_planet_ended
     TermType: 0
     Description:
     Languages:
-    - 打开俱乐部前往其他星球！
-    - 打开俱乐部前往其他星球！
-    - 打开俱乐部前往其他星球！
-    - 打开俱乐部前往其他星球！
-    - 打开俱乐部前往其他星球！
-    Flags: 0000000000
+    - "Visit another planet from the Club."
+    Flags: 00
     Languages_Touch: []
   - Term: monthly
     TermType: 0
     Description:
     Languages:
-    - 每月
-    - 每月
-    - 每月
-    - 每月
-    - 每月
-    Flags: 0000000000
+    - "Monthly"
+    Flags: 00
     Languages_Touch: []
   - Term: most_popular
     TermType: 0
     Description:
     Languages:
-    - 最受欢迎！
-    - 最受欢迎！
-    - 最受欢迎！
-    - 最受欢迎！
-    - 最受欢迎！
-    Flags: 0000000000
+    - "Most Popular"
+    Flags: 00
     Languages_Touch: []
   - Term: multiply_coins
     TermType: 0
     Description:
     Languages:
-    - 金币翻倍！
-    - 金币翻倍！
-    - 金币翻倍！
-    - 金币翻倍！
-    - 金币翻倍！
-    Flags: 0000000000
+    - "Boost Coins"
+    Flags: 00
     Languages_Touch: []
   - Term: multiply_gold
     TermType: 0
     Description:
     Languages:
-    - 金币 x100！！
-    - 金币 x100！！
-    - 金币 x100！！
-    - 金币 x100！！
-    - 金币 x100！！
-    Flags: 0000000000
+    - "100x Coins!"
+    Flags: 00
     Languages_Touch: []
   - Term: network_error
     TermType: 0
     Description:
     Languages:
-    - 网络错误
-    - 网络错误
-    - 网络错误
-    - 网络错误
-    - 网络错误
-    Flags: 0000000000
+    - "Network Error"
+    Flags: 00
     Languages_Touch: []
   - Term: nevermind
     TermType: 0
     Description:
     Languages:
-    - 算了……
-    - 算了……
-    - 算了……
-    - 算了……
-    - 算了……
-    Flags: 0000000000
+    - "Cancel"
+    Flags: 00
     Languages_Touch: []
   - Term: new_character
     TermType: 0
     Description:
     Languages:
-    - 解锁新角色！
-    - 解锁新角色！
-    - 解锁新角色！
-    - 解锁新角色！
-    - 解锁新角色！
-    Flags: 0000000000
+    - "New Golfer"
+    Flags: 00
     Languages_Touch: []
   - Term: new_planet
     TermType: 0
     Description:
     Languages:
-    - 解锁新星球！
-    - 解锁新星球！
-    - 解锁新星球！
-    - 解锁新星球！
-    - 解锁新星球！
-    Flags: 0000000000
+    - "New Planet"
+    Flags: 00
     Languages_Touch: []
   - Term: new_planet_popup_title
     TermType: 0
     Description:
     Languages:
-    - 正在接近新星球！
-    - 正在接近新星球！
-    - 正在接近新星球！
-    - 正在接近新星球！
-    - 正在接近新星球！
-    Flags: 0000000000
+    - "New Planet Ahead"
+    Flags: 00
     Languages_Touch: []
   - Term: new_planet_popup_tooltip
     TermType: 0
     Description:
     Languages:
-    - 打出完美一击前往新星球！
-    - 打出完美一击前往新星球！
-    - 打出完美一击前往新星球！
-    - 打出完美一击前往新星球！
-    - 打出完美一击前往新星球！
-    Flags: 0000000000
+    - "Make a perfect shot to reach it!"
+    Flags: 00
     Languages_Touch: []
   - Term: no
     TermType: 0
     Description:
     Languages:
-    - 否
-    - 否
-    - 否
-    - 否
-    - 否
-    Flags: 0000000000
+    - "No"
+    Flags: 00
     Languages_Touch: []
   - Term: no_ads_tooltip
     TermType: 0
     Description:
     Languages:
-    - 无广告
-    - 无广告
-    - 无广告
-    - 无广告
-    - 无广告
-    Flags: 0000000000
+    - "No Ads"
+    Flags: 00
     Languages_Touch: []
   - Term: ok
     TermType: 0
     Description:
     Languages:
-    - 好的
-    - 好的
-    - 好的
-    - 好的
-    - 好的
-    Flags: 0000000000
+    - "OK"
+    Flags: 00
     Languages_Touch: []
   - Term: on_bunker
     TermType: 0
     Description:
     Languages:
-    - 沙坑！
-    - 沙坑！
-    - 沙坑！
-    - 沙坑！
-    - 沙坑！
-    Flags: 0000000000
+    - "Bunker!"
+    Flags: 00
     Languages_Touch: []
   - Term: on_fairway
     TermType: 0
     Description:
     Languages:
-    - 球道！
-    - 球道！
-    - 球道！
-    - 球道！
-    - 球道！
-    Flags: 0000000000
+    - "Fairway!"
+    Flags: 00
     Languages_Touch: []
   - Term: on_green
     TermType: 0
     Description:
     Languages:
-    - 果岭！
-    - 果岭！
-    - 果岭！
-    - 果岭！
-    - 果岭！
-    Flags: 0000000000
+    - "On the Green!"
+    Flags: 00
     Languages_Touch: []
   - Term: on_obstacle
     TermType: 0
     Description:
     Languages:
-    - 碰到障碍！
-    - 碰到障碍！
-    - 碰到障碍！
-    - 碰到障碍！
-    - 碰到障碍！
-    Flags: 0000000000
+    - "Obstacle!"
+    Flags: 00
     Languages_Touch: []
   - Term: on_orbit
     TermType: 0
     Description:
     Languages:
-    - 进入轨道！
-    - 进入轨道！
-    - 进入轨道！
-    - 进入轨道！
-    - 进入轨道！
-    Flags: 0000000000
+    - "In Orbit!"
+    Flags: 00
     Languages_Touch: []
   - Term: orbit_panel_title
     TermType: 0
     Description:
     Languages:
-    - "欢迎来到 {[new_planet]}！"
-    - "欢迎来到 {[new_planet]}！"
-    - "欢迎来到 {[new_planet]}！"
-    - "欢迎来到 {[new_planet]}！"
-    - "欢迎来到 {[new_planet]}！"
-    Flags: 0000000000
+    - "Welcome to {[new_planet]}!"
+    Flags: 00
     Languages_Touch: []
   - Term: orbit_panel_tootip
     TermType: 0
     Description:
     Languages:
-    - "如果现在不想离开 {[leaving_planet]}，之后可随时在俱乐部的世界菜单前往 {[new_planet]}。"
-    - "如果现在不想离开 {[leaving_planet]}，之后可随时在俱乐部的世界菜单前往 {[new_planet]}。"
-    - "如果现在不想离开 {[leaving_planet]}，之后可随时在俱乐部的世界菜单前往 {[new_planet]}。"
-    - "如果现在不想离开 {[leaving_planet]}，之后可随时在俱乐部的世界菜单前往 {[new_planet]}。"
-    - "如果现在不想离开 {[leaving_planet]}，之后可随时在俱乐部的世界菜单前往 {[new_planet]}。"
-    Flags: 0000000000
+    - "Stay on {[leaving_planet]} or visit {[new_planet]} later from the Club."
+    Flags: 00
     Languages_Touch: []
   - Term: orbit_shot_completed
     TermType: 0
     Description:
     Languages:
-    - 要在这颗星球重新开始冒险吗？
-    - 要在这颗星球重新开始冒险吗？
-    - 要在这颗星球重新开始冒险吗？
-    - 要在这颗星球重新开始冒险吗？
-    - 要在这颗星球重新开始冒险吗？
-    Flags: 0000000000
+    - "Restart this planet?"
+    Flags: 00
     Languages_Touch: []
   - Term: perfect
     TermType: 0
     Description:
     Languages:
-    - 完美！
-    - 完美！
-    - 完美！
-    - 完美！
-    - 完美！
-    Flags: 0000000000
+    - "Perfect!"
+    Flags: 00
     Languages_Touch: []
   - Term: policy_and_terms
     TermType: 0
     Description:
     Languages:
-    - 隐私政策与条款
-    - 隐私政策与条款
-    - 隐私政策与条款
-    - 隐私政策与条款
-    - 隐私政策与条款
-    Flags: 0000000000
+    - "Privacy & Terms"
+    Flags: 00
     Languages_Touch: []
   - Term: processing
     TermType: 0
     Description:
     Languages:
-    - 处理中
-    - 处理中
-    - 处理中
-    - 处理中
-    - 处理中
-    Flags: 0000000000
+    - "Processing..."
+    Flags: 00
     Languages_Touch: []
   - Term: purchase_restored
     TermType: 0
     Description:
     Languages:
-    - 购买已恢复
-    - 购买已恢复
-    - 购买已恢复
-    - 购买已恢复
-    - 购买已恢复
-    Flags: 0000000000
+    - "Purchase Restored"
+    Flags: 00
     Languages_Touch: []
   - Term: rainbow_planet
     TermType: 0
     Description:
     Languages:
-    - 彩虹星球
-    - 彩虹星球
-    - 彩虹星球
-    - 彩虹星球
-    - 彩虹星球
-    Flags: 0000000000
+    - "Rainbow Planet"
+    Flags: 00
     Languages_Touch: []
   - Term: ready
     TermType: 0
     Description:
     Languages:
-    - 准备好！
-    - 准备好！
-    - 准备好！
-    - 准备好！
-    - 准备好！
-    Flags: 0000000000
+    - "Ready!"
+    Flags: 00
     Languages_Touch: []
   - Term: remove_ads
     TermType: 0
     Description:
     Languages:
-    - + 去除广告！
-    - + 去除广告！
-    - + 去除广告！
-    - + 去除广告！
-    - + 去除广告！
-    Flags: 0000000000
+    - "No Ads"
+    Flags: 00
     Languages_Touch: []
   - Term: remove_ads_title
     TermType: 0
     Description:
     Languages:
-    - 免费去除广告 3 天
-    - 免费去除广告 3 天
-    - 免费去除广告 3 天
-    - 免费去除广告 3 天
-    - 免费去除广告 3 天
-    Flags: 0000000000
+    - "3 Days Ad-Free"
+    Flags: 00
     Languages_Touch: []
   - Term: restore_purchases
     TermType: 0
     Description:
     Languages:
-    - 恢复购买
-    - 恢复购买
-    - 恢复购买
-    - 恢复购买
-    - 恢复购买
-    Flags: 0000000000
+    - "Restore Purchases"
+    Flags: 00
     Languages_Touch: []
   - Term: restoring_purchases_loading
     TermType: 0
     Description:
     Languages:
-    - 正在恢复购买...
-    - 正在恢复购买...
-    - 正在恢复购买...
-    - 正在恢复购买...
-    - 正在恢复购买...
-    Flags: 0000000000
+    - "Restoring purchases..."
+    Flags: 00
     Languages_Touch: []
   - Term: retry
     TermType: 0
     Description:
     Languages:
-    - 再试一次？
-    - 再试一次？
-    - 再试一次？
-    - 再试一次？
-    - 再试一次？
-    Flags: 0000000000
+    - "Retry"
+    Flags: 00
     Languages_Touch: []
   - Term: scored_albatros
     TermType: 0
     Description:
     Languages:
-    - 打出信天翁！
-    - 打出信天翁！
-    - 打出信天翁！
-    - 打出信天翁！
-    - 打出信天翁！
-    Flags: 0000000000
+    - "Albatross!"
+    Flags: 00
     Languages_Touch: []
   - Term: scored_birdie
     TermType: 0
     Description:
     Languages:
-    - 打出小鸟球！
-    - 打出小鸟球！
-    - 打出小鸟球！
-    - 打出小鸟球！
-    - 打出小鸟球！
-    Flags: 0000000000
+    - "You scored a Birdie!"
+    Flags: 00
     Languages_Touch: []
   - Term: scored_eagle
     TermType: 0
     Description:
     Languages:
-    - 打出老鹰球！
-    - 打出老鹰球！
-    - 打出老鹰球！
-    - 打出老鹰球！
-    - 打出老鹰球！
-    Flags: 0000000000
+    - "You scored an Eagle!"
+    Flags: 00
     Languages_Touch: []
   - Term: settings
     TermType: 0
     Description:
     Languages:
-    - 设置
-    - 设置
-    - 设置
-    - 设置
-    - 设置
-    Flags: 0000000000
+    - "Settings"
+    Flags: 00
     Languages_Touch: []
   - Term: shop
     TermType: 0
     Description:
     Languages:
-    - 商店
-    - 商店
-    - 商店
-    - 商店
-    - 商店
-    Flags: 0000000000
+    - "Shop"
+    Flags: 00
     Languages_Touch: []
   - Term: shop_loading
     TermType: 0
     Description:
     Languages:
-    - 商店加载中...
-    - 商店加载中...
-    - 商店加载中...
-    - 商店加载中...
-    - 商店加载中...
-    Flags: 0000000000
+    - "Loading shop..."
+    Flags: 00
     Languages_Touch: []
   - Term: sounds_off
     TermType: 0
     Description:
     Languages:
-    - 关闭音效
-    - 关闭音效
-    - 关闭音效
-    - 关闭音效
-    - 关闭音效
-    Flags: 0000000000
+    - "Sound Off"
+    Flags: 00
     Languages_Touch: []
   - Term: sounds_on
     TermType: 0
     Description:
     Languages:
-    - 开启音效
-    - 开启音效
-    - 开启音效
-    - 开启音效
-    - 开启音效
-    Flags: 0000000000
+    - "Sound On"
+    Flags: 00
     Languages_Touch: []
   - Term: speed
     TermType: 0
     Description:
     Languages:
-    - 速度
-    - 速度
-    - 速度
-    - 速度
-    - 速度
-    Flags: 0000000000
+    - "Speed"
+    Flags: 00
     Languages_Touch: []
   - Term: speed_up
     TermType: 0
     Description:
     Languages:
-    - 加速
-    - 加速
-    - 加速
-    - 加速
-    - 加速
-    Flags: 0000000000
+    - "Speed Up"
+    Flags: 00
     Languages_Touch: []
   - Term: speed_upgrade_tooltip
     TermType: 0
     Description:
     Languages:
-    - "速度+ {0}%"
-    - "速度+ {0}%"
-    - "速度+ {0}%"
-    - "速度+ {0}%"
-    - "速度+ {0}%"
-    Flags: 0000000000
+    - "Speed +{0}%"
+    Flags: 00
     Languages_Touch: []
   - Term: spin
     TermType: 0
     Description:
     Languages:
-    - 旋转
-    - 旋转
-    - 旋转
-    - 旋转
-    - 旋转
-    Flags: 0000000000
+    - "Spin"
+    Flags: 00
     Languages_Touch: []
   - Term: spin_again
     TermType: 0
     Description:
     Languages:
-    - 领取并再转一次
-    - 领取并再转一次
-    - 领取并再转一次
-    - 领取并再转一次
-    - 领取并再转一次
-    Flags: 0000000000
+    - "Claim & Spin"
+    Flags: 00
     Languages_Touch: []
   - Term: start
     TermType: 0
     Description:
     Languages:
-    - 开始
-    - 开始
-    - 开始
-    - 开始
-    - 开始
-    Flags: 0000000000
+    - "Start"
+    Flags: 00
     Languages_Touch: []
   - Term: strength
     TermType: 0
     Description:
     Languages:
-    - 力量
-    - 力量
-    - 力量
-    - 力量
-    - 力量
-    Flags: 0000000000
+    - "Power"
+    Flags: 00
     Languages_Touch: []
   - Term: strength_upgrade_tooltip
     TermType: 0
     Description:
     Languages:
-    - "力量+ {0}%"
-    - "力量+ {0}%"
-    - "力量+ {0}%"
-    - "力量+ {0}%"
-    - "力量+ {0}%"
-    Flags: 0000000000
+    - "Power +{0}%"
+    Flags: 00
     Languages_Touch: []
   - Term: subscription_terms
     TermType: 0
     Description:
     Languages:
-    - 订阅条款
-    - 订阅条款
-    - 订阅条款
-    - 订阅条款
-    - 订阅条款
-    Flags: 0000000000
+    - "Subscription Terms"
+    Flags: 00
     Languages_Touch: []
   - Term: sweet
     TermType: 0
     Description:
     Languages:
-    - 漂亮！
-    - 漂亮！
-    - 漂亮！
-    - 漂亮！
-    - 漂亮！
-    Flags: 0000000000
+    - "Sweet!"
+    Flags: 00
     Languages_Touch: []
   - Term: thanks
     TermType: 0
     Description:
     Languages:
-    - 好的，谢谢！
-    - 好的，谢谢！
-    - 好的，谢谢！
-    - 好的，谢谢！
-    - 好的，谢谢！
-    Flags: 0000000000
+    - "Thanks!"
+    Flags: 00
     Languages_Touch: []
   - Term: theme
     TermType: 0
     Description:
     Languages:
-    - 主题
-    - 主题
-    - 主题
-    - 主题
-    - 主题
-    Flags: 0000000000
+    - "Theme"
+    Flags: 00
     Languages_Touch: []
   - Term: travelling_loading
     TermType: 0
     Description:
     Languages:
-    - 正在前往
-    - 正在前往
-    - 正在前往
-    - 正在前往
-    - 正在前往
-    Flags: 0000000000
+    - "Traveling to"
+    Flags: 00
     Languages_Touch: []
   - Term: triple
     TermType: 0
     Description:
     Languages:
-    - 三倍
-    - 三倍
-    - 三倍
-    - 三倍
-    - 三倍
-    Flags: 0000000000
+    - "Triple"
+    Flags: 00
     Languages_Touch: []
   - Term: unlimited_golden_ball_title
     TermType: 0
     Description:
     Languages:
-    - 免费试用无限金球 3 天！
-    - 免费试用无限金球 3 天！
-    - 免费试用无限金球 3 天！
-    - 免费试用无限金球 3 天！
-    - 免费试用无限金球 3 天！
-    Flags: 0000000000
+    - "3 Days of Golden Balls"
+    Flags: 00
     Languages_Touch: []
   - Term: unlock_all_vip_content
     TermType: 0
     Description:
     Languages:
-    - + 解锁全部 VIP 内容
-    - + 解锁全部 VIP 内容
-    - + 解锁全部 VIP 内容
-    - + 解锁全部 VIP 内容
-    - + 解锁全部 VIP 内容
-    Flags: 0000000000
+    - "Unlock All VIP Perks"
+    Flags: 00
     Languages_Touch: []
   - Term: unlock_forever
     TermType: 0
     Description:
     Languages:
-    - 永久解锁
-    - 永久解锁
-    - 永久解锁
-    - 永久解锁
-    - 永久解锁
-    Flags: 0000000000
+    - "Unlock Forever"
+    Flags: 00
     Languages_Touch: []
   - Term: unlock_premium
     TermType: 0
     Description:
     Languages:
-    - 解锁高级版
-    - 解锁高级版
-    - 解锁高级版
-    - 解锁高级版
-    - 解锁高级版
-    Flags: 0000000000
+    - "Unlock Premium"
+    Flags: 00
     Languages_Touch: []
   - Term: vibrations_off
     TermType: 0
     Description:
     Languages:
-    - 关闭震动
-    - 关闭震动
-    - 关闭震动
-    - 关闭震动
-    - 关闭震动
-    Flags: 0000000000
+    - "Vibration Off"
+    Flags: 00
     Languages_Touch: []
   - Term: vibrations_on
     TermType: 0
     Description:
     Languages:
-    - 开启震动
-    - 开启震动
-    - 开启震动
-    - 开启震动
-    - 开启震动
-    Flags: 0000000000
+    - "Vibration On"
+    Flags: 00
     Languages_Touch: []
   - Term: vip_advantages_title
     TermType: 0
     Description:
     Languages:
-    - 畅享专属 VIP 特权！
-    - 畅享专属 VIP 特权！
-    - 畅享专属 VIP 特权！
-    - 畅享专属 VIP 特权！
-    - 畅享专属 VIP 特权！
-    Flags: 0000000000
+    - "VIP Perks"
+    Flags: 00
     Languages_Touch: []
   - Term: vip_character_title
     TermType: 0
     Description:
     Languages:
-    - 免费解锁 5 位 VIP 角色 3 天！
-    - 免费解锁 5 位 VIP 角色 3 天！
-    - 免费解锁 5 位 VIP 角色 3 天！
-    - 免费解锁 5 位 VIP 角色 3 天！
-    - 免费解锁 5 位 VIP 角色 3 天！
-    Flags: 0000000000
+    - "Try 5 VIP Golfers for 3 Days"
+    Flags: 00
     Languages_Touch: []
   - Term: vip_daily_reward
     TermType: 0
     Description:
     Languages:
-    - VIP 每日奖励！
-    - VIP 每日奖励！
-    - VIP 每日奖励！
-    - VIP 每日奖励！
-    - VIP 每日奖励！
-    Flags: 0000000000
+    - "VIP Reward"
+    Flags: 00
     Languages_Touch: []
   - Term: vip_golden_ball
     TermType: 0
     Description:
     Languages:
-    - VIP 金球
-    - VIP 金球
-    - VIP 金球
-    - VIP 金球
-    - VIP 金球
-    Flags: 0000000000
+    - "VIP Golden Ball"
+    Flags: 00
     Languages_Touch: []
   - Term: vip_terms
     TermType: 0
     Description:
     Languages:
-    - "VIP 订阅为每周订阅，含 3 天免费试用；试用结束后将按 {[WEEKLY_PRICE]} 收费。订阅后可解锁：5 位专属球手、永久金球（金币收益 x3）以及无广告。订阅自动续订，除非在周期结束前 24 小时关闭。购买确认后将从 iTunes 账户扣款。续订将在当前周期结束前 24 小时内扣款。可在账户设置中管理订阅并关闭自动续订。若购买订阅，免费试用剩余时间将被作废。更多信息请查看下方链接："
-    - "VIP 订阅为每周订阅，含 3 天免费试用；试用结束后将按 {[WEEKLY_PRICE]} 收费。订阅后可解锁：5 位专属球手、永久金球（金币收益 x3）以及无广告。订阅自动续订，除非在周期结束前 24 小时关闭。购买确认后将从 iTunes 账户扣款。续订将在当前周期结束前 24 小时内扣款。可在账户设置中管理订阅并关闭自动续订。若购买订阅，免费试用剩余时间将被作废。更多信息请查看下方链接："
-    - "VIP 订阅为每周订阅，含 3 天免费试用；试用结束后将按 {[WEEKLY_PRICE]} 收费。订阅后可解锁：5 位专属球手、永久金球（金币收益 x3）以及无广告。订阅自动续订，除非在周期结束前 24 小时关闭。购买确认后将从 iTunes 账户扣款。续订将在当前周期结束前 24 小时内扣款。可在账户设置中管理订阅并关闭自动续订。若购买订阅，免费试用剩余时间将被作废。更多信息请查看下方链接："
-    - "VIP 订阅为每周订阅，含 3 天免费试用；试用结束后将按 {[WEEKLY_PRICE]} 收费。订阅后可解锁：5 位专属球手、永久金球（金币收益 x3）以及无广告。订阅自动续订，除非在周期结束前 24 小时关闭。购买确认后将从 iTunes 账户扣款。续订将在当前周期结束前 24 小时内扣款。可在账户设置中管理订阅并关闭自动续订。若购买订阅，免费试用剩余时间将被作废。更多信息请查看下方链接："
-    - "VIP 订阅为每周订阅，含 3 天免费试用；试用结束后将按 {[WEEKLY_PRICE]} 收费。订阅后可解锁：5 位专属球手、永久金球（金币收益 x3）以及无广告。订阅自动续订，除非在周期结束前 24 小时关闭。购买确认后将从 iTunes 账户扣款。续订将在当前周期结束前 24 小时内扣款。可在账户设置中管理订阅并关闭自动续订。若购买订阅，免费试用剩余时间将被作废。更多信息请查看下方链接："
-    Flags: 0000000000
+    - "VIP subscription offers a weekly subscription, you will have a 3-days FREE trial period, after this period you will be charged {[WEEKLY_PRICE]}. After buying the subscription, you will unlock the following features: 5 exclusive golfers, permanent golden ball multiplying your gold earning by 3 and NO ADS. This is an Auto-renewable subscription. The subscription is renewed unless you turn it off 24 hours before the period ends. Your account will be charged for renewal as well. Payment will be charged to iTunes Account at confirmation of purchase. Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal. Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase. Any unused portion of a free trial period, if offered, will be forfeited when the user purchases a subscription to that publication, where applicable. For more information, check the links below:"
+    Flags: 00
     Languages_Touch: []
   - Term: want_to_go_tooltip
     TermType: 0
     Description:
     Languages:
-    - 想前往
-    - 想前往
-    - 想前往
-    - 想前往
-    - 想前往
-    Flags: 0000000000
+    - "Travel to"
+    Flags: 00
     Languages_Touch: []
   - Term: weekly_sub_description
     TermType: 0
     Description:
     Languages:
-    - "免费试用 3 天，之后每周 {[WEEKLY_PRICE]}"
-    - "免费试用 3 天，之后每周 {[WEEKLY_PRICE]}"
-    - "免费试用 3 天，之后每周 {[WEEKLY_PRICE]}"
-    - "免费试用 3 天，之后每周 {[WEEKLY_PRICE]}"
-    - "免费试用 3 天，之后每周 {[WEEKLY_PRICE]}"
-    Flags: 0000000000
+    - "3 days free, then {[WEEKLY_PRICE]}/week"
+    Flags: 00
     Languages_Touch: []
   - Term: welcome_title
     TermType: 0
     Description:
     Languages:
-    - 欢迎来到 Golf Orbit！
-    - 欢迎来到 Golf Orbit！
-    - 欢迎来到 Golf Orbit！
-    - 欢迎来到 Golf Orbit！
-    - 欢迎来到 Golf Orbit！
-    Flags: 0000000000
+    - "Welcome to Golf Orbit!"
+    Flags: 00
     Languages_Touch: []
   - Term: wheel_popup_title
     TermType: 0
     Description:
     Languages:
-    - 幸运转盘
-    - 幸运转盘
-    - 幸运转盘
-    - 幸运转盘
-    - 幸运转盘
-    Flags: 0000000000
+    - "Lucky Wheel"
+    Flags: 00
     Languages_Touch: []
   - Term: world
     TermType: 0
     Description:
     Languages:
-    - 世界
-    - 世界
-    - 世界
-    - 世界
-    - 世界
-    Flags: 0000000000
+    - "Worlds"
+    Flags: 00
     Languages_Touch: []
   - Term: would_you_like
     TermType: 0
     Description:
     Languages:
-    - 愿意给 Golf Orbit 评分吗？
-    - 愿意给 Golf Orbit 评分吗？
-    - 愿意给 Golf Orbit 评分吗？
-    - 愿意给 Golf Orbit 评分吗？
-    - 愿意给 Golf Orbit 评分吗？
-    Flags: 0000000000
+    - "Rate Golf Orbit?"
+    Flags: 00
     Languages_Touch: []
   - Term: yearly
     TermType: 0
     Description:
     Languages:
-    - 每年
-    - 每年
-    - 每年
-    - 每年
-    - 每年
-    Flags: 0000000000
+    - "Yearly"
+    Flags: 00
     Languages_Touch: []
   - Term: yes
     TermType: 0
     Description:
     Languages:
-    - 是！
-    - 是！
-    - 是！
-    - 是！
-    - 是！
-    Flags: 0000000000
+    - "Yes"
+    Flags: 00
     Languages_Touch: []
   - Term: you_can_still_choose_golfer
     TermType: 0
     Description:
     Languages:
-    - 之后可随时在俱乐部选择这位球手！
-    - 之后可随时在俱乐部选择这位球手！
-    - 之后可随时在俱乐部选择这位球手！
-    - 之后可随时在俱乐部选择这位球手！
-    - 之后可随时在俱乐部选择这位球手！
-    Flags: 0000000000
+    - "Switch golfers anytime in the Club."
+    Flags: 00
     Languages_Touch: []
   - Term: you_can_still_go
     TermType: 0
     Description:
     Languages:
-    - 之后可随时在俱乐部前往熔岩星球！
-    - 之后可随时在俱乐部前往熔岩星球！
-    - 之后可随时在俱乐部前往熔岩星球！
-    - 之后可随时在俱乐部前往熔岩星球！
-    - 之后可随时在俱乐部前往熔岩星球！
-    Flags: 0000000000
+    - "Visit Lava Planet later from the Club."
+    Flags: 00
     Languages_Touch: []
   - Term: 'Vous trouverez plus d''informations ici:'
     TermType: 0
-    Description: "Abbiamo aggiornato la nostra policy sulla privacy e le nostre condizioni, in conformità con il Regolamento generale sulla protezione dei dati (GDPR).\n Per maggiori informazioni, consulta questa pagina:"
+    Description:
     Languages:
-    - 更多信息请见：
-    - 更多信息请见：
-    - 更多信息请见：
-    - 更多信息请见：
-    - 更多信息请见：
-    Flags: 0000000000
+    - "More information"
+    Flags: 00
     Languages_Touch: []
   - Term: 'Here is what I earned :'
     TermType: 0
     Description:
     Languages:
-    - 这是我赚到的：
-    - 这是我赚到的：
-    - 这是我赚到的：
-    - 这是我赚到的：
-    - 这是我赚到的：
-    Flags: 0000000000
+    - "Coins earned"
+    Flags: 00
+    Languages_Touch: []
+  - Term: quit_game
+    TermType: 0
+    Description:
+    Languages:
+    - "Quit Game?"
+    Flags: 00
+    Languages_Touch: []
+  - Term: privacy_policy_and_terms
+    TermType: 0
+    Description:
+    Languages:
+    - "Privacy & Terms"
+    Flags: 00
     Languages_Touch: []
   CaseInsensitiveTerms: 0
   OnMissingTranslation: 1

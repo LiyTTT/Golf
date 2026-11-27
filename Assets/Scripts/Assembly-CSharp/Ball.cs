@@ -66,7 +66,7 @@ public class Ball : MonoBehaviour
 	private float m_minHeightForSizeUpdate;
 
 	[SerializeField]
-	[Tooltip("恢复竖屏飞行时的球体放大及最小可见尺寸。")]
+	[Tooltip("Restore portrait ball scaling and minimum on-screen size in flight.")]
 	private bool m_compensatePortraitFlightBallSize;
 
 	private float m_touchGreenTime;

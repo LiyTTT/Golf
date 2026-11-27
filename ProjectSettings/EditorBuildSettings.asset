@@ -6,9 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/LBT-AdFrameWork/Scenes/AdviseScene.unity
-    guid: 626dfcff7972ce54a9c5693d7427a5cd
-  - enabled: 1
     path: Assets/GameAssets/Scenes/InitScene.unity
     guid: e6b101a306ea55044863e0f380189250
   - enabled: 1

@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Globalization;
-using System.Linq;
 using AdsManagement;
 using Game.Scene;
 using Game.Types;
@@ -225,7 +224,7 @@ namespace Game
 
 		public static bool playerLostVIP { get; private set; }
 
-		/// <summary>激励视频免费试用角色时，记录试用前的球手。</summary>
+		/// <summary>Remember the selected golfer before starting an ad-supported trial.</summary>
 		public static int characterIdBeforePremiumTry { get; private set; }
 
 		public static bool wasPremiumBeforeCharacterTry { get; private set; }
@@ -293,7 +292,7 @@ namespace Game
 		{
 			get
 			{
-				// Unity Editor 或广告参数平台为 Editor：直接可播并发奖
+				// Simulate ad availability and rewards in Editor mode.
 				if (AdsManager.ShouldSimulateRewardedReward())
 				{
 					return true;
@@ -310,7 +309,7 @@ namespace Game
 			}
 		}
 
-		public static CultureInfo currentCulture { get; private set; }
+		public static CultureInfo currentCulture { get; } = CultureInfo.GetCultureInfo("en-US");
 
 		public static Language language
 		{
@@ -386,19 +385,19 @@ namespace Game
 			UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
 			SceneManager.sceneLoaded += OnSceneLoaded;
 			ASceneManager.onSceneReady += OnSceneReady;
-			ChineseFontBootstrap.EnsureHooked();
 			LoadingScreen.Show();
 			LoadingScreen.ShowSplashScreen();
 			LoadingScreen.HideSplashScreen();
-			CheckCulture();
 			LocalizationManager.ParamManagers.Add(new GlobalParams());
 			if (config.application.enableRemoteSettings && Application.isEditor)
 			{
 				singleton.m_gameConfig = UnityEngine.Object.Instantiate(config);
 			}
 			config.Inititialize();
-			GPGAdsDelegate userDelegate = new GPGAdsDelegate();
-			m_gpcManager.Init(userDelegate);
+			if (Application.platform != RuntimePlatform.Android || !AdsManager.ShouldSimulateRewardedReward())
+			{
+				m_gpcManager.Init(new GPGAdsDelegate());
+			}
 		}
 
 		public static IEnumerator ContinueLoading()
@@ -426,10 +425,10 @@ namespace Game
 			}
 			if (isAnalyticsEnabled)
 			{
+				BaseTenjin instance = Tenjin.getInstance("Q2VWXVRY1DWGVPZGTJENMPVHXEJAFQRX");
+				instance.Connect();
+				instance.OptIn();
 			}
-			BaseTenjin instance = Tenjin.getInstance("Q2VWXVRY1DWGVPZGTJENMPVHXEJAFQRX");
-			instance.Connect();
-			instance.OptIn();
 			datas.sessionCount++;
 			datas.LoadSettings();
 			Application.targetFrameRate = config.application.targetFrameRate;
@@ -446,7 +445,7 @@ namespace Game
 
 		private void OnApplicationPause(bool pause)
 		{
-			if (!pause && Application.isPlaying)
+			if (!pause && Application.isPlaying && isAnalyticsEnabled)
 			{
 				BaseTenjin instance = Tenjin.getInstance("Q2VWXVRY1DWGVPZGTJENMPVHXEJAFQRX");
 				instance.Connect();
@@ -494,7 +493,6 @@ namespace Game
 
 		private void OnSceneReady()
 		{
-			ChineseFontBootstrap.ApplyToAllTexts();
 			LoadingScreen.Hide();
 		}
 
@@ -530,17 +528,6 @@ namespace Game
 					break;
 				}
 				yield return new WaitForSeconds(10f);
-			}
-		}
-
-		private static void CheckCulture()
-		{
-			SystemLanguage language = Application.systemLanguage;
-			CultureInfo[] cultures = CultureInfo.GetCultures(CultureTypes.SpecificCultures);
-			currentCulture = cultures.FirstOrDefault((CultureInfo x) => x.EnglishName.Contains(Enum.GetName(language.GetType(), language)));
-			if (currentCulture == null)
-			{
-				currentCulture = cultures.FirstOrDefault((CultureInfo x) => x.EnglishName.Contains("English"));
 			}
 		}
 
@@ -635,7 +622,7 @@ namespace Game
 		}
 
 		/// <summary>
-		/// 试用结束后恢复为试用前的球手。
+		/// Restore the selected golfer after the trial.
 		/// </summary>
 		public static bool EndCharacterFreeTry(bool force = false)
 		{
@@ -647,7 +634,7 @@ namespace Game
 			{
 				return false;
 			}
-			// VIP 永久高级角色不因试用结束而清掉
+			// Keep permanently unlocked VIP golfers after the trial.
 			if (datas.vip && datas.isSelectedCharacterPremium && freeTryTargetIsPremium && !hasPremiumCharacterTry)
 			{
 				return false;
@@ -739,7 +726,7 @@ namespace Game
 		}
 
 		/// <summary>
-		/// 激励视频替代订阅内购：解锁 VIP（金球、去广告、VIP 角色等）。
+		/// Unlock VIP benefits through a rewarded ad, including the Golden Ball, ad removal, and VIP golfers.
 		/// </summary>
 		public static void GrantVipFromRewarded()
 		{

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 using WeChatWASM;
 #endif
 
-#if UNITY_WEBGL && WEB_TT
+#if UNITY_WEBGL && WEB_TT || WEB_TIKTOK
 using TTSDK.UNBridgeLib.LitJson;
 using TTSDK;
 #endif
@@ -26,6 +26,7 @@ public class SidebarWnd : MonoBehaviour {
 	public static event Action OnSidebarReward;
 
 	private bool sideIn = false;
+	private string entranceMissionRewardString = "entranceMissionReward";
 	private static SidebarWnd instance;
 	public static SidebarWnd Instance {
 		get {
@@ -54,7 +55,11 @@ public class SidebarWnd : MonoBehaviour {
 
 
 	void Start() {
+# if UNITY_WEBGL && WEB_TT
 		confirmBtnText.text = "进入侧边栏";
+# elif UNITY_WEBGL && WEB_WEB_TIKTOK
+		confirmBtnText.text = "Entrance Bar";
+#endif
 		confirmBtn.onClick.AddListener(ComfireBtn);
 		closeBtn.onClick.AddListener(() => {
 			gameObject.SetActive(false);
@@ -80,6 +85,15 @@ public class SidebarWnd : MonoBehaviour {
 	}
 
 	public void NavigateToScene() {
+# if UNITY_WEBGL && WEB_TIKTOK
+		TT.StartEntranceMission(new TTStartEntranceMissionParam
+            {
+                success = r => PlayerPrefs.SetInt(entranceMissionRewardString, 1),
+                fail = err => Debug.Log($"  ← StartEntranceMission fail: {err?.ErrMsg}"),
+                complete = r => Debug.Log("  ← StartEntranceMission complete"),
+            });
+			RequestPromotionActivity();
+# endif
 #if UNITY_WEBGL && WEB_TT
 		JsonData data = new JsonData();
 		data["scene"] = "sidebar";
@@ -121,6 +135,24 @@ public class SidebarWnd : MonoBehaviour {
 
 
 	public void RequestPromotionActivity() {
+# if UNITY_WEBGL && WEB_TIKTOK
+		if (PlayerPrefs.GetInt(entranceMissionRewardString) > 0)
+        {
+            confirmBtnText.text = "Claim";
+			sideIn = true;
+			TT.GetEntranceMissionReward(new TTGetEntranceMissionRewardParam
+				{
+					success = r => Debug.Log($"  ← GetEntranceMissionReward canReceiveReward={r?.canReceiveReward}"),
+					fail = err => Debug.Log($"  ← GetEntranceMissionReward fail: {err?.ErrMsg}"),
+					complete = r => Debug.Log("  ← GetEntranceMissionReward complete"),
+				});
+        }
+		else
+        {
+            confirmBtnText.text = "Entrance Bar";
+        }
+		
+# endif
 #if UNITY_WEBGL && WEB_TT
 		JsonData data = new JsonData();
 		data["scene"] = "sidebar";

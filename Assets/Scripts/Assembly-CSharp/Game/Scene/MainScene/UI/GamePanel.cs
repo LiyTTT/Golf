@@ -202,7 +202,7 @@ namespace Game.Scene.MainScene.UI
 			bool canRetry = ApplicationManager.canWatchRewardedVideo;
 			if (m_portraitRetryOverlay != null)
 			{
-				m_portraitRetryMessage.text = canRetry ? "观看视频，回到果岭起点再推一杆。" : "本次推杆结束，可以继续结算。";
+				m_portraitRetryMessage.text = canRetry ? "Watch an ad to putt again from the start." : "Putting complete. View your results.";
 				m_portraitRetryOverlay.SetActive(true);
 			}
 			m_giveUpButton.gameObject.SetActive(true);

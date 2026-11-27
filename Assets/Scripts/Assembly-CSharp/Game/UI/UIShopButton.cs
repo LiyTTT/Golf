@@ -92,7 +92,7 @@ namespace Game.UI
 		{
 			RefreshUpgradeState();
 			m_button.onClick += OnClick;
-			// 再刷一次：避免 PushButton.OnEnable 时序把遮罩关掉，或 datas 稍晚才就绪
+			// Refresh again after PushButton.OnEnable and after data is ready.
 			StartCoroutine(RefreshUpgradeStateNextFrame());
 		}
 
@@ -107,7 +107,7 @@ namespace Game.UI
 			RefreshUpgradeState();
 		}
 
-		/// <summary>根据当前金币/价格刷新可点状态与遮罩。</summary>
+		/// <summary>Refresh button interaction and overlay based on the price and coin balance.</summary>
 		public void RefreshUpgradeState()
 		{
 			if (m_upgradeType != UpgradeType.GoldenBall)
@@ -216,7 +216,7 @@ namespace Game.UI
 		{
 			if (IsAttributeUpgrade())
 			{
-				// 金币不足：仍可点击，走激励视频升级；只显示半透明遮罩
+				// Keep the upgrade tappable for rewarded ads when coins are low.
 				m_button.isInteractable = true;
 				m_button.SetDisableOverlay(true);
 			}
@@ -331,13 +331,13 @@ namespace Game.UI
 			switch (m_upgradeType)
 			{
 				case UpgradeType.Strength:
-					return "力量";
+					return "Power";
 				case UpgradeType.Speed:
-					return "速度";
+					return "Speed";
 				case UpgradeType.Bounce:
-					return "弹跳";
+					return "Bounce";
 				default:
-					return "属性";
+					return "Stat";
 			}
 		}
 
@@ -349,7 +349,7 @@ namespace Game.UI
 			}
 			if (!ApplicationManager.canWatchRewardedVideo)
 			{
-				Toast.ShowToast("当前无法播放激励视频", ToastLength.LENGTH_SHORT);
+				Toast.ShowToast("Ad unavailable. Try again.", ToastLength.LENGTH_SHORT);
 				return;
 			}
 			MainSceneManager sceneManager = ApplicationManager.currentSceneManager as MainSceneManager;
@@ -374,7 +374,7 @@ namespace Game.UI
 				case RewardedVideoEvent.Rewarded:
 					m_watchingRewarded = false;
 					ApplyFreeUpgrade();
-					Toast.ShowToast("激励视频升级" + GetUpgradeAttributeName(), ToastLength.LENGTH_SHORT);
+					Toast.ShowToast("Upgrade: " + GetUpgradeAttributeName(), ToastLength.LENGTH_SHORT);
 					break;
 			}
 		}

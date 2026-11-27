@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Game.Scene.MainScene.UI
 {
 	/// <summary>
-	/// MainScene 激励领取弹窗：按类型切换 jinbi/zuanshi，freeGet 播激励视频后发奖。
+	/// Reward popup for coins or gems. freeGet grants the reward after the ad.
 	/// </summary>
 	public class PopWin : MonoBehaviour
 	{

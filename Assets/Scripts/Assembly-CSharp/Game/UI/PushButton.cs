@@ -46,7 +46,7 @@ namespace Game.UI
 
 		private Sequence m_bounceSequence;
 
-		/// <summary>业务强制显示禁用遮罩（可点击但仍显示遮罩，如金币不足）。</summary>
+		/// <summary>Show the disabled overlay on a tappable button, such as when coins are low.</summary>
 		private bool m_disableOverlayForced;
 
 		[DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -161,7 +161,7 @@ namespace Game.UI
 		protected override void OnEnable()
 		{
 			OnInteractableChange(base.interactable);
-			// OnInteractableChange 在 interactable=true 时会隐藏遮罩；若业务已要求显示，需再盖回去
+			// Restore the overlay when a caller has requested it after OnInteractableChange hides it.
 			if (m_disableOverlayForced)
 			{
 				ApplyDisableOverlayVisible(true);
@@ -249,7 +249,7 @@ namespace Game.UI
 		}
 
 		/// <summary>
-		/// 显示/隐藏禁用遮罩，不改变 interactable（用于金币不足仍可点击播激励）。
+		/// Toggle the disabled overlay while preserving interaction.
 		/// </summary>
 		public void SetDisableOverlay(bool show)
 		{

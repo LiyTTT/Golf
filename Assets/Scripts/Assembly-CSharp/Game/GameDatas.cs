@@ -26,7 +26,7 @@ namespace Game
 
 			public float musicVolume = 1f;
 
-			public Language language = Language.Chinese;
+			public Language language = Language.English;
 
 			public static PlayerPrefDatas LoadDatas()
 			{
@@ -44,19 +44,6 @@ namespace Game
 				{
 					playerPrefDatas.sfxVolume = PlayerPrefs.GetFloat("35ljnmh3546754jkbj078jh");
 				}
-				if (PlayerPrefs.HasKey("lhzgr8762lkhgL254386hkkdf"))
-				{
-					playerPrefDatas.language = (Language)PlayerPrefs.GetInt("lhzgr8762lkhgL254386hkkdf");
-				}
-				else
-				{
-					Language parsed;
-					if (!Enum.TryParse(LocalizationManager.CurrentLanguage, out parsed))
-					{
-						parsed = Language.Chinese;
-					}
-					playerPrefDatas.language = parsed;
-				}
 				return playerPrefDatas;
 			}
 
@@ -65,7 +52,7 @@ namespace Game
 				PlayerPrefs.SetInt("muM46mbgv4674mblh353", soundActive ? 1 : 0);
 				PlayerPrefs.SetFloat("387649jvukg3563jv2gvhjkh", musicVolume);
 				PlayerPrefs.SetFloat("35ljnmh3546754jkbj078jh", sfxVolume);
-				PlayerPrefs.SetInt("lhzgr8762lkhgL254386hkkdf", (int)language);
+				PlayerPrefs.SetInt("lhzgr8762lkhgL254386hkkdf", (int)Language.English);
 			}
 		}
 
@@ -197,21 +184,39 @@ namespace Game
 			public static SavedDatas LoadDatas()
 			{
 				SavedDatas savedDatas = new SavedDatas();
-				if (File.Exists(path))
+				string currentPath = path;
+				string savePath = currentPath;
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+				if (!File.Exists(currentPath))
 				{
-					BinaryFormatter binaryFormatter = new BinaryFormatter();
-					FileStream fileStream = File.Open(path, FileMode.Open);
+					// Windows local storage uses the product name as the directory name.
+					const string previousProductName = "\u53D1\u6CC4\u89E3\u538B\u5927\u4F5C\u6218";
+					string companyPath = Path.GetDirectoryName(Application.persistentDataPath);
+					if (!string.IsNullOrEmpty(companyPath))
+					{
+						savePath = Path.Combine(companyPath, previousProductName, "product.sav");
+					}
+				}
+#endif
+				if (File.Exists(savePath))
+				{
 					try
 					{
-						savedDatas = (SavedDatas)binaryFormatter.Deserialize(fileStream);
-						fileStream.Close();
-						savedDatas.UpdateSaveDatas();
-						SaveDatas(savedDatas);
+						SavedDatas loadedData;
+						using (FileStream fileStream = File.OpenRead(savePath))
+						{
+							loadedData = (SavedDatas)new BinaryFormatter().Deserialize(fileStream);
+						}
+						loadedData.UpdateSaveDatas();
+						SaveDatas(loadedData);
+						savedDatas = loadedData;
 					}
 					catch
 					{
-						File.Delete(path);
-						fileStream.Close();
+						if (savePath == currentPath)
+						{
+							File.Delete(currentPath);
+						}
 					}
 				}
 				return savedDatas;
@@ -263,7 +268,7 @@ namespace Game
 			public static void LoadCloudDatas(Action<SavedDatas> callback)
 			{
 #if UNITY_EDITOR || WEB_TT || WEB_WEIXIN
-				// Editor / 抖音 / 微信：登录服务器后拉取云存档
+				// Load the cloud save after login in Editor, Douyin, or WeChat.
 				Game.Net.MiniGameAccountService.Instance.LoginAndFetchSave(delegate(SavedDatas cloud)
 				{
 					if (callback != null)
@@ -526,15 +531,8 @@ namespace Game
 			set
 			{
 				dirty = true;
-				m_playerPrefDatas.language = value;
-				if (LocalizationManager.HasLanguage(value.ToString()))
-				{
-					LocalizationManager.CurrentLanguage = value.ToString();
-				}
-				else
-				{
-					UnityEngine.Debug.LogError("GameDatas - I2 Language does Not Exist");
-				}
+				m_playerPrefDatas.language = Language.English;
+				LocalizationManager.CurrentLanguage = nameof(Language.English);
 			}
 		}
 
@@ -846,7 +844,7 @@ namespace Game
 			{
 				return -1;
 			}
-			// 按球手列表顺序解锁，与俱乐部显示的距离条件一致
+			// Unlock golfers in list order to match the Clubhouse milestones.
 			for (int i = 0; i < ApplicationManager.assets.golfers.Length; i++)
 			{
 				if (!m_savedDatas.unlockedCharacters.Contains(i))
@@ -980,7 +978,7 @@ namespace Game
 			isSoundActive = isSoundActive;
 			musicVolume = musicVolume;
 			sfxVolume = sfxVolume;
-			language = Language.Chinese;
+			language = Language.English;
 			dirty = false;
 		}
 
@@ -995,14 +993,14 @@ namespace Game
 		{
 			if (savedDatas != null)
 			{
-				// 服务器有档：覆盖本地并落盘
+				// Persist the server save locally.
 				m_savedDatas = savedDatas;
 				SavedDatas.SaveDatas(m_savedDatas);
-				UnityEngine.Debug.Log("[GameDatas] 已应用服务器存档");
+				UnityEngine.Debug.Log("[GameDatas] Applied the server save.");
 			}
 			else
 			{
-				// 无云档：读本地；若已登录则把本地档上传作为首存
+				// Load the local save when there is no cloud save and upload it after login.
 				m_savedDatas = SavedDatas.LoadDatas();
 #if UNITY_EDITOR || WEB_TT || WEB_WEIXIN
 				if (Game.Net.MiniGameAccountService.IsLoggedIn)
@@ -1029,7 +1027,7 @@ namespace Game
 			}
 		}
 
-		/// <summary>强制本地+云端立即保存（忽略 dirty）。</summary>
+		/// <summary>Save to local and cloud storage immediately, even if there are no pending changes.</summary>
 		public void ForceSaveDatas()
 		{
 			dirty = true;

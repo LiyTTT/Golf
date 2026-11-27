@@ -147,7 +147,7 @@ namespace Game.Scene.MainScene.UI
 			{
 				m_jackpotButton.isInteractable = false;
 				m_portraitCloseButton.isInteractable = true;
-				m_portraitGainLabel.text = "本局金币";
+				m_portraitGainLabel.text = "Coins Earned";
 			}
 			for (int i = 0; i < m_leftLightsAnim.Length; i++)
 			{
@@ -289,7 +289,7 @@ namespace Game.Scene.MainScene.UI
 			if (m_portraitReelWindow != null)
 			{
 				m_portraitCloseButton.isInteractable = true;
-				m_portraitGainLabel.text = "大奖金币";
+				m_portraitGainLabel.text = "Jackpot Coins";
 			}
 			m_endJackpotImage.gameObject.SetActive(true);
 			m_endJackpotImage.DOFade(0f, 0.5f).SetEase(Ease.OutCubic);

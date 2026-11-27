@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Game.Scene;
 using Game.UI;
+using LBT.AdFrame;
 using UnityEngine;
 
 namespace Game.InitScene
@@ -20,6 +21,8 @@ namespace Game.InitScene
 		protected override void Awake()
 		{
 			base.Awake();
+			// The account service may need the platform SDK before the game data loads.
+			_ = AdMgr.Instance;
 			GameDatas.onLoadComplete += OnGameDatasLoaded;
 			GreenPandaRemoteData gdgRemoteDatas = m_gdgRemoteDatas;
 			gdgRemoteDatas.onDataLoaded = (Action)Delegate.Combine(gdgRemoteDatas.onDataLoaded, new Action(OnGPGDatasLoaded));
@@ -27,6 +30,7 @@ namespace Game.InitScene
 
 		private void OnDestroy()
 		{
+			GameDatas.onLoadComplete -= OnGameDatasLoaded;
 			if (m_gdgRemoteDatas == null)
 			{
 				return;

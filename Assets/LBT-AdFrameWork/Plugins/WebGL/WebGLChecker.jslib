@@ -4,7 +4,6 @@ mergeInto(LibraryManager.library, {
     },
     GetPlatformString: function() {
         var ua = navigator.userAgent || "";
-        // Default browser; override only for known mini-game hosts
         var platform = "browser";
 
         if (ua.indexOf("MiniGame") > -1 && ua.indexOf("MicroMessenger") > -1) {
@@ -21,9 +20,11 @@ mergeInto(LibraryManager.library, {
         }
         else if (ua.indexOf("MiniGame") > -1) {
             platform = "minigame";
+        }else{
+            platform = ua;
         }
-
-        console.log("Detected platform: " + platform + ", ua: " + ua);
+       
+        console.log("Detected platform: " + ua);
 
         var buffer = _malloc(platform.length + 1);
         writeStringToMemory(platform, buffer);

@@ -116,7 +116,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnBuyIAP(GameAssets.IAPAsset.Id IAPProductId)
 		{
-			// 不再打开内购，改为 HUD + 激励视频发放对应商品
+			// Grant the item through the rewarded HUD.
 			int diamondsBefore = ApplicationManager.datas.diamonds;
 			UIManager.sceneManager.ShowRewardedClaim(
 				GetIapTitle(IAPProductId),
@@ -135,7 +135,7 @@ namespace Game.Scene.MainScene.UI
 					UIManager.sceneManager.UpdateBall();
 					UIManager.sceneManager.UpdateGolfer();
 				},
-				"奖励已发放");
+				"Reward claimed.");
 		}
 
 		private static string GetIapTitle(GameAssets.IAPAsset.Id productId)
@@ -145,9 +145,9 @@ namespace Game.Scene.MainScene.UI
 			case GameAssets.IAPAsset.Id.WeeklyVIP:
 			case GameAssets.IAPAsset.Id.MonthlyVIP:
 			case GameAssets.IAPAsset.Id.yearlyVIP:
-				return "免费试用 VIP";
+				return "Try VIP";
 			default:
-				return "获取钻石";
+				return "Get Gems";
 			}
 		}
 
@@ -156,19 +156,19 @@ namespace Game.Scene.MainScene.UI
 			switch (productId)
 			{
 			case GameAssets.IAPAsset.Id.HandfullOfGems:
-				return "观看激励视频获取 " + ApplicationManager.config.game.iap.handfullOfGemsAmount + " 钻石";
+				return $"Watch an ad to get {ApplicationManager.config.game.iap.handfullOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.";
 			case GameAssets.IAPAsset.Id.BagOfGems:
-				return "观看激励视频获取 " + ApplicationManager.config.game.iap.pileOfGems + " 钻石";
+				return $"Watch an ad to get {ApplicationManager.config.game.iap.pileOfGems.ToString("N0", ApplicationManager.currentCulture)} gems.";
 			case GameAssets.IAPAsset.Id.CupOfGems:
-				return "观看激励视频获取 " + ApplicationManager.config.game.iap.cupOfGemsAmount + " 钻石";
+				return $"Watch an ad to get {ApplicationManager.config.game.iap.cupOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.";
 			case GameAssets.IAPAsset.Id.ChestOfGems:
-				return "观看激励视频获取 " + ApplicationManager.config.game.iap.chestOfGemsAmount + " 钻石";
+				return $"Watch an ad to get {ApplicationManager.config.game.iap.chestOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.";
 			case GameAssets.IAPAsset.Id.WeeklyVIP:
 			case GameAssets.IAPAsset.Id.MonthlyVIP:
 			case GameAssets.IAPAsset.Id.yearlyVIP:
-				return "观看激励视频可解锁全部 VIP 内容";
+				return "Watch an ad to unlock all VIP perks.";
 			default:
-				return "观看激励视频获取奖励";
+				return "Watch an ad to claim your reward.";
 			}
 		}
 

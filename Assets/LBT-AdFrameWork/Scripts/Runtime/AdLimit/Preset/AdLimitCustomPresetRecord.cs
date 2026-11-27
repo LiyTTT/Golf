@@ -21,12 +21,6 @@ namespace LBT.AdFrame {
 		public string createdAt;
 	}
 
-	[Serializable]
-	public class AdLimitPresetCompareState {
-		public AdLimitPara limitPara;
-		public AdPlayTimingPara playTiming;
-	}
-
 	public static class AdLimitParaCloneUtility {
 		public static AdLimitPara Clone(AdLimitPara source) {
 			if (source == null) return new AdLimitPara();
