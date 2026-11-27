@@ -40,6 +40,10 @@ namespace Game.UI
 
 		private static LoadingScreen singleton { get; set; }
 
+#if UNITY_WEBGL && WEB_TIKTOK
+		internal static bool IsVisible => singleton != null && singleton.gameObject.activeInHierarchy;
+#endif
+
 		private int screensCount { get; set; }
 
 		private int currenFront { get; set; }

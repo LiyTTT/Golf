@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
@@ -19,11 +21,46 @@ namespace LBT.AdFrame
 		public static event Action OnFeedDirectEnterGame;
 #if UNITY_WEBGL && WEB_TIKTOK
 		TTBannerAd m_bannerAd = null;
-		TTInterstitialAd m_InterAdIns = null;
-		TTRewardedVideoAd rewardedVideoAd = null;
 		TTSystemInfo tTSystemInfo = null;
 		TTBannerStyle m_style = new TTBannerStyle();
 
+		private const float AdCallbackTimeoutSeconds = 120f;
+		private TTAppLifeCycle m_lifecycle;
+		private bool m_sdkReady;
+		private double m_foregroundSince;
+		private double m_foregroundElapsed;
+		private double? m_backgroundSince;
+		private DateTime m_backgroundUtc;
+		private bool m_adWasActiveOnHide;
+		private int m_rewardRequests;
+		private TTInterstitialAd m_interstitial;
+		private AdCloseDelegate m_interstitialClose;
+		private AdErrorDelegate m_interstitialError;
+		private Action<bool> m_interstitialCompleted;
+		private Coroutine m_interstitialWatchdog;
+
+		internal bool IsForeground => !m_backgroundSince.HasValue;
+		internal bool IsFullscreenAdActive => m_interstitial != null || m_rewardRequests > 0;
+		internal double LastRewardedCompletionTime { get; private set; } = double.NegativeInfinity;
+		internal double ForegroundTime => m_foregroundElapsed +
+			(IsForeground ? Time.realtimeSinceStartupAsDouble - m_foregroundSince : 0d);
+
+		internal event Action<double, double> ReturnedFromBackground;
+
+#if !UNITY_EDITOR
+		internal bool IsSdkReady => m_sdkReady;
+		internal string GameAppId { get; private set; }
+		internal bool CanRequestLoginCode => TT.InContainerEnv && CanIUse.Login;
+		internal event Action SdkReady;
+
+		internal void RequestLoginCode(Action<string> onCompleted)
+		{
+			// The bundled SDK logs the full login callback at Info level.
+			TTSDKLog.LogLevel = Math.Max(TTSDKLog.LogLevel, (int)TTSDKLog.LogType.WARNING);
+			TTSDK.UNBridgeLib.LogUtils.DEBUG = false;
+			TT.Login(code => onCompleted(code), _ => onCompleted(null));
+		}
+#endif
 
 		/// <summary>游戏复访问进入、就绪状态ID</summary>
 		private static string[] feedGameIdArr = { "CONTENT13183949314" };
@@ -36,34 +73,89 @@ namespace LBT.AdFrame
 		public override void OnInit(AdParam _param)
 		{
 			base.OnInit(_param);
-			feedGameIdArr = adParam.FeedGameIds.Split(',');
-			customFeedIdArr = adParam.CustomFeedIds?.Split(',');
+			feedGameIdArr = (adParam.FeedGameIds ?? string.Empty).Split(',');
+			customFeedIdArr = (adParam.CustomFeedIds ?? string.Empty).Split(',');
 		}
 
 		void Start()
 		{
+			m_foregroundSince = Time.realtimeSinceStartupAsDouble;
 			TT.InitSDK((code, env) =>
 			{
+				if (this == null || code != 0)
+				{
+					Debug.LogWarning($"[TikTokSdk] InitSDK did not succeed ({code}).");
+					return;
+				}
+
+				m_sdkReady = true;
+#if !UNITY_EDITOR
+				GameAppId = env?.GameAppId;
+				try
+				{
+					m_lifecycle = TT.GetAppLifeCycle();
+					if (m_lifecycle != null)
+					{
+						m_lifecycle.OnHide += OnHostHide;
+						m_lifecycle.OnShow += OnHostShow;
+					}
+				}
+				catch (Exception error)
+				{
+					Debug.LogWarning($"[TikTokSdk] Host lifecycle unavailable: {error.Message}");
+				}
+				SdkReady?.Invoke();
+#endif
 				GetLaunchInfoAndCheckSession();
 			});
 			GetSystemInfo();
+		}
+
+		private void OnHostHide()
+		{
+			if (m_backgroundSince.HasValue)
+			{
+				return;
+			}
+
+			double now = Time.realtimeSinceStartupAsDouble;
+			m_foregroundElapsed += now - m_foregroundSince;
+			m_backgroundSince = now;
+			m_backgroundUtc = DateTime.UtcNow;
+			m_adWasActiveOnHide = IsFullscreenAdActive;
+		}
+
+		private void OnHostShow(Dictionary<string, object> options)
+		{
+			if (!m_backgroundSince.HasValue)
+			{
+				return;
+			}
+
+			double hiddenAt = m_backgroundSince.Value;
+			m_backgroundSince = null;
+			m_foregroundSince = Time.realtimeSinceStartupAsDouble;
+			if (!m_adWasActiveOnHide && !IsFullscreenAdActive)
+			{
+				ReturnedFromBackground?.Invoke(hiddenAt, (DateTime.UtcNow - m_backgroundUtc).TotalSeconds);
+			}
+		}
+
+		private void OnDestroy()
+		{
+			if (m_lifecycle != null)
+			{
+				m_lifecycle.OnHide -= OnHostHide;
+				m_lifecycle.OnShow -= OnHostShow;
+			}
+
+			CancelInterstitial();
 		}
 
 		public override void Login()
 		{
 			base.Login();
 			if (LoginSuccess) return;
-		}
-		public void TTLogin(Action<int> loginCallBack)
-		{
-			// TTAccount.OnLoginSuccessCallback loginSuccessCallback = (string code, string msg, bool isLogin) => {
-			// 	loginCallBack(1);
-			// };
-			// TTAccount.OnLoginFailedCallback loginFailedCallback = (string errmsg) => {
-			// 	Toast.MakeToast(new ToastObj() { text = "当前游戏暂未登录可能会影响到某些功能", pos = ToastPos.CENTER });
-			// };
-			// TT.Login(loginSuccessCallback, loginFailedCallback);
-
 		}
 
 		#region Banner广告
@@ -103,78 +195,110 @@ namespace LBT.AdFrame
 			// }
 		}
 
-		#region 原生广告
-
-		public override void ShowNativeAd(NativeType _nativeType)
-		{
-			base.ShowNativeAd(_nativeType);
-#if UNITY_EDITOR
-			Debug.Log("当前为编辑器");
-			return;
-#endif
-			PlatFormNativeAd(curNativeId);
-		}
-
-		#endregion
-
-
-		private void PlatFormNativeAd(string adId)
-		{
-			ShowInsertAd();
-		}
-
-		public override void ShowInsertAd()
+		internal bool TryShowInterstitial(Action onRequestStarted, Action<bool> onCompleted)
 		{
 #if UNITY_EDITOR
-			Debug.Log("当前为编辑器");
-			return;
-#endif
-			ShowInterstitialAd();
-		}
-
-
-		void CreateInterstitialAd()
-		{
-			var param = new CreateInterstitialAdParam { InterstitialAdId = InsertId };
-			m_InterAdIns = TT.CreateInterstitialAd(param);
-			m_InterAdIns.OnClose += () => Debug.Log("插屏广告关闭");
-			// m_InterAdIns.OnLoad += () => Debug.Log("插屏广告加载");
-			m_InterAdIns.OnError += (code, message) => Debug.Log($"错误 ： {code}  {message}");
-			// m_InterAdIns.Load();
-			m_InterAdIns.Show();
-		}
-
-		void LoadInterstitialAd()
-		{
-			CreateInterstitialAd();
-			Debug.Log("插屏AD未创建 创建");
-			// if (m_InterAdIns != null)
-			// 	m_InterAdIns.Load();
-			// else {
-
-			// }
-		}
-
-		void ShowInterstitialAd()
-		{
-			Debug.Log("显示插屏AD");
-			if (m_InterAdIns != null)
-				m_InterAdIns.Show();
-			else
+			return false;
+#else
+			try
 			{
-				Debug.Log("插屏AD未创建 执行Load");
-				LoadInterstitialAd();
+				if (!m_sdkReady || !IsForeground || IsFullscreenAdActive ||
+					string.IsNullOrWhiteSpace(InsertId) || !CanIUse.CreateInterstitialAd)
+				{
+					return false;
+				}
+
+				TTInterstitialAd ad = TT.CreateInterstitialAd(new CreateInterstitialAdParam { InterstitialAdId = InsertId });
+				if (ad == null)
+				{
+					return false;
+				}
+
+				m_interstitial = ad;
+				m_interstitialCompleted = onCompleted;
+				m_interstitialClose = () => CompleteInterstitial(ad, true, false);
+				m_interstitialError = (code, message) =>
+				{
+					Debug.LogWarning($"[TikTokSdk] Interstitial failed ({code}): {message}");
+					CompleteInterstitial(ad, false, false);
+				};
+				ad.OnClose += m_interstitialClose;
+				ad.OnError += m_interstitialError;
+				onRequestStarted();
+				ad.Show();
+				if (ReferenceEquals(m_interstitial, ad))
+				{
+					m_interstitialWatchdog = StartCoroutine(WatchInterstitial(ad));
+				}
+
+				return true;
+			}
+			catch (Exception error)
+			{
+				Debug.LogWarning($"[TikTokSdk] Interstitial request failed: {error.Message}");
+				CancelInterstitial();
+				return false;
+			}
+#endif
+		}
+
+		internal void CancelInterstitial()
+		{
+			CompleteInterstitial(m_interstitial, false, true);
+		}
+
+		private IEnumerator WatchInterstitial(TTInterstitialAd ad)
+		{
+			double deadline = ForegroundTime + AdCallbackTimeoutSeconds;
+			while (ReferenceEquals(m_interstitial, ad) && ForegroundTime < deadline)
+			{
+				yield return null;
+			}
+
+			m_interstitialWatchdog = null;
+			if (ReferenceEquals(m_interstitial, ad))
+			{
+				Debug.LogWarning("[TikTokSdk] Interstitial callback timed out.");
+				CompleteInterstitial(ad, false, true);
 			}
 		}
 
-		void DestroyInterstitialAd()
+		private void CompleteInterstitial(TTInterstitialAd ad, bool shown, bool destroy)
 		{
-			Debug.Log("销毁插屏AD");
-			if (m_InterAdIns != null)
-				m_InterAdIns.Destroy();
-			m_InterAdIns = null;
-		}
+			if (ad == null || !ReferenceEquals(m_interstitial, ad))
+			{
+				return;
+			}
 
+			m_interstitial = null;
+			Action<bool> completed = m_interstitialCompleted;
+			m_interstitialCompleted = null;
+			ad.OnClose -= m_interstitialClose;
+			ad.OnError -= m_interstitialError;
+			m_interstitialClose = null;
+			m_interstitialError = null;
+			if (m_interstitialWatchdog != null)
+			{
+				StopCoroutine(m_interstitialWatchdog);
+				m_interstitialWatchdog = null;
+			}
+
+			try
+			{
+				if (destroy)
+				{
+					ad.Destroy();
+				}
+			}
+			catch (Exception error)
+			{
+				Debug.LogWarning($"[TikTokSdk] Interstitial cleanup failed: {error.Message}");
+			}
+			finally
+			{
+				completed?.Invoke(shown);
+			}
+		}
 
 		#region 激励视频广告
 
@@ -202,22 +326,33 @@ namespace LBT.AdFrame
 #if UNITY_EDITOR
 			Debug.Log("编辑器直接奖励");
 			_rewardSuccess?.Invoke();
-			return;
-#endif
-			rewardedVideoAd = TT.CreateRewardedVideoAd(new CreateRewardedVideoAdParam { AdUnitId = RewardVideoId });
-			// rewardedVideoAd = TT.CreateRewardedVideoAd(RewardVideoId, (bool end, int code) => {
-			// 	if (end) {
-			// 		_rewardSuccess?.Invoke();
-			// 	}
-			// }, (int code, string err) => {
-			// 	Debug.LogError("激励广告 错误 ： " + code + "  " + err);
-			// 	Toast.MakeToast(new ToastObj() { text = "广告尚未准备好，请稍后再试！" });
-			// });
-			// rewardedVideoAd.Load();
+#else
+			TTRewardedVideoAd rewardedVideoAd = TT.CreateRewardedVideoAd(new CreateRewardedVideoAdParam { AdUnitId = RewardVideoId });
+			bool observing = true;
+			Coroutine watchdog = null;
+
+			void EndObservation()
+			{
+				if (!observing)
+				{
+					return;
+				}
+
+				observing = false;
+				m_rewardRequests--;
+				if (watchdog != null)
+				{
+					StopCoroutine(watchdog);
+					watchdog = null;
+				}
+			}
+
 			rewardedVideoAd.OnClose += (bool end) =>
 			{
+				EndObservation();
 				if (end)
 				{
+					LastRewardedCompletionTime = Time.realtimeSinceStartupAsDouble;
 					_rewardSuccess?.Invoke();
 				}
 				else
@@ -229,9 +364,31 @@ namespace LBT.AdFrame
 			// 监听错误事件
 			rewardedVideoAd.OnError += (errorCode, errorMessage) =>
 			{
+				EndObservation();
 				Debug.Log($"广告错误: {errorCode}, {errorMessage}");
 			};
-			rewardedVideoAd.Show();
+			m_rewardRequests++;
+			watchdog = StartCoroutine(WatchRewardRequest(() =>
+			{
+				watchdog = null;
+				EndObservation();
+			}));
+			try
+			{
+				rewardedVideoAd.Show();
+			}
+			catch
+			{
+				EndObservation();
+				throw;
+			}
+#endif
+		}
+
+		private IEnumerator WatchRewardRequest(Action onTimeout)
+		{
+			yield return new WaitForSecondsRealtime(AdCallbackTimeoutSeconds);
+			onTimeout();
 		}
 
 		#endregion
@@ -278,7 +435,8 @@ namespace LBT.AdFrame
 		void GetLaunchInfoAndCheckSession()
 		{
 			LaunchOption launchOption = TT.GetLaunchOptionsSync();
-			launchOption.Query.TryGetValue("feed_game_content_id", out string feed_game_content_id);
+			string feed_game_content_id = null;
+			launchOption.Query?.TryGetValue("feed_game_content_id", out feed_game_content_id);
 			if (!string.IsNullOrEmpty(launchOption.Scene) && launchOption.Scene.Contains("3041"))
 			{
 				GameLiveIn = true;
@@ -303,19 +461,6 @@ namespace LBT.AdFrame
 					FeedEnterIn = true;
 				}
 			}
-			// TT.CheckSession(
-			// 	successCallback: () => {
-			// 		Debug.Log("session 未过期");
-			// 		OnCheckSessionResult();
-			// 	},
-			// 	failedCallback: (errMsg) => {
-			// 		Debug.LogWarning("session 查询失败回调" + errMsg + "重新登录");
-			// 		this.TTLogin((res) => {
-			// 			if (res != 1) return;
-			// 			OnCheckSessionResult();
-			// 		});
-			// 	}
-			// );
 		}
 
 		private void OnCheckSessionResult()

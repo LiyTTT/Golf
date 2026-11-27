@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Game.Scene.MainScene
 {
-	public sealed class MainSceneManager : ASceneManager
+	public sealed partial class MainSceneManager : ASceneManager
 	{
 		[SerializeField]
 		private GameManager m_gameManager;
@@ -85,6 +85,9 @@ namespace Game.Scene.MainScene
 			UI.GetPanel<ClubHousePanel>().Init();
 			UI.GetPopup<CharacterUnlockPopup>().Init();
 			SetSceneReady();
+#if UNITY_WEBGL && WEB_TIKTOK
+			StartTikTokInterstitials();
+#endif
 			// Grant 50 gems after a sidebar or subscription reward.
 			SidebarWnd.OnSidebarReward += OnSidebarReward;
 			FeedSubWnd.FeedSubWndCallBack += OnFeedSubReward;
@@ -137,8 +140,12 @@ namespace Game.Scene.MainScene
 		public void OnGameOver()
 		{
 			AddDiamonds();
+#if UNITY_WEBGL && WEB_TIKTOK
+			m_tikTokSettlementPlacement = null;
+#else
 			// Show a native ad on the result screen. Douyin uses an interstitial.
 			AdsManager.ShowNative(NativeType.Result);
+#endif
 			EndGamePanel endGamePanel = UI.OpenPanel<EndGamePanel>();
 			endGamePanel.SetScore(m_gameManager.GetScore(), m_gameManager.lastEarnedCoins, m_gameManager.lastEarnedDiamonds, m_holeScore, m_landingElementType);
 		}
@@ -404,6 +411,7 @@ namespace Game.Scene.MainScene
 				UI.OpenPopup<GoldenBallPopup>();
 				m_gameManager.UpdateBall();
 			}
+#if !(UNITY_WEBGL && WEB_TIKTOK)
 			else if (!m_worldChange && !newWorldUnlocked && !characterUnlocked)
 			{
 				if (!isFirstGoldenBall)
@@ -441,12 +449,19 @@ namespace Game.Scene.MainScene
 				}
 				// The first Golden Ball skips the unlimited Golden Ball trial prompt.
 			}
+#endif
 			m_worldChange = false;
 			newWorldUnlocked = false;
 			characterUnlocked = false;
 			rewardedShown = false;
 			m_mainPanel.OnTeeOpened();
 			yield return null;
+#if UNITY_WEBGL && WEB_TIKTOK
+			if (!m_tikTokWorldTransition)
+			{
+				EvaluateTikTokSettlement();
+			}
+#endif
 		}
 
 		public void TutoGreenShot(Vector2 axis, bool isThumbDown)
@@ -525,8 +540,10 @@ namespace Game.Scene.MainScene
 
 		public void OpenSettingsPanel()
 		{
+#if !(UNITY_WEBGL && WEB_TIKTOK)
 			// Request a native ad when opening Settings. Douyin uses an interstitial.
 			AdsManager.ShowNative(NativeType.Pause);
+#endif
 			UI.OpenPanel<SettingsPanel>();
 		}
 
@@ -561,6 +578,12 @@ namespace Game.Scene.MainScene
 			int num = ApplicationManager.datas.selectedWorldId + 1;
 			if (num < ApplicationManager.assets.planets.Length)
 			{
+#if UNITY_WEBGL && WEB_TIKTOK
+				if (!ApplicationManager.datas.IsWorldUnlocked(num))
+				{
+					NoteTikTokSettlement(TikTokInterstitialPlacement.I2);
+				}
+#endif
 				ApplicationManager.datas.UnlockWorld(num);
 			}
 			ApplicationManager.datas.SetWorldMultiplier(ApplicationManager.datas.selectedWorldId, ApplicationManager.config.game.worldEndedGoldMultiplier);
@@ -575,6 +598,12 @@ namespace Game.Scene.MainScene
 			int num = ApplicationManager.datas.selectedWorldId + 1;
 			if (num < ApplicationManager.assets.planets.Length)
 			{
+#if UNITY_WEBGL && WEB_TIKTOK
+				if (!ApplicationManager.datas.IsWorldUnlocked(num))
+				{
+					NoteTikTokSettlement(TikTokInterstitialPlacement.I2);
+				}
+#endif
 				ApplicationManager.datas.UnlockWorld(num);
 			}
 			ApplicationManager.datas.selectedWorldId = num;
@@ -600,6 +629,9 @@ namespace Game.Scene.MainScene
 
 		private IEnumerator UpdateWorld(float delay)
 		{
+#if UNITY_WEBGL && WEB_TIKTOK
+			m_tikTokWorldTransition = true;
+#endif
 			yield return new WaitForSeconds(0.5f);
 			LoadingScreen.Show(ScriptLocalization.travelling_loading + " " + LocalizationManager.GetTermTranslation(ApplicationManager.assets.planets[ApplicationManager.datas.selectedWorldId].name) + "...");
 			yield return new WaitForSeconds(0.1f);
@@ -617,6 +649,14 @@ namespace Game.Scene.MainScene
 			m_mainPanel.ShowUI();
 			BlackScreen.Hide(0.5f);
 			LoadingScreen.Hide();
+#if UNITY_WEBGL && WEB_TIKTOK
+			while (BlackScreen.IsVisible)
+			{
+				yield return null;
+			}
+			m_tikTokWorldTransition = false;
+			EvaluateTikTokSettlement();
+#endif
 		}
 
 		public void OnWorldUpdate()

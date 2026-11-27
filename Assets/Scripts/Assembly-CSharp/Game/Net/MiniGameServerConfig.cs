@@ -17,6 +17,10 @@ namespace Game.Net
 		/// <summary>WeChat mini-game channel.</summary>
 		public const int ChannelWx = 5;
 
+		internal const string TikTokGameId = "KLT-1010";
+		internal const int ChannelTikTok = 19;
+		internal const string TikTokLoginUrl = DefaultBaseUrl + "/MiniGame/login";
+
 		public const string PrefsBaseUrlKey = "minigame_server_base";
 
 		public const string PrefsOpenIdKey = "minigame_openid";

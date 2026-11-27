@@ -404,6 +404,12 @@ namespace Game.Scene.MainScene.UI
 			if (!m_hasCollectCoins)
 			{
 				m_hasCollectCoins = true;
+#if UNITY_WEBGL && WEB_TIKTOK
+				if (!m_rewardInProgress)
+				{
+					UIManager.sceneManager.NoteTikTokSettlement(TikTokInterstitialPlacement.I1);
+				}
+#endif
 				DisableCollectButtons();
 				m_jackpotFillBar.DOComplete(true);
 				m_jackpotFillBarParticlesContainer.DOComplete(true);
@@ -447,6 +453,12 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnOtherPopupClosed(AUIPopup popup)
 		{
+#if UNITY_WEBGL && WEB_TIKTOK
+			if (isActiveAndEnabled && m_hasCollectCoins)
+			{
+				UIManager.sceneManager.NoteTikTokSettlement(TikTokInterstitialPlacement.I2);
+			}
+#endif
 			UIManager.sceneManager.ResetGame();
 		}
 

@@ -28,6 +28,18 @@ MonoBehaviour:
     isFirstInterstitial: 1
     banner: 0
     useSmartBanner: 0
+  m_tikTokInterstitials:
+    enabled: 1
+    protectedShots: 5
+    startupForegroundSeconds: 60
+    settlementEveryShots: 3
+    clubReturnEveryVisits: 3
+    globalCooldownSeconds: 30
+    clubReturnCooldownSeconds: 45
+    rewardedCooldownSeconds: 20
+    backgroundThresholdSeconds: 60
+    sessionLimit: 25
+    dailyLimit: 50
   game:
     baseCoinMultiplier: 0.2
     ballCosts:

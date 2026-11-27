@@ -1,0 +1,252 @@
+#if UNITY_WEBGL && WEB_TIKTOK
+using System;
+using System.Collections;
+using Game.Scene.MainScene.UI;
+using Game.UI;
+using LBT.AdFrame;
+using PaperPlaneTools;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace Game.Scene.MainScene
+{
+	public sealed partial class MainSceneManager
+	{
+		private const string TikTokDailyDayKey = "TikTokInterstitialUtcDay";
+		private const string TikTokDailyCountKey = "TikTokInterstitialDailyCount";
+
+		private static TikTokInterstitialPolicy s_tikTokPolicy;
+		private TikTokSdk m_tikTokSdk;
+		private TikTokInterstitialPlacement? m_tikTokSettlementPlacement;
+		private double m_tikTokLastOfflinePopup = double.NegativeInfinity;
+		private bool m_tikTokWorldTransition;
+		private bool m_tikTokAdPausedGame;
+		private float m_tikTokPreviousTimeScale;
+		private bool m_tikTokPreviousAudioPause;
+		private EventSystem m_tikTokInput;
+		private bool m_tikTokPreviousInputEnabled;
+		private Coroutine m_tikTokStartup;
+		private Coroutine m_tikTokResume;
+
+		internal bool IsTikTokInterstitialBlockingInput => m_tikTokAdPausedGame;
+
+		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+		private static void ResetTikTokSession()
+		{
+			s_tikTokPolicy = null;
+		}
+
+		private void StartTikTokInterstitials()
+		{
+			if (!(AdMgr.CurSdk is TikTokSdk sdk) || m_tikTokSdk != null)
+			{
+				return;
+			}
+
+			m_tikTokSdk = sdk;
+			if (s_tikTokPolicy == null)
+			{
+				s_tikTokPolicy = new TikTokInterstitialPolicy(
+					PlayerPrefs.GetInt(TikTokDailyDayKey), PlayerPrefs.GetInt(TikTokDailyCountKey));
+			}
+
+			m_tikTokSdk.ReturnedFromBackground += OnTikTokResume;
+			AUIPopup.onPopupOpened += OnTikTokPopupOpened;
+			m_tikTokStartup = StartCoroutine(MarkTikTokFirstLobbyReady());
+		}
+
+		private void OnEnable()
+		{
+			if (m_mainPanel != null)
+			{
+				StartTikTokInterstitials();
+			}
+		}
+
+		private void OnDisable()
+		{
+			AUIPopup.onPopupOpened -= OnTikTokPopupOpened;
+			if (m_tikTokSdk != null)
+			{
+				m_tikTokSdk.ReturnedFromBackground -= OnTikTokResume;
+				if (m_tikTokAdPausedGame)
+				{
+					m_tikTokSdk.CancelInterstitial();
+				}
+			}
+
+			if (m_tikTokStartup != null)
+			{
+				StopCoroutine(m_tikTokStartup);
+				m_tikTokStartup = null;
+			}
+			if (m_tikTokResume != null)
+			{
+				StopCoroutine(m_tikTokResume);
+				m_tikTokResume = null;
+			}
+
+			m_tikTokSdk = null;
+			m_tikTokSettlementPlacement = null;
+			m_tikTokWorldTransition = false;
+			RestoreAfterTikTokInterstitial();
+		}
+
+		private IEnumerator MarkTikTokFirstLobbyReady()
+		{
+			yield return null;
+			while (m_tikTokSdk != null && (!m_tikTokSdk.IsForeground || !IsTikTokLobbyReady()))
+			{
+				yield return null;
+			}
+
+			if (m_tikTokSdk != null)
+			{
+				s_tikTokPolicy.MarkLobbyReady(m_tikTokSdk.ForegroundTime);
+			}
+			m_tikTokStartup = null;
+		}
+
+		private bool IsTikTokLobbyReady()
+		{
+			return UI.IsLobbyVisible && m_gameManager.IsTeeInputReady &&
+				!m_tikTokWorldTransition && !LoadingScreen.IsVisible && !BlackScreen.IsVisible &&
+				!AlertManager.Instance.isOpen;
+		}
+
+		internal void NoteTikTokSettlement(TikTokInterstitialPlacement placement)
+		{
+			m_tikTokSettlementPlacement = placement;
+		}
+
+		private void EvaluateTikTokSettlement()
+		{
+			if (m_tikTokSdk == null || !m_tikTokSettlementPlacement.HasValue)
+			{
+				return;
+			}
+
+			TikTokInterstitialPlacement placement = m_tikTokSettlementPlacement.Value;
+			m_tikTokSettlementPlacement = null;
+			if (s_tikTokPolicy.TakeSettlementOpportunity(placement, ApplicationManager.datas.lifetimeShots,
+				ApplicationManager.config.TikTokInterstitials))
+			{
+				TryShowTikTokInterstitial(placement);
+			}
+		}
+
+		internal void OnTikTokClubReturn()
+		{
+			if (m_tikTokSdk != null &&
+				s_tikTokPolicy.TakeClubReturnOpportunity(ApplicationManager.config.TikTokInterstitials))
+			{
+				TryShowTikTokInterstitial(TikTokInterstitialPlacement.I3);
+			}
+		}
+
+		private void OnTikTokPopupOpened(AUIPopup popup)
+		{
+			if (popup is OfflineEarningsPopup && gameObject.scene == popup.gameObject.scene)
+			{
+				m_tikTokLastOfflinePopup = Time.realtimeSinceStartupAsDouble;
+			}
+		}
+
+		private void OnTikTokResume(double hiddenAt, double awaySeconds)
+		{
+			if (m_tikTokResume != null)
+			{
+				StopCoroutine(m_tikTokResume);
+				m_tikTokResume = null;
+			}
+			if (awaySeconds > Math.Max(0f, ApplicationManager.config.TikTokInterstitials.backgroundThresholdSeconds))
+			{
+				m_tikTokResume = StartCoroutine(EvaluateTikTokResume(hiddenAt));
+			}
+		}
+
+		private IEnumerator EvaluateTikTokResume(double hiddenAt)
+		{
+			// Allow the game's foreground handlers to open their UI first.
+			yield return null;
+			m_tikTokResume = null;
+			if (m_tikTokLastOfflinePopup < hiddenAt)
+			{
+				TryShowTikTokInterstitial(TikTokInterstitialPlacement.I4);
+			}
+		}
+
+		private void TryShowTikTokInterstitial(TikTokInterstitialPlacement placement)
+		{
+			if (m_tikTokSdk == null || !m_tikTokSdk.IsForeground || m_tikTokSdk.IsFullscreenAdActive ||
+				!IsTikTokLobbyReady() || !ApplicationManager.isAdsEnabled ||
+				ApplicationManager.datas.noAds || ApplicationManager.datas.vip ||
+				(AdMgr.CurLimit != null && !AdMgr.CurLimit.CanShowSlot(AdSlotType.Insert)))
+			{
+				return;
+			}
+
+			if (!s_tikTokPolicy.CanShow(placement, ApplicationManager.config.TikTokInterstitials,
+				ApplicationManager.datas.lifetimeShots, Time.realtimeSinceStartupAsDouble, m_tikTokSdk.ForegroundTime,
+				m_tikTokSdk.LastRewardedCompletionTime, CurrentTikTokUtcDay()))
+			{
+				return;
+			}
+
+			m_tikTokSdk.TryShowInterstitial(PauseForTikTokInterstitial, shown =>
+			{
+				RestoreAfterTikTokInterstitial();
+				if (!shown)
+				{
+					return;
+				}
+
+				s_tikTokPolicy.RecordImpression(Time.realtimeSinceStartupAsDouble, CurrentTikTokUtcDay());
+				PlayerPrefs.SetInt(TikTokDailyDayKey, s_tikTokPolicy.utcDay);
+				PlayerPrefs.SetInt(TikTokDailyCountKey, s_tikTokPolicy.dailyImpressions);
+				PlayerPrefs.Save();
+				Debug.Log($"[TikTok] Interstitial {placement} closed.");
+				AnalyticsManager.NewDesignEvent("ad_shown_interstitial", true, true, true);
+			});
+		}
+
+		private static int CurrentTikTokUtcDay()
+		{
+			DateTime utc = DateTime.UtcNow;
+			return utc.Year * 10000 + utc.Month * 100 + utc.Day;
+		}
+
+		private void PauseForTikTokInterstitial()
+		{
+			m_tikTokAdPausedGame = true;
+			m_tikTokPreviousTimeScale = Time.timeScale;
+			m_tikTokPreviousAudioPause = AudioListener.pause;
+			m_tikTokInput = EventSystem.current;
+			if (m_tikTokInput != null)
+			{
+				m_tikTokPreviousInputEnabled = m_tikTokInput.enabled;
+				m_tikTokInput.enabled = false;
+			}
+			Time.timeScale = 0f;
+			AudioListener.pause = true;
+		}
+
+		private void RestoreAfterTikTokInterstitial()
+		{
+			if (!m_tikTokAdPausedGame)
+			{
+				return;
+			}
+
+			m_tikTokAdPausedGame = false;
+			Time.timeScale = m_tikTokPreviousTimeScale;
+			AudioListener.pause = m_tikTokPreviousAudioPause;
+			if (m_tikTokInput != null)
+			{
+				m_tikTokInput.enabled = m_tikTokPreviousInputEnabled;
+			}
+			m_tikTokInput = null;
+		}
+	}
+}
+#endif

@@ -194,6 +194,10 @@ namespace Game
 
 		public int lastEarnedDiamonds { get; private set; }
 
+#if UNITY_WEBGL && WEB_TIKTOK
+		internal bool IsTeeInputReady { get; private set; }
+#endif
+
 		private bool m_canOrbitShot
 		{
 			get
@@ -325,6 +329,9 @@ namespace Game
 			{
 				return;
 			}
+#if UNITY_WEBGL && WEB_TIKTOK
+			IsTeeInputReady = false;
+#endif
 			float bounciness = ApplicationManager.config.game.GetBounciness(ApplicationManager.datas.bounceLevel * m_bounceMultiplier);
 			m_greenMaterial.bounciness = bounciness / 2f;
 			m_bounceMaterial.bounciness = bounciness;
@@ -870,6 +877,9 @@ namespace Game
 				UpdateGolfer();
 			}
 			m_gameState = GameState.None;
+#if UNITY_WEBGL && WEB_TIKTOK
+			IsTeeInputReady = false;
+#endif
 			m_holeScore = HoleScores.None;
 			m_isPerfectShot = false;
 			m_golferParent.localPosition = m_golferBasePosition;
@@ -906,6 +916,9 @@ namespace Game
 				m_shotArea.ResetTouchState(false);
 			}
 			m_shotArea.onPress.AddListener(PrepareShot);
+#if UNITY_WEBGL && WEB_TIKTOK
+			IsTeeInputReady = true;
+#endif
 		}
 
 		private void UpdateDistance()

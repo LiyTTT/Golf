@@ -23,6 +23,12 @@ namespace Game.InitScene
 			base.Awake();
 			// The account service may need the platform SDK before the game data loads.
 			_ = AdMgr.Instance;
+#if UNITY_WEBGL && WEB_TIKTOK && !UNITY_EDITOR
+			if (AdMgr.CurSdk is TikTokSdk sdk)
+			{
+				Game.Net.MiniGameTrackMgr.Init(sdk);
+			}
+#endif
 			GameDatas.onLoadComplete += OnGameDatasLoaded;
 			GreenPandaRemoteData gdgRemoteDatas = m_gdgRemoteDatas;
 			gdgRemoteDatas.onDataLoaded = (Action)Delegate.Combine(gdgRemoteDatas.onDataLoaded, new Action(OnGPGDatasLoaded));

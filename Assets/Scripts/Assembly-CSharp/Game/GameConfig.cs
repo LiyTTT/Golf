@@ -240,6 +240,18 @@ namespace Game
 
 		public AdsSettings ads;
 
+		[SerializeField]
+		private TikTokInterstitialSettings m_tikTokInterstitials = new TikTokInterstitialSettings();
+
+		private TikTokInterstitialSettings m_tikTokInterstitialOverride;
+
+		public TikTokInterstitialSettings TikTokInterstitials => m_tikTokInterstitialOverride ?? m_tikTokInterstitials;
+
+		public void ApplyTikTokInterstitialSettings(TikTokInterstitialSettings settings)
+		{
+			m_tikTokInterstitialOverride = settings?.Copy();
+		}
+
 		public GameSettings game;
 
 		public Action onDataLoaded;

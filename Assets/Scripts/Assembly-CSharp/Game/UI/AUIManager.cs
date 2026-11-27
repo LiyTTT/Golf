@@ -169,7 +169,7 @@ namespace Game.UI
 			this.sceneManager = sceneManager;
 		}
 
-		public void Back()
+		public virtual void Back()
 		{
 			if (activePopup != null)
 			{
