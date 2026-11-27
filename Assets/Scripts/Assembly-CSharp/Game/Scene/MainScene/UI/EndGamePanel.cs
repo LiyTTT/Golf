@@ -60,6 +60,8 @@ namespace Game.Scene.MainScene.UI
 
 		[SerializeField]
 		private Image m_birdImage;
+		[SerializeField]
+		private Image m_nobirdImage;
 
 		[SerializeField]
 		private Sprite[] m_birdImages;
@@ -265,6 +267,7 @@ namespace Game.Scene.MainScene.UI
 				if (m_birdImage != null)
 				{
 					m_birdImage.enabled = true;
+					m_nobirdImage.enabled = false;
 				}
 				switch (holeScore)
 				{
@@ -330,6 +333,7 @@ namespace Game.Scene.MainScene.UI
 				if (m_birdImage != null)
 				{
 					m_birdImage.enabled = false;
+					m_nobirdImage.enabled = true;
 				}
 				switch (elementType)
 				{
