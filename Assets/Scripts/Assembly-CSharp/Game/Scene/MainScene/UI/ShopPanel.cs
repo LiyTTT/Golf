@@ -245,7 +245,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnCoinsRewarded()
 		{
-			ApplicationManager.datas.coins += 3000;
+			ApplicationManager.datas.coins += MainSceneManager.RewardedCoinAmount;
 			UpdateDiamonds();
 			UpdateCoins();
 			UIManager.sceneManager.UpdateCurrencies();

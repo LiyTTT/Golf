@@ -195,11 +195,13 @@ namespace Game
 
 			public int GetUpgradePrice(int level)
 			{
+				// Each level uses the last price tier whose startLevel it has reached.
+				// (The old code indexed with powerBonuses and skipped the first tier.)
 				float num = upgradeBasePrice;
 				int num2 = 0;
 				for (int i = 0; i < level; i++)
 				{
-					if (num2 < powerBonuses.Length - 1 && i == powerBonuses[num2].startLevel)
+					while (num2 < priceMultipliers.Length - 1 && i >= priceMultipliers[num2 + 1].startLevel)
 					{
 						num2++;
 					}

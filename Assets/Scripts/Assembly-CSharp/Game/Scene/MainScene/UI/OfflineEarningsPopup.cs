@@ -7,8 +7,10 @@ namespace Game.Scene.MainScene.UI
 {
 	public class OfflineEarningsPopup : DailyVipPopup
 	{
-		private const int PreviewCoinGain = 150000;
-		private const int RewardedMultiplier = 3;
+		// Set by MainSceneManager before opening; computed by EconomyRules (was a fixed 150000).
+		public static int pendingCoins;
+		private static int PreviewCoinGain => pendingCoins;
+		private const int RewardedMultiplier = EconomyRules.OfflineRewardedMultiplier;
 		private const float StandardClaimDelay = 1.5f;
 
 		[SerializeField]

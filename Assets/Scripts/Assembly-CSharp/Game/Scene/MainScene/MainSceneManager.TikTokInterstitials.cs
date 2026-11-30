@@ -159,6 +159,11 @@ namespace Game.Scene.MainScene
 				StopCoroutine(m_tikTokResume);
 				m_tikTokResume = null;
 			}
+			// Offline earnings first; when it opens, the I4 resume interstitial is skipped.
+			if (IsTikTokLobbyReady())
+			{
+				TryOpenOfflineEarnings(awaySeconds);
+			}
 			if (awaySeconds > Math.Max(0f, ApplicationManager.config.TikTokInterstitials.backgroundThresholdSeconds))
 			{
 				m_tikTokResume = StartCoroutine(EvaluateTikTokResume(hiddenAt));

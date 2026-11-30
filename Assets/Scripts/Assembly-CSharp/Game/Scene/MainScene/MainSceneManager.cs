@@ -88,6 +88,7 @@ namespace Game.Scene.MainScene
 #if UNITY_WEBGL && WEB_TIKTOK
 			StartTikTokInterstitials();
 #endif
+			StartCoroutine(CheckOfflineEarningsOnLaunch());
 			// Grant 50 gems after a sidebar or subscription reward.
 			SidebarWnd.OnSidebarReward += OnSidebarReward;
 			FeedSubWnd.FeedSubWndCallBack += OnFeedSubReward;
@@ -157,13 +158,53 @@ namespace Game.Scene.MainScene
 			m_mainPanel.ResetGame();
 		}
 
+		private static bool s_offlineLaunchChecked;
+
+		/// <summary>Offer offline earnings once per launch, after loading has finished.</summary>
+		private IEnumerator CheckOfflineEarningsOnLaunch()
+		{
+			if (s_offlineLaunchChecked)
+			{
+				yield break;
+			}
+			s_offlineLaunchChecked = true;
+			double awaySeconds = EconomyRules.SecondsSinceLastActive;
+			float timeout = 10f;
+			while (timeout > 0f && (LoadingScreen.IsVisible || BlackScreen.IsVisible
+#if UNITY_WEBGL && WEB_TIKTOK
+				|| !UI.IsLobbyVisible
+#endif
+				))
+			{
+				timeout -= Time.unscaledDeltaTime;
+				yield return null;
+			}
+			yield return new WaitForSecondsRealtime(0.5f);
+			TryOpenOfflineEarnings(awaySeconds);
+		}
+
+		/// <summary>Open the offline earnings popup when the away time earns coins (5 min to 2 h).</summary>
+		public bool TryOpenOfflineEarnings(double awaySeconds)
+		{
+			int coins = EconomyRules.GetOfflineCoins(awaySeconds);
+			EconomyRules.MarkActive();
+			if (coins <= 0)
+			{
+				return false;
+			}
+			OfflineEarningsPopup.pendingCoins = coins;
+			UI.OpenPopup<OfflineEarningsPopup>();
+			return true;
+		}
+
 		public void OpenShop()
 		{
 			// Open the rewarded coin prompt from the shop.
 			ClaimCoinsByRewarded();
 		}
 
-		public const int RewardedCoinAmount = 3000;
+		// Scales with the next upgrade price (doc 13); was a fixed 3000.
+		public static int RewardedCoinAmount => EconomyRules.RewardedCoinAmount;
 
 		public const int RewardedDiamondAmount = 500;
 
@@ -236,38 +277,49 @@ namespace Game.Scene.MainScene
 
 		public void ClaimCoinsByRewarded()
 		{
+			if (!EconomyRules.CanClaimRewardedCoins)
+			{
+				Toast.ShowToast("No more coin rewards today. Come back tomorrow!", ToastLength.LENGTH_SHORT);
+				return;
+			}
+			int amount = RewardedCoinAmount;
+			string content = $"Watch an ad to get {amount.ToString("N0", ApplicationManager.currentCulture)} coins.";
+			Action grant = delegate
+			{
+				EconomyRules.RecordRewardedCoins();
+				ApplicationManager.datas.coins += amount;
+			};
 			PopWin popWin = GetPopWin();
 			if (popWin == null)
 			{
 				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
-				ShowRewardedClaim("Get Coins", $"Watch an ad to get {RewardedCoinAmount.ToString("N0", ApplicationManager.currentCulture)} coins.", delegate
-				{
-					ApplicationManager.datas.coins += RewardedCoinAmount;
-				});
+				ShowRewardedClaim("Get Coins", content, grant);
 				return;
 			}
-			popWin.Show(PopWin.RewardType.Coins, "Get Coins", $"Watch an ad to get {RewardedCoinAmount.ToString("N0", ApplicationManager.currentCulture)} coins.", delegate
-			{
-				ApplicationManager.datas.coins += RewardedCoinAmount;
-			});
+			popWin.Show(PopWin.RewardType.Coins, "Get Coins", content, grant);
 		}
 
 		public void ClaimDiamondsByRewarded()
 		{
+			if (!EconomyRules.CanClaimRewardedDiamonds)
+			{
+				Toast.ShowToast("No more gem rewards today. Come back tomorrow!", ToastLength.LENGTH_SHORT);
+				return;
+			}
+			string content = $"Watch an ad to get {RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture)} gems.";
+			Action grant = delegate
+			{
+				EconomyRules.RecordRewardedDiamonds();
+				ApplicationManager.datas.diamonds += RewardedDiamondAmount;
+			};
 			PopWin popWin = GetPopWin();
 			if (popWin == null)
 			{
 				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
-				ShowRewardedClaim("Get Gems", $"Watch an ad to get {RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
-				{
-					ApplicationManager.datas.diamonds += RewardedDiamondAmount;
-				});
+				ShowRewardedClaim("Get Gems", content, grant);
 				return;
 			}
-			popWin.Show(PopWin.RewardType.Diamonds, "Get Gems", $"Watch an ad to get {RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
-			{
-				ApplicationManager.datas.diamonds += RewardedDiamondAmount;
-			});
+			popWin.Show(PopWin.RewardType.Diamonds, "Get Gems", content, grant);
 		}
 
 		public void ClaimFreeGiftByRewarded()

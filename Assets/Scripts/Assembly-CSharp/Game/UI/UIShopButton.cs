@@ -128,6 +128,12 @@ namespace Game.UI
 		private void RefreshUpgradeDisplay()
 		{
 			cost = ApplicationManager.config.game.GetUpgradePrice(level);
+			if (IsAttributeUpgrade() && EconomyRules.IsFirstUpgradeFree)
+			{
+				// New players get their first stat upgrade for free.
+				cost = 0;
+				m_costText.text = "FREE";
+			}
 			if (m_Level != null)
 			{
 				m_Level.text = "Lv " + (level + 1);
@@ -180,9 +186,15 @@ namespace Game.UI
 		{
 			if (cost <= ApplicationManager.datas.coins)
 			{
+				bool firstFree = cost == 0 && EconomyRules.IsFirstUpgradeFree;
 				level++;
 				ApplicationManager.datas.SetUpgradeLevel(m_upgradeType, level);
 				ApplicationManager.datas.coins -= cost;
+				if (firstFree)
+				{
+					EconomyRules.MarkFirstUpgradeUsed();
+					RefreshAllUpgradeButtons();
+				}
 				RefreshUpgradeDisplay();
 				return true;
 			}
@@ -319,6 +331,15 @@ namespace Game.UI
 			}
 		}
 
+		private static void RefreshAllUpgradeButtons()
+		{
+			UIShopButton[] buttons = FindObjectsOfType<UIShopButton>();
+			for (int i = 0; i < buttons.Length; i++)
+			{
+				buttons[i].RefreshUpgradeState();
+			}
+		}
+
 		private bool IsAttributeUpgrade()
 		{
 			return m_upgradeType == UpgradeType.Strength
@@ -357,6 +378,12 @@ namespace Game.UI
 			{
 				return;
 			}
+			if (!EconomyRules.CanFreeUpgrade(m_upgradeType))
+			{
+				// Daily free upgrades used up: offer rewarded coins instead.
+				sceneManager.ClaimCoinsByRewarded();
+				return;
+			}
 			m_watchingRewarded = true;
 			sceneManager.ShowRewarded(OnRewardedUpgradeEnd, false);
 		}
@@ -373,6 +400,7 @@ namespace Game.UI
 					break;
 				case RewardedVideoEvent.Rewarded:
 					m_watchingRewarded = false;
+					EconomyRules.RecordFreeUpgrade(m_upgradeType);
 					ApplyFreeUpgrade();
 					Toast.ShowToast("Upgrade: " + GetUpgradeAttributeName(), ToastLength.LENGTH_SHORT);
 					break;

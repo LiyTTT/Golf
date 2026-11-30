@@ -906,6 +906,8 @@ namespace Game
 		private void AddCurrencies(int coinMultiplier)
 		{
 			lastEarnedCoins = Mathf.Max((int)((float)(GetScore() * coinMultiplier) * m_earningMultiplier * ApplicationManager.config.game.baseCoinMultiplier * ApplicationManager.config.game.moneyMultiplier * (float)ApplicationManager.datas.GetWorldMultiplier(ApplicationManager.datas.selectedWorldId)), 0);
+			EconomyRules.RecordShotCoins(lastEarnedCoins);
+			EconomyRules.MarkActive();
 		}
 
 		private IEnumerator ActivateInputAfterDelay(float time)
