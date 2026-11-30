@@ -107,7 +107,12 @@ namespace Game.Scene.MainScene.UI
 		[SerializeField]
 		private Text m_distance;
 		[SerializeField]
+		private Text m_coins;
+		[SerializeField]
 		private Text m_3coins;
+
+		[SerializeField]
+		private Button m_takeAgain;
 
 		private bool m_isJackpotReady;
 
@@ -373,6 +378,7 @@ namespace Game.Scene.MainScene.UI
 			{
 				m_3coins.text = (m_coinGain * RewardedCoinMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			}
+			m_coinGainText.text = (m_coinGain / m_holeScoreMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			m_coinGainText.text = (m_coinGain / m_holeScoreMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			UICurrencyUpdater.Update(m_coinGain / m_holeScoreMultiplier, m_coinGain / m_holeScoreMultiplier);
 			UICurrencyUpdater.TriggerUpdate(0f);
