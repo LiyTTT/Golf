@@ -202515,6 +202515,8 @@ MonoBehaviour:
   m_nobirdImage: {fileID: 0}
   m_birdImages: []
   m_textToResize: []
+  m_enableJackpot: 0
+  m_jackpotProgressRoot: {fileID: 319}
   m_jackpotFillBar: {fileID: 3191}
   m_jackpotFillBarParticlesContainer: {fileID: 2299}
   m_jackpotFillBarParticles: {fileID: 1709254077376921, guid: 68f80442226a48d4d87b383f9f417c0c,

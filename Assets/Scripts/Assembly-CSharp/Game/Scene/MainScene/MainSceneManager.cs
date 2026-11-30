@@ -153,8 +153,13 @@ namespace Game.Scene.MainScene
 
 		public void ResetGame()
 		{
+			ResetGame(returnDirectly: false);
+		}
+
+		internal void ResetGame(bool returnDirectly)
+		{
 			bool isFirstGoldenBall = m_gameManager.ResetGame();
-			StartCoroutine(WaitToCloseEndPanel(UI.GetPanel<EndGamePanel>().Close(), isFirstGoldenBall));
+			StartCoroutine(WaitToCloseEndPanel(UI.GetPanel<EndGamePanel>().Close(), isFirstGoldenBall, returnDirectly));
 			m_mainPanel.ResetGame();
 		}
 
@@ -450,13 +455,15 @@ namespace Game.Scene.MainScene
 			jackpotPanel.SetLastEarnedCoin(lastEarnedCoins);
 		}
 
-		private IEnumerator WaitToCloseEndPanel(float time, bool isFirstGoldenBall)
+		private IEnumerator WaitToCloseEndPanel(float time, bool isFirstGoldenBall, bool returnDirectly)
 		{
 			yield return new WaitForSeconds(time);
 			UI.ClosePanel<EndGamePanel>();
 			UI.OpenPanel<FakeMainPanel>();
 			UI.SetCurrentPanelAsRoot();
-			if (!ApplicationManager.datas.alreadyUsedAGoldenBall && ApplicationManager.datas.sessionCount > 1 && ++m_sessionShotCount > 3)
+			bool shouldOfferGoldenBall = !ApplicationManager.datas.alreadyUsedAGoldenBall
+				&& ApplicationManager.datas.sessionCount > 1 && ++m_sessionShotCount > 3;
+			if (!returnDirectly && shouldOfferGoldenBall)
 			{
 				ApplicationManager.datas.AddBalls(1, 1);
 				ApplicationManager.datas.selectedBallId = 1;
@@ -464,7 +471,7 @@ namespace Game.Scene.MainScene
 				m_gameManager.UpdateBall();
 			}
 #if !(UNITY_WEBGL && WEB_TIKTOK)
-			else if (!m_worldChange && !newWorldUnlocked && !characterUnlocked)
+			else if (!returnDirectly && !m_worldChange && !newWorldUnlocked && !characterUnlocked)
 			{
 				if (!isFirstGoldenBall)
 				{
@@ -509,7 +516,11 @@ namespace Game.Scene.MainScene
 			m_mainPanel.OnTeeOpened();
 			yield return null;
 #if UNITY_WEBGL && WEB_TIKTOK
-			if (!m_tikTokWorldTransition)
+			if (returnDirectly)
+			{
+				m_tikTokSettlementPlacement = null;
+			}
+			else if (!m_tikTokWorldTransition)
 			{
 				EvaluateTikTokSettlement();
 			}
