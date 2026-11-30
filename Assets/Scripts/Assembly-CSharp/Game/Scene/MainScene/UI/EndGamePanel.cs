@@ -13,6 +13,7 @@ namespace Game.Scene.MainScene.UI
 	public class EndGamePanel : AUIPanel
 	{
 		private const int RewardedCoinMultiplier = 3;
+		private const float StandardClaimDelay = 1.5f;
 
 		[SerializeField]
 		private FeedbackManager feedback;
@@ -70,6 +71,12 @@ namespace Game.Scene.MainScene.UI
 		private TextResizer[] m_textToResize;
 
 		[Header("Jackpot")]
+		[SerializeField]
+		private bool m_enableJackpot;
+
+		[SerializeField]
+		private GameObject m_jackpotProgressRoot;
+
 		[SerializeField]
 		private Image m_jackpotFillBar;
 
@@ -130,6 +137,10 @@ namespace Game.Scene.MainScene.UI
 
 		private bool m_rewardInProgress;
 
+		private Coroutine m_standardClaimReveal;
+
+		private int m_rewardRequestId;
+
 		private new MainSceneUIManager UIManager
 		{
 			get
@@ -141,18 +152,28 @@ namespace Game.Scene.MainScene.UI
 		protected override void Awake()
 		{
 			m_jackpotButton.gameObject.SetActive(false);
+			if (m_jackpotProgressRoot != null)
+			{
+				m_jackpotProgressRoot.SetActive(m_enableJackpot);
+			}
 			UIManager.GetPopup<CharacterUnlockPopup>().onPopupClosed += OnOtherPopupClosed;
 			UIManager.GetPopup<NewWorldPopup>().onPopupClosed += OnOtherPopupClosed;
 			m_collectCoinsButton.onClick += OnCollectCoins;
 			m_collectCoinsRewardButton.onClick += OnCollectRewardedClick;
-			m_jackpotButton.onClick += OnJackpotClick;
-			if (ApplicationManager.datas.jackpotProgression == ApplicationManager.config.game.gamesForJackpot)
+			if (m_takeAgain != null)
 			{
-				m_isJackpotReady = true;
+				m_takeAgain.onClick.AddListener(OnTakeAgainClick);
 			}
-			float num = (float)ApplicationManager.datas.jackpotProgression / (float)ApplicationManager.config.game.gamesForJackpot;
-			m_jackpotFillBar.fillAmount = num;
-			m_jackpotFillBarParticlesContainer.localScale = new Vector3(num, 1f, 1f);
+			if (m_enableJackpot)
+			{
+				m_jackpotButton.onClick += OnJackpotClick;
+				int progress = ApplicationManager.datas.jackpotProgression;
+				int goal = ApplicationManager.config.game.gamesForJackpot;
+				m_isJackpotReady = progress >= goal;
+				float fill = Mathf.Clamp01((float)progress / goal);
+				m_jackpotFillBar.fillAmount = fill;
+				m_jackpotFillBarParticlesContainer.localScale = new Vector3(fill, 1f, 1f);
+			}
 			base.Awake();
 		}
 
@@ -163,6 +184,10 @@ namespace Game.Scene.MainScene.UI
 			m_collectCoinsButton.onClick -= OnCollectCoins;
 			m_collectCoinsRewardButton.onClick -= OnCollectRewardedClick;
 			m_jackpotButton.onClick -= OnJackpotClick;
+			if (m_takeAgain != null)
+			{
+				m_takeAgain.onClick.RemoveListener(OnTakeAgainClick);
+			}
 			base.OnDestroy();
 		}
 
@@ -181,6 +206,7 @@ namespace Game.Scene.MainScene.UI
 		{
 			m_hasCollectCoins = false;
 			m_rewardInProgress = false;
+			m_rewardedVideoRewarded = false;
 			Tweener tweener;
 			if (m_usePortraitLayout)
 			{
@@ -192,32 +218,35 @@ namespace Game.Scene.MainScene.UI
 				tweener = m_panelContainer.DOLocalMoveY(m_endPanelContainerBaseYPosition, 0.5f).SetEase(Ease.OutBack);
 			}
 			tweener.onComplete = (TweenCallback)Delegate.Combine(tweener.onComplete, new TweenCallback(PanelAnimationEnd));
-			m_jackpotButtonParticles.Stop();
 			m_topSunBurst.DORotate(Vector3.forward * 6000f, 300f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear).SetLoops(-1);
 			m_topParticles.Play();
 			m_holeMultiplierText.gameObject.SetActive(false);
 			m_multiplierNumberText.gameObject.SetActive(false);
-			m_collectCoinsButton.isInteractable = true;
+			m_collectCoinsButton.gameObject.SetActive(false);
+			m_standardClaimReveal = StartCoroutine(RevealStandardClaim());
 			m_collectCoinsRewardButton.gameObject.SetActive(true);
-			if (ApplicationManager.canWatchRewardedVideo)
+			if (m_takeAgain != null)
 			{
-				m_collectCoinsRewardButton.isInteractable = true;
+				m_takeAgain.gameObject.SetActive(false);
 			}
-			else
+			RefreshClaimButtons();
+			if (m_enableJackpot)
 			{
-				m_collectCoinsRewardButton.isInteractable = false;
+				m_jackpotButtonParticles.Stop();
+				UpdateJackpotProgression();
 			}
-			UpdateJackpotProgression();
 			UISounds.PlayEndGameSound();
 			ShowSquareVideo();
 		}
 
 		protected override void OnDisable()
 		{
+			m_rewardRequestId++;
+			CancelStandardClaimReveal();
+			m_multiplierNumberText.transform.DOKill();
 			if (m_usePortraitLayout)
 			{
 				m_panelContainer.DOKill();
-				m_multiplierNumberText.transform.DOKill();
 				m_holeMultiplierText.transform.DOKill();
 				m_holeMultiplierText.DOKill();
 			}
@@ -379,7 +408,15 @@ namespace Game.Scene.MainScene.UI
 				m_3coins.text = (m_coinGain * RewardedCoinMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			}
 			m_coinGainText.text = (m_coinGain / m_holeScoreMultiplier).ToString("n0", ApplicationManager.currentCulture);
-			m_coins.text = (m_coinGain / m_holeScoreMultiplier).ToString("n0", ApplicationManager.currentCulture);
+			if (m_coins != null)
+			{
+				m_coins.text = earnedCoins.ToString("n0", ApplicationManager.currentCulture);
+			}
+			if (m_takeAgain != null)
+			{
+				m_takeAgain.gameObject.SetActive(holeScore == GameManager.HoleScores.None
+					&& elementType == WorldElement.WorldElementType.Fair);
+			}
 			UICurrencyUpdater.Update(m_coinGain / m_holeScoreMultiplier, m_coinGain / m_holeScoreMultiplier);
 			UICurrencyUpdater.TriggerUpdate(0f);
 		}
@@ -407,18 +444,31 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnCollectCoins()
 		{
+			if (!m_rewardInProgress && m_collectCoinsButton.gameObject.activeInHierarchy)
+			{
+				ClaimCoins();
+			}
+		}
+
+		private void ClaimCoins()
+		{
 			if (!m_hasCollectCoins)
 			{
 				m_hasCollectCoins = true;
+				CancelStandardClaimReveal();
 #if UNITY_WEBGL && WEB_TIKTOK
 				if (!m_rewardInProgress)
 				{
 					UIManager.sceneManager.NoteTikTokSettlement(TikTokInterstitialPlacement.I1);
 				}
 #endif
-				DisableCollectButtons();
-				m_jackpotFillBar.DOComplete(true);
-				m_jackpotFillBarParticlesContainer.DOComplete(true);
+				RefreshClaimButtons();
+				if (m_enableJackpot)
+				{
+					m_jackpotButton.isInteractable = false;
+					m_jackpotFillBar.DOComplete(true);
+					m_jackpotFillBarParticlesContainer.DOComplete(true);
+				}
 				UISounds.PlayCoinGainSound();
 				UIManager.sceneManager.AddCoins(m_coinGain);
 				feedback.OnCollectCoinFeedback(m_coinGain);
@@ -474,11 +524,32 @@ namespace Game.Scene.MainScene.UI
 			UIManager.sceneManager.ResetGame();
 		}
 
-		private void DisableCollectButtons()
+		private void RefreshClaimButtons()
 		{
-			m_collectCoinsButton.isInteractable = false;
-			m_collectCoinsRewardButton.isInteractable = false;
-			m_jackpotButton.isInteractable = false;
+			bool canClaim = !m_hasCollectCoins && !m_rewardInProgress;
+			bool canClaimWithAd = canClaim && ApplicationManager.canWatchRewardedVideo;
+			m_collectCoinsButton.isInteractable = canClaim;
+			m_collectCoinsRewardButton.isInteractable = canClaimWithAd;
+			if (m_takeAgain != null)
+			{
+				m_takeAgain.interactable = canClaimWithAd;
+			}
+		}
+
+		private IEnumerator RevealStandardClaim()
+		{
+			yield return new WaitForSecondsRealtime(StandardClaimDelay);
+			m_standardClaimReveal = null;
+			m_collectCoinsButton.gameObject.SetActive(true);
+		}
+
+		private void CancelStandardClaimReveal()
+		{
+			if (m_standardClaimReveal != null)
+			{
+				StopCoroutine(m_standardClaimReveal);
+				m_standardClaimReveal = null;
+			}
 		}
 
 		private void ShowSquareVideo()
@@ -524,26 +595,43 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnCollectRewardedClick()
 		{
-			if (m_rewardInProgress || !ApplicationManager.canWatchRewardedVideo)
+			BeginRewardedClaim(RewardedCoinMultiplier);
+		}
+
+		private void OnTakeAgainClick()
+		{
+			if (m_takeAgain.gameObject.activeInHierarchy)
+			{
+				BeginRewardedClaim(1);
+			}
+		}
+
+		private void BeginRewardedClaim(int multiplier)
+		{
+			if (m_hasCollectCoins || m_rewardInProgress || !ApplicationManager.canWatchRewardedVideo)
 			{
 				return;
 			}
 			m_rewardInProgress = true;
-			DisableCollectButtons();
+			RefreshClaimButtons();
+			if (m_enableJackpot)
+			{
+				m_jackpotButton.isInteractable = false;
+			}
 			m_rewardedVideoRewarded = false;
-			UIManager.sceneManager.ShowRewarded(OnCollectVideoEnd);
+			int requestId = ++m_rewardRequestId;
+			UIManager.sceneManager.ShowRewarded(adEvent => OnCollectVideoEnd(requestId, multiplier, adEvent));
 		}
 
 		private IEnumerator WaitToCollectCoins(float waitTime)
 		{
 			yield return new WaitForSeconds(waitTime);
-			OnCollectCoins();
-			yield return false;
+			ClaimCoins();
 		}
 
-		private void OnCollectVideoEnd(RewardedVideoEvent adEvent)
+		private void OnCollectVideoEnd(int requestId, int multiplier, RewardedVideoEvent adEvent)
 		{
-			if (!isActiveAndEnabled || !m_rewardInProgress || m_rewardedVideoRewarded)
+			if (!isActiveAndEnabled || requestId != m_rewardRequestId || !m_rewardInProgress || m_rewardedVideoRewarded)
 			{
 				return;
 			}
@@ -552,18 +640,24 @@ namespace Game.Scene.MainScene.UI
 				case RewardedVideoEvent.Closed:
 				case RewardedVideoEvent.Failed:
 					m_rewardInProgress = false;
-					m_collectCoinsButton.isInteractable = true;
-					m_collectCoinsRewardButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
+					RefreshClaimButtons();
 					UIManager.ClosePopup<ProcessingPopup>();
 					break;
 				case RewardedVideoEvent.Rewarded:
 					m_rewardedVideoRewarded = true;
 					UIManager.sceneManager.rewardedShown = true;
 					AnalyticsManager.NewDesignEvent("rewarded_shown", false, true);
-					AnalyticsManager.NewDesignEvent("rewarded_triple", false, true);
-					AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_triple");
-					AnimateRewardMutliplierText("x" + RewardedCoinMultiplier, RewardedCoinMultiplier);
 					UIManager.ClosePopup<ProcessingPopup>();
+					if (multiplier == RewardedCoinMultiplier)
+					{
+						AnalyticsManager.NewDesignEvent("rewarded_triple", false, true);
+						AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_triple");
+						AnimateRewardMutliplierText("x" + RewardedCoinMultiplier, RewardedCoinMultiplier);
+					}
+					else
+					{
+						ClaimCoins();
+					}
 					break;
 			}
 		}
@@ -644,6 +738,10 @@ namespace Game.Scene.MainScene.UI
 
 		public void OnCloseJackpotPopup(int jackpotMultiplier, bool hasPlayedJackpot)
 		{
+			if (!m_enableJackpot)
+			{
+				return;
+			}
 			if (!hasPlayedJackpot)
 			{
 				m_jackpotButton.isInteractable = true;
@@ -659,7 +757,7 @@ namespace Game.Scene.MainScene.UI
 				m_jackpotFillBarParticlesContainer.localScale = new Vector3(0f, 1f, 1f);
 				m_jackpotButton.gameObject.SetActive(false);
 				m_collectCoinsRewardButton.gameObject.SetActive(true);
-				DisableCollectButtons();
+				RefreshClaimButtons();
 				m_isJackpotReady = false;
 			}
 			m_topParticles.Play();
