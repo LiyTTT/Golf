@@ -450,7 +450,7 @@ namespace Game.Scene.MainScene.UI
 			}
 		}
 
-		private void ClaimCoins()
+		private void ClaimCoins(bool returnDirectly = false)
 		{
 			if (!m_hasCollectCoins)
 			{
@@ -476,19 +476,19 @@ namespace Game.Scene.MainScene.UI
 				{
 					HapticFeedback.DoHaptic(HapticFeedback.HapticForce.Medium);
 				}
-				StartCoroutine(OpenOtherPopup());
+				StartCoroutine(OpenOtherPopup(returnDirectly));
 			}
 		}
 
-		private IEnumerator OpenOtherPopup()
+		private IEnumerator OpenOtherPopup(bool returnDirectly)
 		{
-			if (UIManager.sceneManager.characterUnlocked)
+			if (!returnDirectly && UIManager.sceneManager.characterUnlocked)
 			{
 				m_topParticles.Stop();
 				yield return new WaitForSeconds(0.5f);
 				UIManager.OpenPopup<CharacterUnlockPopup>().AnimateSlide(UIManager.sceneManager.lastUnlockedCharacter);
 			}
-			else if (UIManager.sceneManager.newWorldUnlocked)
+			else if (!returnDirectly && UIManager.sceneManager.newWorldUnlocked)
 			{
 				m_topParticles.Stop();
 				yield return new WaitForSeconds(0.5f);
@@ -503,7 +503,7 @@ namespace Game.Scene.MainScene.UI
 			else
 			{
 				yield return new WaitForSeconds(1f);
-				StartCoroutine(WaitForReset(1f));
+				StartCoroutine(WaitForReset(1f, returnDirectly));
 			}
 		}
 
@@ -518,10 +518,10 @@ namespace Game.Scene.MainScene.UI
 			UIManager.sceneManager.ResetGame();
 		}
 
-		private IEnumerator WaitForReset(float time)
+		private IEnumerator WaitForReset(float time, bool returnDirectly)
 		{
 			yield return new WaitForSeconds(time);
-			UIManager.sceneManager.ResetGame();
+			UIManager.sceneManager.ResetGame(returnDirectly);
 		}
 
 		private void RefreshClaimButtons()
@@ -656,7 +656,7 @@ namespace Game.Scene.MainScene.UI
 					}
 					else
 					{
-						ClaimCoins();
+						ClaimCoins(returnDirectly: true);
 					}
 					break;
 			}
