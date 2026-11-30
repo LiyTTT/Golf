@@ -69,6 +69,7 @@ namespace Game.UI
 		public Action onPurchase;
 
 		private bool m_watchingRewarded;
+		private int m_rewardRequestId;
 
 		[SerializeField]
 		private int m_cost;
@@ -179,6 +180,8 @@ namespace Game.UI
 
 		private void OnDisable()
 		{
+			m_rewardRequestId++;
+			m_watchingRewarded = false;
 			m_shopButtonContainer.localScale = Vector3.one;
 		}
 
@@ -229,8 +232,10 @@ namespace Game.UI
 			if (IsAttributeUpgrade())
 			{
 				// Keep the upgrade tappable for rewarded ads when coins are low.
-				m_button.isInteractable = true;
-				m_button.SetDisableOverlay(true);
+				bool canUpgradeWithAd = EconomyRules.CanFreeUpgrade(m_upgradeType);
+				bool canGetCoins = EconomyRules.CanClaimRewardedCoins;
+				m_button.isInteractable = !TikTokRuntimeConfig.IsActive || canUpgradeWithAd || canGetCoins;
+				m_button.SetDisableOverlay(!TikTokRuntimeConfig.IsActive || canUpgradeWithAd || canGetCoins);
 			}
 			else
 			{
@@ -385,7 +390,10 @@ namespace Game.UI
 				return;
 			}
 			m_watchingRewarded = true;
-			sceneManager.ShowRewarded(OnRewardedUpgradeEnd, false);
+			int requestId = ++m_rewardRequestId;
+			sceneManager.ShowRewarded(adEvent => {
+				if (requestId == m_rewardRequestId && m_watchingRewarded) OnRewardedUpgradeEnd(adEvent);
+			}, false, placement: "R1");
 		}
 
 		private void OnRewardedUpgradeEnd(RewardedVideoEvent adEvent)
@@ -400,6 +408,7 @@ namespace Game.UI
 					break;
 				case RewardedVideoEvent.Rewarded:
 					m_watchingRewarded = false;
+					m_rewardRequestId++;
 					EconomyRules.RecordFreeUpgrade(m_upgradeType);
 					ApplyFreeUpgrade();
 					Toast.ShowToast("Upgrade: " + GetUpgradeAttributeName(), ToastLength.LENGTH_SHORT);

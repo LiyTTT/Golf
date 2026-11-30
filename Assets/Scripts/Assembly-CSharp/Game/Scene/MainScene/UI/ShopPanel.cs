@@ -258,6 +258,12 @@ namespace Game.Scene.MainScene.UI
 		{
 			UpdateDiamonds();
 			UpdateCoins();
+			if (m_rewardedCoinsAmount != null) m_rewardedCoinsAmount.text = MainSceneManager.RewardedCoinAmount.ToString("N0", ApplicationManager.currentCulture);
+			if (m_rewardedDiamondsAmount != null) m_rewardedDiamondsAmount.text = MainSceneManager.RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture);
+			if (TikTokRuntimeConfig.IsActive) {
+				if (m_rewardedCoinsButton != null) m_rewardedCoinsButton.isInteractable = EconomyRules.CanClaimRewardedCoins;
+				if (m_rewardedDiamondsButton != null) m_rewardedDiamondsButton.isInteractable = EconomyRules.CanClaimRewardedDiamonds;
+			}
 		}
 
 		private void UpdateDiamonds()

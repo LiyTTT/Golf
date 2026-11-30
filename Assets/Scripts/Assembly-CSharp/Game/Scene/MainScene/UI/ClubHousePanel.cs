@@ -162,6 +162,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void Start()
 		{
+			TikTokRuntimeConfig.Changed += RefreshTrialEntry;
 			m_shopButton.onClick += UIManager.sceneManager.ClaimDiamondsByRewarded;
 			if (!m_usePortraitLayout && m_grids.Length > 0)
 			{
@@ -171,6 +172,7 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnDestroy()
 		{
+			TikTokRuntimeConfig.Changed -= RefreshTrialEntry;
 			m_characterShopButton.onClick -= InitializeCharacterPanel;
 			m_worldShopButton.onClick -= InitializeWorldPanel;
 			m_ballShopButton.onClick -= InitializeBallPanel;
@@ -355,14 +357,23 @@ namespace Game.Scene.MainScene.UI
 		{
 			int characterId = m_characterSelectedCard;
 			bool isPremium = m_isCharacterSelectedCardPremium;
+			if (!ApplicationManager.CanTryGolfer(characterId, isPremium)) return;
+			int shots = ApplicationManager.TrialShotCount;
 			UIManager.sceneManager.ShowRewardedClaim(
 				"Free Trial",
-				"Watch an ad to try this golfer.",
+				$"Watch an ad to try this golfer for {shots} round{(shots == 1 ? "" : "s")}.",
 				delegate
 				{
 					GrantCharacterFreeTry(characterId, isPremium);
 				},
-				"Trial started.");
+				"Trial started.", placement: "R4");
+		}
+
+		private void RefreshTrialEntry()
+		{
+			if (!TikTokRuntimeConfig.IsActive) return;
+			m_freeTryButton.gameObject.SetActive(ApplicationManager.CanTryGolfer(m_characterSelectedCard, m_isCharacterSelectedCardPremium));
+			m_freeTryButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
 		}
 
 		private void GrantCharacterFreeTry(int characterId, bool isPremium)
@@ -486,6 +497,7 @@ namespace Game.Scene.MainScene.UI
 				m_missionText.gameObject.SetActive(false);
 				if (ApplicationManager.datas.vip)
 				{
+					ApplicationManager.CancelPremiumCharacterTryFlag();
 					ApplicationManager.datas.selectedCharacterId = characterId;
 					ApplicationManager.datas.isSelectedCharacterPremium = true;
 					m_premiumCharacterCards[ApplicationManager.datas.selectedCharacterId].SetState(AShopCard.State.Selected);
@@ -502,6 +514,7 @@ namespace Game.Scene.MainScene.UI
 				MoveScrollBar(m_characterScrollRect, (RectTransform)m_premiumCharacterCards[m_characterSelectedCard].transform);
 			}
 			m_isCharacterSelectedCardPremium = isPremium;
+			RefreshTrialEntry();
 		}
 
 		private void InitializeCharacterPanel()
@@ -528,8 +541,8 @@ namespace Game.Scene.MainScene.UI
 			{
 				m_premiumCharacterCards[j].Configure(j, true);
 			}
-			m_characterSelectedCard = ApplicationManager.datas.selectedCharacterId;
-			m_isCharacterSelectedCardPremium = ApplicationManager.datas.isSelectedCharacterPremium;
+			m_characterSelectedCard = ApplicationManager.ActiveGolferId;
+			m_isCharacterSelectedCardPremium = ApplicationManager.ActiveGolferIsPremium;
 			if (m_isCharacterSelectedCardPremium)
 			{
 				m_characterSelectedImage.sprite = ApplicationManager.assets.premiumGolfers[m_characterSelectedCard].shopPreview;
@@ -549,6 +562,7 @@ namespace Game.Scene.MainScene.UI
 				? (RectTransform)cards[Mathf.Clamp(m_characterSelectedCard, 0, cards.Count - 1)].transform
 				: null;
 			MoveScrollBar(m_characterScrollRect, selectedCard, rebuildLayout: true);
+			RefreshTrialEntry();
 		}
 
 		private void RefreshDefaultCharacterMissionText()

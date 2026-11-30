@@ -296,6 +296,7 @@ namespace Game.Net
 				}
 			}
 
+			TikTokRuntimeConfig.QueueLoginConfig(body["config"] as JArray);
 			m_openId = openId;
 			if (m_openIdCacheKey != null && openId != m_cachedOpenId)
 			{

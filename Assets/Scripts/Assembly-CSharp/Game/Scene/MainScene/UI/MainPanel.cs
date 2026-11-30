@@ -14,6 +14,40 @@ namespace Game.Scene.MainScene.UI
 	public sealed class MainPanel : AUIPanel
 	{
 		private const string BonusStageKey = "golf_home_first_gold_bonus_claimed";
+		private Text m_trialStatus;
+		private int m_trialStatusRemaining = -1;
+		private int m_trialStatusTotal = -1;
+
+		public void RefreshTrialStatus(bool visible)
+		{
+			var trial = ApplicationManager.GolferTrial;
+			visible = visible && trial.Active;
+			if (!visible) { if (m_trialStatus != null && m_trialStatus.gameObject.activeSelf) m_trialStatus.gameObject.SetActive(false); return; }
+			if (m_trialStatus == null) {
+				var go = new GameObject("TrialStatus", typeof(RectTransform), typeof(Text), typeof(Outline));
+				go.layer = gameObject.layer;
+				go.transform.SetParent(transform, false);
+				m_trialStatus = go.GetComponent<Text>();
+				var root = (RectTransform)transform;
+				var rect = (RectTransform)go.transform;
+				rect.anchorMin = rect.anchorMax = new Vector2(0.06f, 0.60f);
+				rect.pivot = new Vector2(0f, 0.5f);
+				rect.sizeDelta = new Vector2(root.rect.width * 0.42f, root.rect.height * 0.028f);
+				m_trialStatus.font = m_coinText.font;
+				m_trialStatus.fontSize = 200;
+				m_trialStatus.fontStyle = FontStyle.Bold;
+				m_trialStatus.alignment = TextAnchor.MiddleLeft;
+				m_trialStatus.raycastTarget = false;
+				go.GetComponent<Outline>().effectColor = new Color(0.05f, 0.12f, 0.18f, 0.9f);
+				float outline = Mathf.Max(2, m_trialStatus.fontSize * 0.025f);
+				go.GetComponent<Outline>().effectDistance = new Vector2(outline, -outline);
+			}
+			if (m_trialStatusRemaining != trial.RemainingShots || m_trialStatusTotal != trial.TotalShots) {
+				m_trialStatusRemaining = trial.RemainingShots; m_trialStatusTotal = trial.TotalShots;
+				m_trialStatus.text = $"TRIAL {trial.RemainingShots}/{trial.TotalShots}";
+			}
+			if (!m_trialStatus.gameObject.activeSelf) m_trialStatus.gameObject.SetActive(true);
+		}
 
 		private enum BonusStage
 		{
@@ -334,6 +368,7 @@ namespace Game.Scene.MainScene.UI
 			m_shopButton.onClick += OnShopClick;
 			m_shopButton.gameObject.SetActive(true);
 			BindCurrencyAcquireClicks();
+			RefreshRewardEntries();
 			m_missionTextContainer.SetActive(true);
 		}
 
@@ -350,6 +385,7 @@ namespace Game.Scene.MainScene.UI
 			m_shotArrow.GetComponent<Animator>().SetFloat("ShotArrowSpeed", m_shotArrowSpeed);
 			coins = ApplicationManager.datas.coins;
 			diamonds = ApplicationManager.datas.diamonds;
+			RefreshRewardEntries();
 			if (m_upgradeButtons != null)
 			{
 				for (int i = 0; i < m_upgradeButtons.Length; i++)
@@ -426,22 +462,24 @@ namespace Game.Scene.MainScene.UI
 
 		private IEnumerator CheckFreeGift()
 		{
-			WaitForSeconds oneSecoundWait = new WaitForSeconds(1f);
-			while (!m_freeGiftActivated)
+			var oneSecoundWait = new WaitForSecondsRealtime(1f);
+			while (true)
 			{
-				int timeRemaining = (int)(14400 - (ApplicationManager.utcTime - ApplicationManager.datas.lastFreeGiftTime));
+				int timeRemaining = GiftWheelRules.RemainingSeconds;
 				if (timeRemaining <= 0)
 				{
+					if (!m_freeGiftActivated) m_freeGiftImageContainer.DOPunchRotation(Vector3.forward * 20f, 1f, 8).SetLoops(-1);
 					m_freeGiftActivated = true;
 					m_freeGiftButton.text = ScriptLocalization.ready;
-					m_freeGiftImageContainer.DOPunchRotation(Vector3.forward * 20f, 1f, 8).SetLoops(-1);
 				}
 				else
 				{
+					if (m_freeGiftActivated) { m_freeGiftImageContainer.DOKill(); m_freeGiftImageContainer.localRotation = Quaternion.identity; }
+					m_freeGiftActivated = false;
 					TimeSpan time = TimeSpan.FromSeconds(timeRemaining);
-					m_freeGiftButton.text = string.Format("{0:D2}:{1:D2}", time.Hours, time.Minutes);
-					yield return oneSecoundWait;
+					m_freeGiftButton.text = string.Format("{0:D2}:{1:D2}", (int)time.TotalHours, time.Minutes);
 				}
+				yield return oneSecoundWait;
 			}
 		}
 
@@ -603,12 +641,11 @@ namespace Game.Scene.MainScene.UI
 
 		public void ResetFreeGift()
 		{
-			if (m_freeGiftActivated)
+			if (GiftWheelRules.RemainingSeconds == 0)
 			{
 				m_freeGiftActivated = false;
 				ApplicationManager.datas.lastFreeGiftTime = ApplicationManager.utcTime;
 				ApplicationManager.SaveGameDatas();
-				StartCoroutine(CheckFreeGift());
 				m_freeGiftImageContainer.DOKill();
 				m_freeGiftImageContainer.localRotation = Quaternion.identity;
 			}
@@ -817,6 +854,23 @@ namespace Game.Scene.MainScene.UI
 			BindInvisibleClick(FindDeepChild(transform, "GemContainer"), OnDiamondAcquireClick);
 		}
 
+		public void RefreshRewardEntries()
+		{
+			if (!TikTokRuntimeConfig.IsActive) return;
+			Transform coin = FindDeepChild(transform, "CoinContainer");
+			Transform gem = FindDeepChild(transform, "GemContainer");
+			SetCurrencyEntry(coin, EconomyRules.CanClaimRewardedCoins);
+			SetCurrencyEntry(gem, EconomyRules.CanClaimRewardedDiamonds);
+			m_shopButton.isInteractable = EconomyRules.CanClaimRewardedCoins || (m_openCurrencyShop && EconomyRules.CanClaimRewardedDiamonds);
+		}
+
+		private static void SetCurrencyEntry(Transform entry, bool enabled)
+		{
+			if (entry == null) return;
+			Button button = entry.GetComponent<Button>();
+			if (button != null) button.interactable = enabled;
+		}
+
 		private static Transform FindDeepChild(Transform root, string name)
 		{
 			if (root == null)
@@ -921,6 +975,7 @@ namespace Game.Scene.MainScene.UI
 				m_goldenBallAdButton.isInteractable = false;
 				m_goldenBallShortcutButton.isInteractable = false;
 			}
+			RefreshRewardEntries();
 		}
 	}
 }

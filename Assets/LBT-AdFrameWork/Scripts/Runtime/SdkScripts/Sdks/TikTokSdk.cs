@@ -162,6 +162,7 @@ namespace LBT.AdFrame
 
 		public override void ShowBannerAd()
 		{
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 			base.ShowBannerAd();
 #if UNITY_EDITOR
 			Debug.Log("当前为编辑器");
@@ -197,6 +198,7 @@ namespace LBT.AdFrame
 
 		internal bool TryShowInterstitial(Action onRequestStarted, Action<bool> onCompleted)
 		{
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return false;
 #if UNITY_EDITOR
 			return false;
 #else
@@ -322,6 +324,7 @@ namespace LBT.AdFrame
 
 		public override void Reward(System.Action _rewardSuccess = null)
 		{
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 
 #if UNITY_EDITOR
 			Debug.Log("编辑器直接奖励");

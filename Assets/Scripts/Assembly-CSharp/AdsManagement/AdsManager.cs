@@ -14,6 +14,7 @@ namespace AdsManagement
 		private static float s_timeSinceLastRewardedVideo = -1f;
 
 		private static bool s_rewardInFlight;
+		public static bool IsRewardInFlight => s_rewardInFlight;
 
 		public static bool isInitialized { get; private set; }
 
@@ -53,11 +54,12 @@ namespace AdsManagement
 
 		public static bool isInterstitialReady()
 		{
-			return isInitialized;
+			return Game.TikTokRuntimeConfig.AdsAllowed && isInitialized;
 		}
 
 		public static bool isRewardedVideoAvailable()
 		{
+			if (!Game.TikTokRuntimeConfig.AdsAllowed || s_rewardInFlight) return false;
 			if (ShouldSimulateRewardedReward())
 			{
 				return true;
@@ -141,6 +143,7 @@ namespace AdsManagement
 
 		public static void ShowInterstitial(string placementId, Action<InterstitialEvent> onEvent)
 		{
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) { onEvent?.Invoke(InterstitialEvent.Failed); return; }
 			Initialize();
 			if (!isInitialized)
 			{
@@ -187,6 +190,12 @@ namespace AdsManagement
 
 		public static void ShowRewardedVideo(string placementId, Action<RewardedVideoEvent> onEvent)
 		{
+			if (!Game.TikTokRuntimeConfig.IsRewardEnabled(placementId) || s_rewardInFlight)
+			{
+				onEvent?.Invoke(RewardedVideoEvent.Failed);
+				onEvent?.Invoke(RewardedVideoEvent.Closed);
+				return;
+			}
 			// Grant the reward immediately in Editor mode.
 			if (ShouldSimulateRewardedReward())
 			{
@@ -338,6 +347,7 @@ namespace AdsManagement
 		/// </summary>
 		public static void ShowNative(NativeType nativeType = NativeType.Other)
 		{
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 			Initialize();
 			if (!isInitialized || AdMgr.Instance == null)
 			{
@@ -361,6 +371,7 @@ namespace AdsManagement
 
 		public static void ShowBannerBottom(string placementId, bool smartBanner = false)
 		{
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 			Initialize();
 			if (!isInitialized)
 			{

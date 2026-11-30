@@ -195,6 +195,10 @@ namespace Game
 
 			public int GetUpgradePrice(int level)
 			{
+				if (TikTokRuntimeConfig.IsActive)
+				{
+					return TikTokRuntimeConfig.Current.GetUpgradePrice(level, upgradePriceMultiplier);
+				}
 				// Each level uses the last price tier whose startLevel it has reached.
 				// (The old code indexed with powerBonuses and skipped the first tier.)
 				float num = upgradeBasePrice;
@@ -247,7 +251,8 @@ namespace Game
 
 		private TikTokInterstitialSettings m_tikTokInterstitialOverride;
 
-		public TikTokInterstitialSettings TikTokInterstitials => m_tikTokInterstitialOverride ?? m_tikTokInterstitials;
+		public TikTokInterstitialSettings TikTokInterstitials => TikTokRuntimeConfig.IsActive
+			? TikTokRuntimeConfig.Interstitials : m_tikTokInterstitialOverride ?? m_tikTokInterstitials;
 
 		public void ApplyTikTokInterstitialSettings(TikTokInterstitialSettings settings)
 		{

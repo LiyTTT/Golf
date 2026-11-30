@@ -12,7 +12,7 @@ namespace Game.Scene.MainScene.UI
 			if (isPremium)
 			{
 				m_skinImage.sprite = ResolveGolferIcon(ApplicationManager.assets.premiumGolfers[m_id]);
-				if (ApplicationManager.datas.selectedCharacterId == m_id && ApplicationManager.datas.isSelectedCharacterPremium)
+				if (ApplicationManager.ActiveGolferId == m_id && ApplicationManager.ActiveGolferIsPremium)
 				{
 					state = State.Selected;
 				}
@@ -24,7 +24,7 @@ namespace Game.Scene.MainScene.UI
 			else
 			{
 				m_skinImage.sprite = ResolveGolferIcon(ApplicationManager.assets.golfers[m_id]);
-				if (ApplicationManager.datas.selectedCharacterId == m_id && !ApplicationManager.datas.isSelectedCharacterPremium)
+				if (ApplicationManager.ActiveGolferId == m_id && !ApplicationManager.ActiveGolferIsPremium)
 				{
 					state = State.Selected;
 				}

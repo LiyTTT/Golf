@@ -36,6 +36,13 @@ namespace Game.Scene.MainScene.UI
 		private Action m_onRewarded;
 
 		private bool m_watching;
+		private bool m_granted;
+		private int m_requestId;
+		private string m_placement = "default";
+		private static PopWin s_open;
+		public static bool IsOpen => s_open != null && s_open.gameObject.activeInHierarchy;
+		private void OnEnable() { s_open = this; }
+		private void OnDisable() { m_requestId++; if (s_open == this) s_open = null; }
 
 		private void Awake()
 		{
@@ -103,12 +110,15 @@ namespace Game.Scene.MainScene.UI
 			}
 		}
 
-		public void Show(RewardType type, string title, string content, Action onRewarded)
+		public void Show(RewardType type, string title, string content, Action onRewarded, string placement = "default")
 		{
 			BindRefs();
 			m_rewardType = type;
 			m_onRewarded = onRewarded;
 			m_watching = false;
+			m_granted = false;
+			m_requestId++;
+			m_placement = placement;
 			if (m_jinbi != null)
 			{
 				m_jinbi.SetActive(type == RewardType.Coins);
@@ -149,24 +159,28 @@ namespace Game.Scene.MainScene.UI
 				Debug.LogWarning("[PopWin] MainSceneManager not found");
 				return;
 			}
-			if (!ApplicationManager.canWatchRewardedVideo)
+			if (!ApplicationManager.canWatchRewardedVideo || !Game.Scene.MainScene.MainSceneManager.CanStartRewardPlacement(m_placement))
 			{
 				Debug.LogWarning("[PopWin] rewarded video unavailable");
 				return;
 			}
 			m_watching = true;
+			int requestId = ++m_requestId;
+			Action grant = m_onRewarded;
 			if (m_freeGet != null)
 			{
 				m_freeGet.interactable = false;
 			}
 			sceneManager.ShowRewarded(delegate(RewardedVideoEvent adEvent)
 			{
+				if (!isActiveAndEnabled || requestId != m_requestId || m_granted) return;
 				switch (adEvent)
 				{
 				case RewardedVideoEvent.Rewarded:
-					if (m_onRewarded != null)
+					m_granted = true;
+					if (grant != null)
 					{
-						m_onRewarded();
+						grant();
 					}
 					ApplicationManager.SaveGameDatas();
 					sceneManager.UpdateCurrencies();
@@ -181,7 +195,7 @@ namespace Game.Scene.MainScene.UI
 					}
 					break;
 				}
-			}, false);
+			}, false, placement: m_placement);
 		}
 	}
 }

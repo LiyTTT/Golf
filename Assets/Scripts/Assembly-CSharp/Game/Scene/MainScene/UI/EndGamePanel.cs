@@ -12,8 +12,9 @@ namespace Game.Scene.MainScene.UI
 {
 	public class EndGamePanel : AUIPanel
 	{
-		private const int RewardedCoinMultiplier = 3;
-		private const float StandardClaimDelay = 1.5f;
+		private int RewardedCoinMultiplier = 3;
+		private float StandardClaimDelay = 1.5f;
+		private bool m_rewardEnabled = true;
 
 		[SerializeField]
 		private FeedbackManager feedback;
@@ -217,6 +218,10 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnEnable()
 		{
+			RewardedCoinMultiplier = TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.shot_coins_x3.multiplier") : 3;
+			StandardClaimDelay = TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.shot_coins_x3.claim_delay_ms") / 1000f : 1.5f;
+			m_rewardEnabled = TikTokRuntimeConfig.IsRewardEnabled("R3");
+			if (TikTokRuntimeConfig.IsActive) m_collectCoinsRewardButton.text = "Claim " + RewardedCoinMultiplier + "x";
 			m_hasCollectCoins = false;
 			m_rewardInProgress = false;
 			m_rewardedVideoRewarded = false;
@@ -235,9 +240,9 @@ namespace Game.Scene.MainScene.UI
 			m_topParticles.Play();
 			m_holeMultiplierText.gameObject.SetActive(false);
 			m_multiplierNumberText.gameObject.SetActive(false);
-			m_collectCoinsButton.gameObject.SetActive(false);
-			m_standardClaimReveal = StartCoroutine(RevealStandardClaim());
-			m_collectCoinsRewardButton.gameObject.SetActive(true);
+			m_collectCoinsButton.gameObject.SetActive(!m_rewardEnabled || StandardClaimDelay <= 0);
+			if (m_rewardEnabled && StandardClaimDelay > 0) m_standardClaimReveal = StartCoroutine(RevealStandardClaim());
+			m_collectCoinsRewardButton.gameObject.SetActive(m_rewardEnabled);
 			if (m_takeAgain != null)
 			{
 				m_takeAgain.gameObject.SetActive(false);
@@ -418,7 +423,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			if (m_3coins != null)
 			{
-				m_3coins.text = (m_coinGain * RewardedCoinMultiplier).ToString("n0", ApplicationManager.currentCulture);
+				m_3coins.text = TikTokRuntimeConfig.ClampCoins((double)m_coinGain * RewardedCoinMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			}
 			m_coinGainText.text = (m_coinGain / m_holeScoreMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			if (m_coins != null)
@@ -427,7 +432,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			if (m_takeAgain != null)
 			{
-				m_takeAgain.gameObject.SetActive(holeScore == GameManager.HoleScores.None
+				m_takeAgain.gameObject.SetActive(m_rewardEnabled && holeScore == GameManager.HoleScores.None
 					&& elementType == WorldElement.WorldElementType.Fair);
 			}
 			UICurrencyUpdater.Update(m_coinGain / m_holeScoreMultiplier, m_coinGain / m_holeScoreMultiplier);
@@ -540,7 +545,7 @@ namespace Game.Scene.MainScene.UI
 		private void RefreshClaimButtons()
 		{
 			bool canClaim = !m_hasCollectCoins && !m_rewardInProgress;
-			bool canClaimWithAd = canClaim && ApplicationManager.canWatchRewardedVideo;
+			bool canClaimWithAd = canClaim && m_rewardEnabled && ApplicationManager.canWatchRewardedVideo;
 			m_collectCoinsButton.isInteractable = canClaim;
 			m_collectCoinsRewardButton.isInteractable = canClaimWithAd;
 			if (m_takeAgain != null)
@@ -621,7 +626,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void BeginRewardedClaim(int multiplier)
 		{
-			if (m_hasCollectCoins || m_rewardInProgress || !ApplicationManager.canWatchRewardedVideo)
+			if (m_hasCollectCoins || m_rewardInProgress || !m_rewardEnabled || !ApplicationManager.canWatchRewardedVideo)
 			{
 				return;
 			}
@@ -633,7 +638,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			m_rewardedVideoRewarded = false;
 			int requestId = ++m_rewardRequestId;
-			UIManager.sceneManager.ShowRewarded(adEvent => OnCollectVideoEnd(requestId, multiplier, adEvent));
+			UIManager.sceneManager.ShowRewarded(adEvent => OnCollectVideoEnd(requestId, multiplier, adEvent), placement: "R3");
 		}
 
 		private IEnumerator WaitToCollectCoins(float waitTime)
@@ -692,10 +697,11 @@ namespace Game.Scene.MainScene.UI
 			{
 				HapticFeedback.DoHaptic(HapticFeedback.HapticForce.Light);
 			}
-			UICurrencyUpdater.Update(m_coinGain, m_coinGain * multiplier);
+			int total = TikTokRuntimeConfig.ClampCoins((double)m_coinGain * multiplier);
+			UICurrencyUpdater.Update(m_coinGain, total);
 			UICurrencyUpdater.TriggerUpdate(1f);
 			StartCoroutine(WaitToCollectCoins(1f));
-			m_coinGain *= multiplier;
+			m_coinGain = total;
 		}
 
 		private void UpdateJackpotProgression()
@@ -769,7 +775,7 @@ namespace Game.Scene.MainScene.UI
 				m_jackpotFillBar.fillAmount = 0f;
 				m_jackpotFillBarParticlesContainer.localScale = new Vector3(0f, 1f, 1f);
 				m_jackpotButton.gameObject.SetActive(false);
-				m_collectCoinsRewardButton.gameObject.SetActive(true);
+				m_collectCoinsRewardButton.gameObject.SetActive(m_rewardEnabled);
 				RefreshClaimButtons();
 				m_isJackpotReady = false;
 			}

@@ -85,6 +85,7 @@ namespace Game.Scene.MainScene
 			UI.GetPanel<ClubHousePanel>().Init();
 			UI.GetPopup<CharacterUnlockPopup>().Init();
 			SetSceneReady();
+			TikTokRuntimeConfig.Changed += OnTikTokConfigChanged;
 #if UNITY_WEBGL && WEB_TIKTOK
 			StartTikTokInterstitials();
 #endif
@@ -97,6 +98,7 @@ namespace Game.Scene.MainScene
 
 		public override void OnQuit()
 		{
+			TikTokRuntimeConfig.Changed -= OnTikTokConfigChanged;
 			SidebarWnd.OnSidebarReward -= OnSidebarReward;
 			FeedSubWnd.FeedSubWndCallBack -= OnFeedSubReward;
 			GameManager gameManager = m_gameManager;
@@ -140,6 +142,7 @@ namespace Game.Scene.MainScene
 
 		public void OnGameOver()
 		{
+			ApplicationManager.GolferTrial.CompleteRound();
 			AddDiamonds();
 #if UNITY_WEBGL && WEB_TIKTOK
 			m_tikTokSettlementPlacement = null;
@@ -164,6 +167,8 @@ namespace Game.Scene.MainScene
 		}
 
 		private static bool s_offlineLaunchChecked;
+		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+		private static void ResetOfflineLaunchCheck() { s_offlineLaunchChecked = false; }
 
 		/// <summary>Offer offline earnings once per launch, after loading has finished.</summary>
 		private IEnumerator CheckOfflineEarningsOnLaunch()
@@ -211,7 +216,45 @@ namespace Game.Scene.MainScene
 		// Scales with the next upgrade price (doc 13); was a fixed 3000.
 		public static int RewardedCoinAmount => EconomyRules.RewardedCoinAmount;
 
-		public const int RewardedDiamondAmount = 500;
+		public static int RewardedDiamondAmount => EconomyRules.RewardedDiamondAmount;
+
+		private void LateUpdate()
+		{
+			if (m_mainPanel != null) m_mainPanel.RefreshTrialStatus(UI.IsTrialHudVisible);
+			if (ApplicationManager.GolferTrial.Active || TikTokRuntimeConfig.IsActive) {
+				bool transitionBlocked = false;
+#if UNITY_WEBGL && WEB_TIKTOK
+				transitionBlocked = m_tikTokWorldTransition || m_tikTokAdPausedGame;
+#endif
+				if (m_mainPanel != null && UI.IsLobbyVisible && m_gameManager.IsTeeInputReady && !HUDMgr.IsOpen && !PopWin.IsOpen &&
+					!transitionBlocked && !LoadingScreen.IsVisible && !BlackScreen.IsVisible && !AlertManager.Instance.isOpen &&
+					!AdsManagement.AdsManager.IsRewardInFlight && ApplicationManager.TakeTrialExpiredNotice())
+					Toast.ShowToast("Golfer trial ended. Your previous golfer is back.", ToastLength.LENGTH_SHORT);
+			}
+			if (TikTokRuntimeConfig.IsActive && m_mainPanel != null && Time.unscaledTime >= m_nextDailyRefresh)
+			{
+				m_nextDailyRefresh = Time.unscaledTime + 1f;
+				int today = LocalDailyCounter.Today;
+				if (today != m_rewardEntryDay) { m_rewardEntryDay = today; UpdateCurrencies(); }
+			}
+			if (!TikTokRuntimeConfig.HasPending || m_mainPanel == null || !UI.IsLobbyVisible ||
+				!m_gameManager.IsTeeInputReady || LoadingScreen.IsVisible || BlackScreen.IsVisible ||
+				AdsManagement.AdsManager.IsRewardInFlight || PopWin.IsOpen || HUDMgr.IsOpen || AlertManager.Instance.isOpen) return;
+#if UNITY_WEBGL && WEB_TIKTOK
+			if (m_tikTokSdk != null && (!m_tikTokSdk.IsForeground || m_tikTokSdk.IsFullscreenAdActive)) return;
+#endif
+			TikTokRuntimeConfig.ApplyPendingAtLobby();
+		}
+		private int m_rewardEntryDay;
+		private float m_nextDailyRefresh;
+
+		private void OnTikTokConfigChanged()
+		{
+			UpdateCurrencies();
+			if (!TikTokRuntimeConfig.AdsAllowed) AdsManager.HideBanner();
+		}
+
+		private void OnDestroy() { TikTokRuntimeConfig.Changed -= OnTikTokConfigChanged; }
 
 		private PopWin m_popWin;
 
@@ -227,8 +270,9 @@ namespace Game.Scene.MainScene
 		/// <summary>
 		/// Show the rewarded HUD for rewards such as golfer trials.
 		/// </summary>
-		public void ShowRewardedClaim(string title, string content, Action onRewarded, string successMessage = "Reward claimed.")
+		public void ShowRewardedClaim(string title, string content, Action onRewarded, string successMessage = "Reward claimed.", string placement = "default")
 		{
+			bool granted = false;
 			HUDMessage message = new HUDMessage
 			{
 				Title = title,
@@ -245,7 +289,7 @@ namespace Game.Scene.MainScene
 				CloseOnCancel = true,
 				ConfirmAction = delegate
 				{
-					if (!ApplicationManager.canWatchRewardedVideo)
+					if (!ApplicationManager.canWatchRewardedVideo || !CanStartRewardPlacement(placement))
 					{
 						HUDMgr.ShowHUD(new HUDMessage("Notice", "Ad unavailable. Try again.")
 						{
@@ -258,8 +302,9 @@ namespace Game.Scene.MainScene
 					}
 					ShowRewarded(delegate(RewardedVideoEvent adEvent)
 					{
-						if (adEvent == RewardedVideoEvent.Rewarded)
+						if (adEvent == RewardedVideoEvent.Rewarded && !granted)
 						{
+							granted = true;
 							if (onRewarded != null)
 							{
 								onRewarded();
@@ -274,7 +319,7 @@ namespace Game.Scene.MainScene
 								ConfirmVideo = false
 							});
 						}
-					}, false);
+					}, false, placement: placement);
 				}
 			};
 			HUDMgr.ShowHUD(message);
@@ -282,6 +327,7 @@ namespace Game.Scene.MainScene
 
 		public void ClaimCoinsByRewarded()
 		{
+			if (!TikTokRuntimeConfig.IsRewardEnabled("R6")) { Toast.ShowToast("Coin rewards are disabled.", ToastLength.LENGTH_SHORT); return; }
 			if (!EconomyRules.CanClaimRewardedCoins)
 			{
 				Toast.ShowToast("No more coin rewards today. Come back tomorrow!", ToastLength.LENGTH_SHORT);
@@ -292,39 +338,41 @@ namespace Game.Scene.MainScene
 			Action grant = delegate
 			{
 				EconomyRules.RecordRewardedCoins();
-				ApplicationManager.datas.coins += amount;
+				ApplicationManager.datas.coins = TikTokRuntimeConfig.ClampCoins((double)ApplicationManager.datas.coins + amount);
 			};
 			PopWin popWin = GetPopWin();
 			if (popWin == null)
 			{
 				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
-				ShowRewardedClaim("Get Coins", content, grant);
+				ShowRewardedClaim("Get Coins", content, grant, placement: "R6");
 				return;
 			}
-			popWin.Show(PopWin.RewardType.Coins, "Get Coins", content, grant);
+			popWin.Show(PopWin.RewardType.Coins, "Get Coins", content, grant, "R6");
 		}
 
 		public void ClaimDiamondsByRewarded()
 		{
+			if (!TikTokRuntimeConfig.IsRewardEnabled("R7")) { Toast.ShowToast("Gem rewards are disabled.", ToastLength.LENGTH_SHORT); return; }
 			if (!EconomyRules.CanClaimRewardedDiamonds)
 			{
 				Toast.ShowToast("No more gem rewards today. Come back tomorrow!", ToastLength.LENGTH_SHORT);
 				return;
 			}
-			string content = $"Watch an ad to get {RewardedDiamondAmount.ToString("N0", ApplicationManager.currentCulture)} gems.";
+			int amount = RewardedDiamondAmount;
+			string content = $"Watch an ad to get {amount.ToString("N0", ApplicationManager.currentCulture)} gems.";
 			Action grant = delegate
 			{
 				EconomyRules.RecordRewardedDiamonds();
-				ApplicationManager.datas.diamonds += RewardedDiamondAmount;
+				ApplicationManager.datas.diamonds = TikTokRuntimeConfig.ClampCoins((double)ApplicationManager.datas.diamonds + amount);
 			};
 			PopWin popWin = GetPopWin();
 			if (popWin == null)
 			{
 				Debug.LogWarning("[MainSceneManager] PopWin not found, fallback HUD");
-				ShowRewardedClaim("Get Gems", content, grant);
+				ShowRewardedClaim("Get Gems", content, grant, placement: "R7");
 				return;
 			}
-			popWin.Show(PopWin.RewardType.Diamonds, "Get Gems", content, grant);
+			popWin.Show(PopWin.RewardType.Diamonds, "Get Gems", content, grant, "R7");
 		}
 
 		public void ClaimFreeGiftByRewarded()
@@ -410,6 +458,7 @@ namespace Game.Scene.MainScene
 		{
 			m_mainPanel.CoinPurchase();
 			m_mainPanel.DiamondPurchase();
+			m_mainPanel.RefreshRewardEntries();
 			if (UI.currentPanel is ShopPanel shopPanel)
 			{
 				shopPanel.RefreshCurrencies();
@@ -566,7 +615,7 @@ namespace Game.Scene.MainScene
 
 		public void AddCoins(int coinGain)
 		{
-			ApplicationManager.datas.coins += coinGain;
+			ApplicationManager.datas.coins = TikTokRuntimeConfig.ClampCoins((double)ApplicationManager.datas.coins + coinGain);
 			ApplicationManager.SaveGameDatas();
 		}
 
@@ -586,10 +635,20 @@ namespace Game.Scene.MainScene
 			UI.CloseActivePopup(true);
 		}
 
-		public void ShowRewarded(Action<RewardedVideoEvent> adEvent, bool showLoadingScreen = true, bool openLoadingScreen = false)
+		public static bool CanStartRewardPlacement(string placement)
 		{
-			if (!ApplicationManager.canWatchRewardedVideo)
+			if (!TikTokRuntimeConfig.IsRewardEnabled(placement)) return false;
+			if (placement == "R6") return EconomyRules.CanClaimRewardedCoins;
+			if (placement == "R7") return EconomyRules.CanClaimRewardedDiamonds;
+			return true;
+		}
+
+		public void ShowRewarded(Action<RewardedVideoEvent> adEvent, bool showLoadingScreen = true, bool openLoadingScreen = false, string placement = "default")
+		{
+			if (!ApplicationManager.canWatchRewardedVideo || !CanStartRewardPlacement(placement))
 			{
+				adEvent?.Invoke(RewardedVideoEvent.Failed);
+				adEvent?.Invoke(RewardedVideoEvent.Closed);
 				return;
 			}
 			// Editor mode grants the simulated reward immediately.
@@ -598,7 +657,7 @@ namespace Game.Scene.MainScene
 				ProcessingPopup popup = UI.OpenPopup<ProcessingPopup>();
 				popup.message = "Watch an ad to claim your reward.";
 			}
-			AdsManager.ShowRewardedVideo(adEvent);
+			AdsManager.ShowRewardedVideo(placement, adEvent);
 		}
 
 		public void OpenSettingsPanel()

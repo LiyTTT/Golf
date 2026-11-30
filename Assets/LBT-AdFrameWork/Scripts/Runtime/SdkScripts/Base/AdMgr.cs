@@ -266,6 +266,7 @@ namespace LBT.AdFrame {
 		}
 
 		public void ShowBanner(AdSlotType slot = AdSlotType.Banner) {
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 			if (CurLimit.CanShowSlot(slot)) {
 				CurSdk.ShowBannerAd();
 			}
@@ -274,6 +275,7 @@ namespace LBT.AdFrame {
 		#region 其他原生
 		public static int OtherNativeShowTimer = 0; //其他原生显示次数
 		public void ShowNative(NativeType _nativeType = NativeType.Other) {
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 			Debug.Log($"{Const.AdFrameName} {_nativeType} Native ");
 			var slot = AdSlotTypeUtility.FromNativeType(_nativeType);
 			if (!CurLimit.CanShowSlot(slot)) {
@@ -284,12 +286,14 @@ namespace LBT.AdFrame {
 		#endregion
 
 		public void ShowReward(Action _rewardSuccess = null) {
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) { InvokeOnRewardError(); return; }
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Reward)) {
 				return;
 			}
 			CurSdk.Reward(_rewardSuccess);
 		}
 		public void ShowInsert() {
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Insert)) {
 				return;
 			}
@@ -302,6 +306,7 @@ namespace LBT.AdFrame {
 		}
 
 		public void ShowSplash() {
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) return;
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Splash)) {
 				return;
 			}

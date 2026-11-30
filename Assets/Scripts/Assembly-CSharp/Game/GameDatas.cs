@@ -995,6 +995,7 @@ namespace Game
 			{
 				// Persist the server save locally.
 				m_savedDatas = savedDatas;
+				ApplicationManager.NormalizeOwnedGolferSelection();
 				SavedDatas.SaveDatas(m_savedDatas);
 				UnityEngine.Debug.Log("[GameDatas] Applied the server save.");
 			}
@@ -1002,6 +1003,8 @@ namespace Game
 			{
 				// Load the local save when there is no cloud save and upload it after login.
 				m_savedDatas = SavedDatas.LoadDatas();
+				ApplicationManager.NormalizeOwnedGolferSelection();
+				if (dirty) SavedDatas.SaveDatas(m_savedDatas);
 #if UNITY_EDITOR || WEB_TT || WEB_WEIXIN
 				if (Game.Net.MiniGameAccountService.IsLoggedIn)
 				{

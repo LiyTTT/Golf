@@ -12,6 +12,12 @@ public enum Scale {
 }
 
 public class HUDMgr {
+	public static bool IsOpen {
+		get {
+			foreach (var entry in PromptWndDict) if (entry.Value != null && entry.Value.gameObject.activeInHierarchy) return true;
+			return false;
+		}
+	}
 	private static HUDWnd hudWndPrefab;
 	private static Transform hudParent;
 	private static Queue<HUDWnd> promptQueue = new Queue<HUDWnd>();

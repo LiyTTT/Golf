@@ -6,6 +6,21 @@ namespace Game
 	public sealed class TikTokInterstitialSettings
 	{
 		public bool enabled = true;
+		public bool i1Enabled = true;
+		public bool i2Enabled = true;
+		public bool i3Enabled = true;
+		public bool i4Enabled = true;
+
+		internal bool IsPlacementEnabled(TikTokInterstitialPlacement placement)
+		{
+			switch (placement) {
+				case TikTokInterstitialPlacement.I1: return i1Enabled;
+				case TikTokInterstitialPlacement.I2: return i2Enabled;
+				case TikTokInterstitialPlacement.I3: return i3Enabled;
+				case TikTokInterstitialPlacement.I4: return i4Enabled;
+				default: return false;
+			}
+		}
 		public int protectedShots = 5;
 		public float startupForegroundSeconds = 60f;
 		public int settlementEveryShots = 3;
@@ -81,18 +96,18 @@ namespace Game
 				cooldown = Math.Max(cooldown, settings.clubReturnCooldownSeconds);
 			}
 
-			return settings.enabled &&
+			return settings.enabled && settings.IsPlacementEnabled(placement) &&
 				lifetimeShots > Math.Max(0, settings.protectedShots) &&
 				foregroundTime - m_firstLobbyForegroundTime >= Math.Max(0f, settings.startupForegroundSeconds) &&
 				now - m_lastClosedTime >= cooldown &&
 				now - lastRewardCompleted >= Math.Max(0f, settings.rewardedCooldownSeconds) &&
 				m_sessionImpressions < settings.sessionLimit &&
-				(currentUtcDay > utcDay ? 0 : dailyImpressions) < settings.dailyLimit;
+				(currentUtcDay != utcDay ? 0 : dailyImpressions) < settings.dailyLimit;
 		}
 
 		internal void RecordImpression(double now, int currentUtcDay)
 		{
-			if (currentUtcDay > utcDay)
+			if (currentUtcDay != utcDay)
 			{
 				utcDay = currentUtcDay;
 				dailyImpressions = 0;

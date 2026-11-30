@@ -56,7 +56,6 @@ namespace Game
 
 		private static Action<InterstitialEvent> interstitialCallback { get; set; }
 
-		private static Action<RewardedVideoEvent> rewardedVideoCallback { get; set; }
 
 		public static bool isInterstitialReady()
 		{
@@ -126,33 +125,21 @@ namespace Game
 
 		public static void ShowRewardedVideo(Action<RewardedVideoEvent> onEvent)
 		{
-			rewardedVideoCallback = onEvent;
-			AdsManagement.AdsManager.ShowRewardedVideo(OnRewardedVideoEvent);
+			ShowRewardedVideo("default", onEvent);
 		}
 
 		public static void ShowRewardedVideo(string placementId, Action<RewardedVideoEvent> onEvent)
 		{
-			rewardedVideoCallback = onEvent;
-			AdsManagement.AdsManager.ShowRewardedVideo(placementId, OnRewardedVideoEvent);
+			AdsManagement.AdsManager.ShowRewardedVideo(placementId, adEvent => {
+				if (adEvent == RewardedVideoEvent.Opened) ApplicationManager.MuteSound();
+				if (adEvent == RewardedVideoEvent.Closed) ApplicationManager.UnMuteSound();
+				onEvent?.Invoke(adEvent);
+			});
 		}
 
 		public static bool isRewardedVideoPlacementCapped(string placementid)
 		{
 			return AdsManagement.AdsManager.isRewardedVideoPlacementCapped(placementid);
-		}
-
-		private static void OnRewardedVideoEvent(RewardedVideoEvent AdEvent)
-		{
-			switch (AdEvent)
-			{
-			case RewardedVideoEvent.Opened:
-				ApplicationManager.MuteSound();
-				break;
-			case RewardedVideoEvent.Closed:
-				ApplicationManager.UnMuteSound();
-				break;
-			}
-			rewardedVideoCallback(AdEvent);
 		}
 
 		public static void ShowBannerBottom(bool smartBanner = false)

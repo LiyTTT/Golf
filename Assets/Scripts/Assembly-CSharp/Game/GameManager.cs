@@ -194,9 +194,7 @@ namespace Game
 
 		public int lastEarnedDiamonds { get; private set; }
 
-#if UNITY_WEBGL && WEB_TIKTOK
 		internal bool IsTeeInputReady { get; private set; }
-#endif
 
 		private bool m_canOrbitShot
 		{
@@ -329,9 +327,7 @@ namespace Game
 			{
 				return;
 			}
-#if UNITY_WEBGL && WEB_TIKTOK
 			IsTeeInputReady = false;
-#endif
 			float bounciness = ApplicationManager.config.game.GetBounciness(ApplicationManager.datas.bounceLevel * m_bounceMultiplier);
 			m_greenMaterial.bounciness = bounciness / 2f;
 			m_bounceMaterial.bounciness = bounciness;
@@ -393,6 +389,7 @@ namespace Game
 		{
 			if (m_gameState == GameState.None)
 			{
+				ApplicationManager.GolferTrial.BeginRound();
 				if (m_forcePerfect)
 				{
 					StartPerfectGame();
@@ -823,13 +820,13 @@ namespace Game
 			{
 				ApplicationManager.datas.SetWorldBestScore(ApplicationManager.datas.selectedWorldId, GetScore());
 			}
-			if (ApplicationManager.datas.isSelectedCharacterPremium)
+			if (ApplicationManager.ActiveGolferIsPremium)
 			{
-				AnalyticsManager.NewDesignEvent("character", "favorite", ApplicationManager.assets.premiumGolfers[ApplicationManager.datas.selectedCharacterId].name);
+				AnalyticsManager.NewDesignEvent("character", "favorite", ApplicationManager.assets.premiumGolfers[ApplicationManager.ActiveGolferId].name);
 			}
 			else
 			{
-				AnalyticsManager.NewDesignEvent("character", "favorite", ApplicationManager.assets.golfers[ApplicationManager.datas.selectedCharacterId].name);
+				AnalyticsManager.NewDesignEvent("character", "favorite", ApplicationManager.assets.golfers[ApplicationManager.ActiveGolferId].name);
 			}
 			AnalyticsManager.NewDesignEvent("end_distance", GetScore());
 			StartCoroutine(WaitForStop(time));
@@ -877,9 +874,7 @@ namespace Game
 				UpdateGolfer();
 			}
 			m_gameState = GameState.None;
-#if UNITY_WEBGL && WEB_TIKTOK
 			IsTeeInputReady = false;
-#endif
 			m_holeScore = HoleScores.None;
 			m_isPerfectShot = false;
 			m_golferParent.localPosition = m_golferBasePosition;
@@ -918,9 +913,7 @@ namespace Game
 				m_shotArea.ResetTouchState(false);
 			}
 			m_shotArea.onPress.AddListener(PrepareShot);
-#if UNITY_WEBGL && WEB_TIKTOK
 			IsTeeInputReady = true;
-#endif
 		}
 
 		private void UpdateDistance()
@@ -951,7 +944,7 @@ namespace Game
 			{
 				UnityEngine.Object.Destroy(m_golfer.gameObject);
 			}
-			GameAssets.GolferData[] list = ApplicationManager.datas.isSelectedCharacterPremium
+			GameAssets.GolferData[] list = ApplicationManager.ActiveGolferIsPremium
 				? ApplicationManager.assets.premiumGolfers
 				: ApplicationManager.assets.golfers;
 			if (list == null || list.Length == 0)
@@ -959,9 +952,10 @@ namespace Game
 				Debug.LogError("GameAssets has no golfers configured");
 				return;
 			}
-			int characterId = ApplicationManager.datas.selectedCharacterId;
+			int characterId = ApplicationManager.ActiveGolferId;
 			if (characterId < 0 || characterId >= list.Length)
 			{
+				if (ApplicationManager.GolferTrial.Active) { ApplicationManager.CancelPremiumCharacterTryFlag(); UpdateGolfer(); return; }
 				characterId = 0;
 				ApplicationManager.datas.selectedCharacterId = 0;
 				ApplicationManager.datas.isSelectedCharacterPremium = false;

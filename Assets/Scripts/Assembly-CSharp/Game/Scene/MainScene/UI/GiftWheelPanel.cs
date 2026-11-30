@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace Game.Scene.MainScene.UI
 {
-	public class GiftWheelPanel : AUIPanel
+	public partial class GiftWheelPanel : AUIPanel
 	{
 		[SerializeField]
 		private PushButton m_closeButton;
@@ -164,6 +164,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnEnable()
 		{
+			ResetTikTokWheelState();
 			int lightCount = 0;
 			if (m_leftLightsAnim != null && m_rightLightsAnim != null)
 			{
@@ -206,12 +207,17 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnDisable()
 		{
+			CancelTikTokWheelOperations();
 			m_sunBurst.DOKill();
 			base.OnDisable();
 		}
 
 		private IEnumerator CheckFreeGift()
 		{
+			if (m_tikTokWheelMode) {
+				var interval = new WaitForSecondsRealtime(1);
+				while (true) { RefreshTikTokWheel(); yield return interval; }
+			}
 			m_divideTimeButton.gameObject.SetActive(true);
 			if (m_wheelReadyText != null)
 			{
@@ -266,6 +272,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void Spin()
 		{
+			if (m_tikTokWheelMode) { BeginTikTokSpin(false); return; }
 			ShowWheelDisplay();
 			if (m_wheelReadyText != null)
 			{
@@ -291,6 +298,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void DivideTime()
 		{
+			if (m_tikTokWheelMode) { RequestTikTokWheelAd(false); return; }
 			if (!ApplicationManager.canWatchRewardedVideo)
 			{
 				return;
@@ -306,6 +314,13 @@ namespace Game.Scene.MainScene.UI
 
 		private void StopSpin()
 		{
+			if (m_tikTokWheelMode) {
+				if (!m_tikTokSpinning) return;
+				m_tikTokSpinning = false;
+				m_tikTokRevealing = true;
+				m_tikTokShowingPrize = true;
+				m_giftIndex = -1;
+			}
 			m_sunBurst.DOKill();
 			m_sunBurst.DORotate(new Vector3(0f, 0f, 360f), 20f, RotateMode.LocalAxisAdd).SetEase(Ease.Linear).SetLoops(-1, LoopType.Incremental);
 			for (int i = 0; i < m_leftLightsAnim.Length; i++)
@@ -322,7 +337,7 @@ namespace Game.Scene.MainScene.UI
 				}
 			}
 			GetGift();
-			m_closeButton.isInteractable = true;
+			m_closeButton.isInteractable = !m_tikTokWheelMode;
 			StartCoroutine(StopSpinSequence());
 		}
 
@@ -336,26 +351,31 @@ namespace Game.Scene.MainScene.UI
 				m_portraitWheelDisplay.SetActive(false);
 				m_endWheelGift.gameObject.SetActive(true);
 			}
-			m_collectButton.isInteractable = true;
+			m_collectButton.isInteractable = !m_tikTokWheelMode;
 			if (m_collectX2Button != null)
 			{
-				m_collectX2Button.isInteractable = true;
+				m_collectX2Button.isInteractable = !m_tikTokWheelMode;
 			}
 			m_hasSpin = true;
 			m_endSpinGiftSequence.Restart();
 			yield return new WaitForSeconds(m_endSpinGiftSequence.Duration());
 			m_giftParticles.Play();
 			UISounds.PlayCongratulationSound();
+			if (m_tikTokWheelMode) { m_tikTokRevealing = false; RefreshTikTokWheel(); }
 		}
 
 		private void GetGift()
 		{
+			if (m_tikTokWheelMode) {
+				if (m_tikTokPrizeGranted) return;
+				m_tikTokPrizeGranted = true;
+			}
 			var gifts = ApplicationManager.config != null && ApplicationManager.config.game != null
 				? ApplicationManager.config.game.wheelGifts
 				: null;
 			if (gifts == null || m_giftIndex < 0 || m_giftIndex >= gifts.Length)
 			{
-				UIManager.sceneManager.ResetFreeGift();
+				if (!m_tikTokWheelMode) UIManager.sceneManager.ResetFreeGift();
 				return;
 			}
 			switch (gifts[m_giftIndex].type)
@@ -394,11 +414,14 @@ namespace Game.Scene.MainScene.UI
 				UIManager.sceneManager.UpdateBall();
 				break;
 			}
-			UIManager.sceneManager.ResetFreeGift();
+			if (!m_tikTokWheelMode || m_tikTokFreeSpin) UIManager.sceneManager.ResetFreeGift();
+			if (m_tikTokWheelMode) ApplicationManager.SaveGameDatas();
 		}
 
 		private void Collect()
 		{
+			if (m_tikTokWheelMode && (m_tikTokSpinning || m_tikTokAdPending || m_tikTokRevealing || !m_tikTokShowingPrize)) return;
+			if (m_tikTokWheelMode) { m_tikTokRevealing = true; RefreshTikTokWheel(); }
 			m_freeGiftActivated = false;
 			m_collectButton.isInteractable = false;
 			if (m_collectX2Button != null)
@@ -419,6 +442,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void CollectX2()
 		{
+			if (m_tikTokWheelMode) { RequestTikTokWheelAd(true); return; }
 			if (!ApplicationManager.canWatchRewardedVideo)
 			{
 				return;

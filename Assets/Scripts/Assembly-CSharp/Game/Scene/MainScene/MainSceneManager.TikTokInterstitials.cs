@@ -12,7 +12,6 @@ namespace Game.Scene.MainScene
 {
 	public sealed partial class MainSceneManager
 	{
-		private const string TikTokDailyDayKey = "TikTokInterstitialUtcDay";
 		private const string TikTokDailyCountKey = "TikTokInterstitialDailyCount";
 
 		private static TikTokInterstitialPolicy s_tikTokPolicy;
@@ -47,7 +46,7 @@ namespace Game.Scene.MainScene
 			if (s_tikTokPolicy == null)
 			{
 				s_tikTokPolicy = new TikTokInterstitialPolicy(
-					PlayerPrefs.GetInt(TikTokDailyDayKey), PlayerPrefs.GetInt(TikTokDailyCountKey));
+					LocalDailyCounter.Today, LocalDailyCounter.Get(TikTokDailyCountKey));
 			}
 
 			m_tikTokSdk.ReturnedFromBackground += OnTikTokResume;
@@ -111,7 +110,7 @@ namespace Game.Scene.MainScene
 		{
 			return UI.IsLobbyVisible && m_gameManager.IsTeeInputReady &&
 				!m_tikTokWorldTransition && !LoadingScreen.IsVisible && !BlackScreen.IsVisible &&
-				!AlertManager.Instance.isOpen;
+				!AlertManager.Instance.isOpen && !AdsManagement.AdsManager.IsRewardInFlight && !PopWin.IsOpen && !HUDMgr.IsOpen;
 		}
 
 		internal void NoteTikTokSettlement(TikTokInterstitialPlacement placement)
@@ -193,7 +192,7 @@ namespace Game.Scene.MainScene
 
 			if (!s_tikTokPolicy.CanShow(placement, ApplicationManager.config.TikTokInterstitials,
 				ApplicationManager.datas.lifetimeShots, Time.realtimeSinceStartupAsDouble, m_tikTokSdk.ForegroundTime,
-				m_tikTokSdk.LastRewardedCompletionTime, CurrentTikTokUtcDay()))
+				m_tikTokSdk.LastRewardedCompletionTime, LocalDailyCounter.Today))
 			{
 				return;
 			}
@@ -206,19 +205,11 @@ namespace Game.Scene.MainScene
 					return;
 				}
 
-				s_tikTokPolicy.RecordImpression(Time.realtimeSinceStartupAsDouble, CurrentTikTokUtcDay());
-				PlayerPrefs.SetInt(TikTokDailyDayKey, s_tikTokPolicy.utcDay);
-				PlayerPrefs.SetInt(TikTokDailyCountKey, s_tikTokPolicy.dailyImpressions);
-				PlayerPrefs.Save();
+				s_tikTokPolicy.RecordImpression(Time.realtimeSinceStartupAsDouble, LocalDailyCounter.Today);
+				LocalDailyCounter.Set(TikTokDailyCountKey, s_tikTokPolicy.dailyImpressions);
 				Debug.Log($"[TikTok] Interstitial {placement} closed.");
 				AnalyticsManager.NewDesignEvent("ad_shown_interstitial", true, true, true);
 			});
-		}
-
-		private static int CurrentTikTokUtcDay()
-		{
-			DateTime utc = DateTime.UtcNow;
-			return utc.Year * 10000 + utc.Month * 100 + utc.Day;
 		}
 
 		private void PauseForTikTokInterstitial()

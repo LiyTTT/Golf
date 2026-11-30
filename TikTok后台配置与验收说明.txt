@@ -1,0 +1,166 @@
+Golf 第一、二批：TikTok 后台配置与验收说明
+日期：2026-11-30
+
+一、适用范围
+仅海外 TikTok：game_id=KLT-1010，channel=19。
+国内抖音/微信/Android 的登录与参数不因这些后台键改变。
+需要先发布含本批代码的新包；此后修改已支持的参数无需重新打包。
+本文未涉及的功能仍使用当前项目逻辑，不表示方案网站的全部功能已实现。
+
+二、后台怎么填写
+在现有游戏配置后台选择 KLT-1010、渠道 19，为每个需要覆盖的参数增加一条配置记录。
+configuration_key：填写下表完整键名，区分大小写，不加前后空格。
+configuration_value：填写字符串。开关填 1/0（也接受 true/false），数字使用英文小数点。
+state：填 1 表示该配置记录启用；0 表示不采用该记录，使用包内默认值。
+explanation：可填写中文用途，仅给运营查看，不参与客户端计算。
+不需要把网站整份嵌套 JSON 填进一条记录；价格档位数组是唯一的 JSON 数组值。
+
+示例：每次激励领宝石改成 80，其他参数保持默认：
+{
+  "configuration_key": "rewarded.gem_plus.amount",
+  "configuration_value": "80",
+  "state": 1,
+  "explanation": "每次激励领取宝石数量"
+}
+
+客户端复用已有 TikTok 登录返回中的 config 数组，不额外请求配置接口。
+每次启动从包内默认值开始；登录成功返回后，在无挥杆/飞行、无弹窗/广告的主界面应用。
+登录失败、config 缺失或为空、记录停用、值不合法时，使用对应包内默认值。
+不读取上次登录的配置缓存。已经弹出的奖励和正在看的广告锁定旧金额，之后的入口用新值。
+同一键存在多条启用记录时按返回顺序取最后一条；最后一条若非法，该键回退默认值。
+停用记录不会覆盖前面仍启用的同名记录，因此后台每个键应只保留一条启用记录。
+修改后需彻底退出并重开小游戏完成新一轮登录，单纯切后台再回来不会重新请求配置。
+
+三、完整支持清单（42 个键）
+格式：完整键名 | 类型 | 默认值 | 允许范围/单位 | 含义
+
+ads_enabled | bool | 1 | 0/1 | 全局广告；关闭也禁止编辑器模拟奖励
+interstitial.enabled | bool | 1 | 0/1 | 全部 I1-I4 插屏
+interstitial.i1_enabled | bool | 1 | 0/1 | 普通结算结束、返回开球界面后的插屏
+interstitial.i2_enabled | bool | 1 | 0/1 | 现有球手/星球解锁流程结束后的插屏
+interstitial.i3_enabled | bool | 1 | 0/1 | 从俱乐部返回开球界面后的插屏
+interstitial.i4_enabled | bool | 1 | 0/1 | 后台返回时的插屏
+newbie_protect.shots | int | 5 | 0-10000 杆 | 生涯前 N 杆不出插屏
+newbie_protect.seconds | float | 60 | 0-86400 秒 | 首次开球界面可操作后，累计前台时间保护
+interstitial.every_n_shots | int | 3 | 2-10000 杆 | 仅 I1 的机会间隔，不改变结算界面出现频率
+interstitial.cooldown_seconds | float | 30 | 30-86400 秒 | 插屏关闭后的统一冷却，最少 30 秒
+interstitial.skip_after_rewarded_seconds | float | 20 | 0-86400 秒 | 激励完成后跳过插屏的时间
+interstitial.club_return_every_n | int | 3 | 1-10000 次 | 每 N 次从真实俱乐部返回判断一次 I3
+interstitial.club_return_cooldown_seconds | float | 45 | 0-86400 秒 | I3 冷却，仍至少受全局 30 秒限制
+interstitial.on_resume_after_seconds | float | 60 | 0-86400 秒 | 离开超过此时长才判断 I4
+interstitial.max_per_session | int | 25 | 0-10000 次 | 本次运行插屏上限，0=不允许
+interstitial.max_per_day | int | 50 | 0-10000 次 | 本地自然日插屏上限，0=不允许
+rewarded.free_upgrade.enabled | bool | 1 | 0/1 | R1 缺金币时的广告免费升级
+rewarded.free_upgrade.daily_cap_per_stat | int | 5 | 0-10000 次 | 力量、速度、弹跳分别计数，0=不允许
+rewarded.shot_coins_x3.enabled | bool | 1 | 0/1 | R3 现有结算激励领取入口
+rewarded.shot_coins_x3.multiplier | int | 3 | 1-10 倍 | 本杆最终到账为基础金币的该倍数
+rewarded.shot_coins_x3.claim_delay_ms | int | 1500 | 0-10000 毫秒 | 普通领取出现延迟；关 R3/全局广告后立即普通领取
+rewarded.coin_plus.enabled | bool | 1 | 0/1 | R6 金币+及现有领金币入口
+rewarded.coin_plus.reward_x_next_upgrade_cost | int | 2 | 1-10 倍 | 取三项属性下一级价格中最低的价格乘此倍数
+rewarded.coin_plus.min_amount | int | 200 | 1-1000000 金币 | R6 最低奖励
+rewarded.coin_plus.daily_cap | int | 10 | 0-10000 次 | R6 每日上限，多个入口共用，0=不允许
+rewarded.gem_plus.enabled | bool | 1 | 0/1 | R7 宝石+及现有领宝石入口
+rewarded.gem_plus.amount | int | 50 | 1-1000000 宝石 | 每次激励领宝石数量；本批海外默认由500改为50
+rewarded.gem_plus.daily_cap | int | 5 | 0-10000 次 | R7 每日上限，0=不允许
+rewarded.offline_x3.enabled | bool | 1 | 0/1 | R9 离线收益激励加倍；关后仍可立即普通领取
+rewarded.offline_x3.multiplier | int | 3 | 1-10 倍 | 离线收益激励倍率
+offline.enabled | bool | 1 | 0/1 | 是否计算并弹出离线收益
+offline.min_minutes | float | 5 | 0-1440 分钟 | 最低离线时间，小于此时长不弹
+offline.max_hours | float | 2 | 0-24 小时 | 最多累计时间；0=无收益
+offline.rate_of_avg_shot | float | 0.5 | 0-10 | 每分钟收益/近期平均每杆金币的系数；0=无收益
+economy.first_upgrade_free | bool | 1 | 0/1 | 新用户三项属性中第一次升级免费
+economy.upgrade_base_cost | int | 50 | 1-1000000 金币 | 零级升一级价格
+economy.upgrade_price_tiers | JSON数组 | 见下文 | 1-32 档 | 升级价格的分段倍率
+rewarded.golfer_trial.enabled | bool | 1 | 0/1 | R4球手激励试用；关闭不收回已获得的试用
+rewarded.golfer_trial.shots | int | 3 | 1-20 完整回合 | 一次广告授予的试用次数；已获得的次数不追溯修改
+gift_wheel.cooldown_seconds | int | 14400 | 60-604800 秒 | 免费转盘冷却，默认四小时
+rewarded.gift_wheel_respin.enabled | bool | 1 | 0/1 | R5转盘看广告再转一次，沿用现有奖池
+rewarded.gift_wheel_reduce_cooldown.enabled | bool | 1 | 0/1 | R5看广告将剩余转盘等待减半
+
+价格档位默认值（作为 configuration_value 填入此数组文本）：
+[{"from_level":0,"x":1.15},{"from_level":10,"x":1.2},{"from_level":20,"x":1.25}]
+每档必须有整数 from_level 与数字 x，第一档等级为0，后续等级严格递增且不超过10000。
+x 范围为1-10，档位非法时整个数组回退默认值；只接受上述数组，不接受另一层对象。
+from_level=10 表示当前等级从10开始，计算下一次升级价格时使用该档倍率。
+保留原项目浮点取整规则；默认当前等级0/1/10/20/21的升级价约为50/58/202/1252/1566。
+极端奖励或价格达到 int 上限时饱和，不允许整数溢出变负数。
+
+重要：
+1. 次数参数必须为整数，0用于关闭领取机会；填负数、超范围或NaN/Infinity均不会强行采用。
+2. 每日次数在玩家设备当地零点重置。会话上限不因跨零点恢复。
+3. 首次升级本批代码时，保留已有本地次数并标记今天，下一次当地零点才归零。
+4. 调低上限不会清次数，已用次数达到新上限就不能继续领取；加大奖励不会补发旧奖励。
+5. 广告失败、提前关闭不发额外奖、不消耗次数；重复回调只结算一次。
+6. R1关闭或次数用完后，缺币升级仍可引导R6；R6也关闭/用完时按钮置灰，正常攒币升级仍可用。
+7. I1保留原有第6、9、12…杆的默认插屏机会，仍受实际流程、首次60秒、冷却和上限约束。
+   结算界面仍每杆出现。激励直接回主界面时不追加该次I1，任何挥杆、飞行、其他弹窗期间不插入。
+8. 离线收益与本次I4互斥；离线收益为近期每杆金币指数平均×系数×离线分钟，按整数向下取整。
+9. 下发晚于启动离线弹窗时，已显示的离线奖励按旧参数领取，新参数从后续机会开始使用。
+10. 自然日按设备当地日期计算，本批没有新增服务端防改时间校验。
+
+四、三个常用后台操作
+A. 关闭所有插屏，保留激励：interstitial.enabled=0，state=1。
+   需要关闭所有广告时才用 ads_enabled=0，state=1。
+B. 每次宝石奖励设为50：rewarded.gem_plus.amount=50，state=1。
+C. 恢复包内默认值：删除该参数记录或设state=0；同名其他启用记录也应停用。
+   将 interstitial.enabled 的state设为0会恢复默认开启，不等于关闭插屏。
+   配置采用新一轮登录的返回内容，下次完全重启生效。
+
+五、编辑器预览（本批提供，不是GM面板）
+1. 直接进入Play Mode，默认自动启用TikTok包内参数，包括三回合球手试用和剩余次数提示。
+   无需清档，也不需要先打开预览窗口。此默认预览不向TikTok后台发起登录请求。
+2. 需要测试非默认值时，打开 Tools > Golf > TikTok Config Preview，粘贴完整登录JSON或config数组。示例：
+{"config":[{"configuration_key":"ads_enabled","configuration_value":"0","state":1}]}
+3. 点击 Queue preview configuration，回到无弹窗的开球界面，等待Pending变为False。
+4. TikTok规则包括50宝石默认值和当地自然日次数；编辑器模拟奖励同样遵守开关。
+5. Queue package defaults可排队恢复TikTok包内默认值；停止Play Mode后不保留本次临时覆盖值。
+6. 要验证国内旧规则，可取消 Use TikTok defaults automatically on next Play，重新Play生效。
+   这个选项只保存在编辑器偏好中，不会改变国内包或TikTok正式包。
+预览工具本身不登录、不请求网络、不写GameConfig.asset、不清档；正常游戏启动原有的国内编辑器
+登录/云存档流程并未被改动。如果要做完全本地的新用户测试，启动前先按本聊天之前的方法备份清档并断网。
+预览过程真实领取的本地奖励/次数属于普通存档行为，停止Play不会撤销这些测试进度。
+
+六、自动检查与手动验收
+退出Play Mode，执行 Tools > Golf > Run TikTok Config Checks。
+自动检查覆盖参数默认值、非法输入、重复记录、跨地区小数解析、价格分档、编辑器广告开关、次数上限、
+旧次数迁移、跨本地日期、I1节奏、新手保护、冷却、独立I2开关、每日/会话上限。
+检查不访问网络或云存档，临时修改的测试计数/配置在finally中恢复。
+第二批另执行 Tools > Golf > Run TikTok Second Batch Checks，检查试用完整回合计数、存档隔离、取消/替换、
+过期恢复、转盘冷却/减半、异常时钟及第二批配置。仅在Edit Mode运行，不改实际存档。
+
+本地手动验收：
+- 新用户第一次任意属性免费且只一次；关economy.first_upgrade_free后用正常价格。
+- R1各项上限、R6跨入口共享上限、R7每次50及每日5次，失败不计数。
+- R3默认三倍；改倍率后按钮、显示金额、到账一致；关闭后普通领取立即可见。
+- R9相同检查；未到5分钟或无历史每杆收益时不弹；激励失败仍能普通领。
+- 广告/弹窗/飞行中排队改配置，当前金额不变，回主界面后下一次入口使用新值。
+- 本地零点后次数恢复，会话插屏次数不恢复；重新进游戏仍保留当天已用次数。
+- 球手试用显示TRIAL 3/3；完成一整回合才扣一次，推杆/重试不另扣，未结算切换星球/界面不扣。
+- 三次用完返回开球时恢复原永久球手并提示一次；试用不会写成永久选择，退出游戏清掉剩余试用。
+- 选择已拥有球手取消试用；不同未拥有球手可替换试用，同一试用目标不能重复刷新次数。
+- 试用目标在正常流程正式解锁时转为永久选择；普通/高级球手都走现有模型和属性。
+- 免费转盘到点可转，开始冷却仅在免费旋转成功发奖后；广告再转不重置免费倒计时。
+- 转盘广告减半以广告完成时的剩余秒数计算，奇数向上取整；失败/提前关闭不减时、不再转。
+- R4/R5两个开关及全局广告关闭后相应入口消失/禁用；免费转盘仍可正常领取。
+
+TikTok真机验收（编译/本地自动检查无法代替）：
+- KLT-1010、channel19登录确实返回这些键；成功/失败/缺config三种情况。
+- I1/I2/I3/I4真实广告请求、冷却、关闭后游戏/声音/输入恢复。
+- R1/R3/R4/R5/R6/R7/R9完整观看发奖、提前关闭/断网不发额外奖励，不重复发奖。
+- 离开超过60秒回前台判断I4，离线超过5分钟有收益时优先离线弹窗。
+- 后台停用/改参数后彻底重启，确认客户端实际行为符合下发值。
+
+七、本批明确未接入的键/功能
+没有独立刷新纪录弹窗、纪录奖励、关闭升级面板事件，不支持对应网站占位键。
+没有实现300秒金币x2：当前“收益加成”仍按原有金球奖励运行。
+礼盒仍是原有四小时冷却转盘，不支持gift_box的180秒开箱参数。
+球手试用已接入上述rewarded.golfer_trial.*键，不支持无rewarded前缀的golfer_trial.shots。
+未新增按分钟计时的球手/九档里程碑/美术资源。
+Banner实际展示、收益回传、AB分组、配置版本、后台发布回滚、GM按钮和自动40杆均留后续批次。
+不要在后台填写这些尚未支持的键来验收本批。
+
+八、第二批后台已填写（2026-11-30）
+KLT-1010，TikTok渠道19，记录623-627，state均为1，值依次为1、3、14400、1、1。
+当前共42条。此后台的“全渠道”此前实测未包含TikTok，后续请明确选择TikTok并以登录返回为准。
+调整试用次数仅影响之后新获得的试用；调整转盘冷却会按原存档上次免费领取时间重新计算剩余时间。
+金球沿用现有金币三倍；本批没有新增五分钟金币双倍，也没有改变金球库存或属性。

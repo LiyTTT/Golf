@@ -168,8 +168,9 @@ namespace Game.Scene.MainScene.UI
 
 		private void ChooseGolfer()
 		{
-			if (m_characterUnlocked != ApplicationManager.datas.selectedCharacterId && m_characterUnlocked != -1)
+			if (m_characterUnlocked != -1)
 			{
+				ApplicationManager.CancelPremiumCharacterTryFlag();
 				ApplicationManager.datas.selectedCharacterId = m_characterUnlocked;
 				ApplicationManager.datas.isSelectedCharacterPremium = false;
 				UIManager.sceneManager.UpdateGolfer();

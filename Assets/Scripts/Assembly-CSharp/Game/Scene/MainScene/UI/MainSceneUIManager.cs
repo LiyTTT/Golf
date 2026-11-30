@@ -4,10 +4,11 @@ namespace Game.Scene.MainScene.UI
 {
 	public sealed class MainSceneUIManager : AUIManager
 	{
-#if UNITY_WEBGL && WEB_TIKTOK
 		internal bool IsLobbyVisible => currentPanel is FakeMainPanel &&
 			currentPanel.isActiveAndEnabled && activePopup == null;
+		internal bool IsTrialHudVisible => activePopup == null && (currentPanel is FakeMainPanel || currentPanel is GamePanel);
 
+#if UNITY_WEBGL && WEB_TIKTOK
 		public override void Back()
 		{
 			if (!sceneManager.IsTikTokInterstitialBlockingInput)

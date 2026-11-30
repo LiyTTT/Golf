@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 namespace Game
 {
 	[DisallowMultipleComponent]
-	public class ApplicationManager : MonoBehaviour
+	public partial class ApplicationManager : MonoBehaviour
 	{
 		public class GlobalParams : ILocalizationParamsManager
 		{
@@ -237,7 +237,7 @@ namespace Game
 		{
 			get
 			{
-				return config.application.enableAds;
+				return config.application.enableAds && TikTokRuntimeConfig.AdsAllowed;
 			}
 		}
 
@@ -292,6 +292,7 @@ namespace Game
 		{
 			get
 			{
+				if (!TikTokRuntimeConfig.AdsAllowed) return false;
 				// Simulate ad availability and rewards in Editor mode.
 				if (AdsManager.ShouldSimulateRewardedReward())
 				{
@@ -594,6 +595,10 @@ namespace Game
 
 		public static void BeginCharacterFreeTry(int characterId, bool isPremium)
 		{
+			if (TikTokRuntimeConfig.IsActive) {
+				if (CanTryGolfer(characterId, isPremium)) { s_trialExpiredNotice = false; GolferTrial.Begin(characterId, isPremium, TrialShotCount); }
+				return;
+			}
 			if (!hasPremiumCharacterTry)
 			{
 				characterIdBeforePremiumTry = datas.selectedCharacterId;
@@ -626,6 +631,10 @@ namespace Game
 		/// </summary>
 		public static bool EndCharacterFreeTry(bool force = false)
 		{
+			if (TikTokRuntimeConfig.IsActive || GolferTrial.Active) {
+				if (force) { bool active = GolferTrial.Active; GolferTrial.Cancel(); NormalizeOwnedGolferSelection(); return active; }
+				return FinishGolferTrialRound();
+			}
 			if (!force && !hasPremiumCharacterTry)
 			{
 				return false;
@@ -669,6 +678,8 @@ namespace Game
 
 		public static void CancelPremiumCharacterTryFlag()
 		{
+			GolferTrial.Cancel();
+			s_trialExpiredNotice = false;
 			hasPremiumCharacterTry = false;
 			freeTryTargetIsPremium = false;
 		}

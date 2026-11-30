@@ -9,8 +9,9 @@ namespace Game.Scene.MainScene.UI
 	{
 		// Set by MainSceneManager before opening; computed by EconomyRules (was a fixed 150000).
 		public static int pendingCoins;
-		private static int PreviewCoinGain => pendingCoins;
-		private const int RewardedMultiplier = EconomyRules.OfflineRewardedMultiplier;
+		private int PreviewCoinGain;
+		private int RewardedMultiplier;
+		private bool m_rewardEnabled;
 		private const float StandardClaimDelay = 1.5f;
 
 		[SerializeField]
@@ -31,12 +32,17 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnEnable()
 		{
+			PreviewCoinGain = pendingCoins;
+			RewardedMultiplier = EconomyRules.OfflineRewardedMultiplier;
+			m_rewardEnabled = TikTokRuntimeConfig.IsRewardEnabled("R9");
+			if (TikTokRuntimeConfig.IsActive && m_3get is Game.UI.PushButton button) button.text = "Claim " + RewardedMultiplier + "x";
 			m_hasClaimed = false;
 			m_rewardInProgress = false;
-			m_closeAnimButton.gameObject.SetActive(false);
+			m_closeAnimButton.gameObject.SetActive(!m_rewardEnabled);
+			if (m_3get != null) m_3get.gameObject.SetActive(m_rewardEnabled);
 			SetClaimButtonsInteractable(true);
 			RefreshCoinTexts();
-			m_revealStandardClaim = DOVirtual.DelayedCall(StandardClaimDelay, ShowStandardClaim);
+			if (m_rewardEnabled) m_revealStandardClaim = DOVirtual.DelayedCall(StandardClaimDelay, ShowStandardClaim);
 			if (m_hasStarted)
 			{
 				m_background.DOFade(0.45f, 0.5f).SetEase(Ease.OutQuint);
@@ -97,7 +103,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			if (m_3coinText != null)
 			{
-				m_3coinText.text = (PreviewCoinGain * RewardedMultiplier).ToString("n0", ApplicationManager.currentCulture);
+				m_3coinText.text = TikTokRuntimeConfig.ClampCoins((double)PreviewCoinGain * RewardedMultiplier).ToString("n0", ApplicationManager.currentCulture);
 			}
 		}
 
@@ -112,7 +118,7 @@ namespace Game.Scene.MainScene.UI
 			m_closeAnimButton.isInteractable = interactable;
 			if (m_3get != null)
 			{
-				m_3get.interactable = interactable && ApplicationManager.canWatchRewardedVideo;
+				m_3get.interactable = interactable && m_rewardEnabled && ApplicationManager.canWatchRewardedVideo;
 			}
 		}
 
@@ -126,7 +132,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnRewardedClick()
 		{
-			if (m_hasClaimed || m_rewardInProgress || !ApplicationManager.canWatchRewardedVideo)
+			if (m_hasClaimed || m_rewardInProgress || !m_rewardEnabled || !ApplicationManager.canWatchRewardedVideo)
 			{
 				return;
 			}
@@ -135,7 +141,7 @@ namespace Game.Scene.MainScene.UI
 			SetClaimButtonsInteractable(false);
 			int requestId = ++m_rewardRequestId;
 			// A second popup would replace and close this one.
-			UIManager.sceneManager.ShowRewarded(adEvent => OnRewardedEvent(requestId, adEvent), showLoadingScreen: false);
+			UIManager.sceneManager.ShowRewarded(adEvent => OnRewardedEvent(requestId, adEvent), showLoadingScreen: false, placement: "R9");
 		}
 
 		private void OnRewardedEvent(int requestId, RewardedVideoEvent adEvent)
@@ -150,7 +156,7 @@ namespace Game.Scene.MainScene.UI
 				case RewardedVideoEvent.Rewarded:
 					m_rewardInProgress = false;
 					UIManager.sceneManager.rewardedShown = true;
-					ClaimCoins(PreviewCoinGain * RewardedMultiplier);
+					ClaimCoins(TikTokRuntimeConfig.ClampCoins((double)PreviewCoinGain * RewardedMultiplier));
 					break;
 				case RewardedVideoEvent.Closed:
 				case RewardedVideoEvent.Failed:

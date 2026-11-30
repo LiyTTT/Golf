@@ -11,21 +11,22 @@ namespace Game
 	public static class EconomyRules
 	{
 		// Rewarded "get coins": reward = next cheapest upgrade price x N.
-		public const int RewardedCoinUpgradeMultiplier = 2;
-		public const int RewardedCoinMin = 200;
-		public const int RewardedCoinDailyCap = 10;
+		public static int RewardedCoinUpgradeMultiplier => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.coin_plus.reward_x_next_upgrade_cost") : 2;
+		public static int RewardedCoinMin => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.coin_plus.min_amount") : 200;
+		public static int RewardedCoinDailyCap => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.coin_plus.daily_cap") : 10;
 
 		// Rewarded "get gems".
-		public const int RewardedDiamondDailyCap = 5;
+		public static int RewardedDiamondDailyCap => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.gem_plus.daily_cap") : 5;
+		public static int RewardedDiamondAmount => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.gem_plus.amount") : 500;
 
 		// Rewarded free upgrade when coins are short, per stat per day.
-		public const int FreeUpgradeDailyCapPerStat = 5;
+		public static int FreeUpgradeDailyCapPerStat => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.free_upgrade.daily_cap_per_stat") : 5;
 
 		// Offline earnings: coins per minute = recent average shot coins x rate.
-		public const int OfflineMinMinutes = 5;
-		public const float OfflineMaxHours = 2f;
-		public const float OfflineRatePerMinute = 0.5f;
-		public const int OfflineRewardedMultiplier = 3;
+		public static float OfflineMinMinutes => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Number("offline.min_minutes") : 5;
+		public static float OfflineMaxHours => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Number("offline.max_hours") : 2;
+		public static float OfflineRatePerMinute => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Number("offline.rate_of_avg_shot") : 0.5f;
+		public static int OfflineRewardedMultiplier => TikTokRuntimeConfig.IsActive ? TikTokRuntimeConfig.Current.Int("rewarded.offline_x3.multiplier") : 3;
 
 		// Recent average shot coins: exponential moving average, ~ last 10 shots.
 		private const float ShotAverageAlpha = 0.2f;
@@ -49,6 +50,7 @@ namespace Game
 
 		private static int GetDailyCount(string key)
 		{
+			if (TikTokRuntimeConfig.IsActive) return LocalDailyCounter.Get(key);
 			if (PlayerPrefs.GetInt(key + "_Day", 0) != UtcDay)
 			{
 				return 0;
@@ -58,6 +60,7 @@ namespace Game
 
 		private static void IncrementDailyCount(string key)
 		{
+			if (TikTokRuntimeConfig.IsActive) { LocalDailyCounter.Increment(key); return; }
 			int count = GetDailyCount(key) + 1;
 			PlayerPrefs.SetInt(key + "_Day", UtcDay);
 			PlayerPrefs.SetInt(key, count);
@@ -81,11 +84,11 @@ namespace Game
 					int level = ApplicationManager.datas.GetUpgradeLevel((UIShopButton.UpgradeType)i);
 					cheapest = Mathf.Min(cheapest, game.GetUpgradePrice(level));
 				}
-				return Mathf.Max(RewardedCoinMin, cheapest * RewardedCoinUpgradeMultiplier);
+				return Math.Max(RewardedCoinMin, TikTokRuntimeConfig.ClampCoins((double)cheapest * RewardedCoinUpgradeMultiplier));
 			}
 		}
 
-		public static bool CanClaimRewardedCoins => GetDailyCount(KeyRewardedCoins) < RewardedCoinDailyCap;
+		public static bool CanClaimRewardedCoins => TikTokRuntimeConfig.IsRewardEnabled("R6") && GetDailyCount(KeyRewardedCoins) < RewardedCoinDailyCap;
 
 		public static void RecordRewardedCoins()
 		{
@@ -94,7 +97,7 @@ namespace Game
 
 		// ---------- Rewarded diamonds ----------
 
-		public static bool CanClaimRewardedDiamonds => GetDailyCount(KeyRewardedDiamonds) < RewardedDiamondDailyCap;
+		public static bool CanClaimRewardedDiamonds => TikTokRuntimeConfig.IsRewardEnabled("R7") && GetDailyCount(KeyRewardedDiamonds) < RewardedDiamondDailyCap;
 
 		public static void RecordRewardedDiamonds()
 		{
@@ -105,7 +108,7 @@ namespace Game
 
 		public static bool CanFreeUpgrade(UIShopButton.UpgradeType type)
 		{
-			return GetDailyCount(KeyFreeUpgrade + (int)type) < FreeUpgradeDailyCapPerStat;
+			return TikTokRuntimeConfig.IsRewardEnabled("R1") && GetDailyCount(KeyFreeUpgrade + (int)type) < FreeUpgradeDailyCapPerStat;
 		}
 
 		public static void RecordFreeUpgrade(UIShopButton.UpgradeType type)
@@ -120,6 +123,7 @@ namespace Game
 		{
 			get
 			{
+				if (TikTokRuntimeConfig.IsActive && !TikTokRuntimeConfig.Current.Bool("economy.first_upgrade_free")) return false;
 				if (PlayerPrefs.GetInt(KeyFirstUpgradeUsed, 0) != 0 || ApplicationManager.datas == null)
 				{
 					return false;
@@ -177,13 +181,15 @@ namespace Game
 		/// <summary>Offline coins for the given away time; 0 when under the minimum.</summary>
 		public static int GetOfflineCoins(double awaySeconds)
 		{
+			if (TikTokRuntimeConfig.IsActive && !TikTokRuntimeConfig.Current.Bool("offline.enabled")) return 0;
+			if (double.IsNaN(awaySeconds) || awaySeconds < 0) return 0;
 			double minutes = awaySeconds / 60.0;
 			if (minutes < OfflineMinMinutes)
 			{
 				return 0;
 			}
 			minutes = Math.Min(minutes, OfflineMaxHours * 60.0);
-			return Mathf.Max(0, (int)(AverageShotCoins * OfflineRatePerMinute * minutes));
+			return TikTokRuntimeConfig.ClampCoins(Math.Floor(AverageShotCoins * OfflineRatePerMinute * minutes));
 		}
 	}
 }
