@@ -252,7 +252,7 @@ MonoBehaviour:
     TermType: 0
     Description:
     Languages:
-    - "Enjoying Golf Orbit?"
+    - "Enjoying Golf King?"
     Flags: 00
     Languages_Touch: []
   - Term: eagle
@@ -1001,7 +1001,7 @@ MonoBehaviour:
     TermType: 0
     Description:
     Languages:
-    - "Welcome to Golf Orbit!"
+    - "Welcome to Golf King!"
     Flags: 00
     Languages_Touch: []
   - Term: wheel_popup_title
@@ -1022,7 +1022,7 @@ MonoBehaviour:
     TermType: 0
     Description:
     Languages:
-    - "Rate Golf Orbit?"
+    - "Rate Golf King?"
     Flags: 00
     Languages_Touch: []
   - Term: yearly

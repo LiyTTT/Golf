@@ -3,9 +3,9 @@
     "menuButtonStyle":"dark",
     "enableWebGL2":true,
     "gameEngine":"unity",
-    "originalWasmMd5":"5b13a75db2498893c4113fe7e7f2920c",
-    "wasmFuncCount":92342,
-    "wasmCodeSize":31047692,
+    "originalWasmMd5":"e0719054b79f3d682968c381a5a394df",
+    "wasmFuncCount":92361,
+    "wasmCodeSize":31054944,
     "enableIOSHighPerformanceMode": true,
     "enableIOSHighPerformanceModePlus": true,
     "subpackages": [

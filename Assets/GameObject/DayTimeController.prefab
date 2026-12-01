@@ -55,21 +55,21 @@ MonoBehaviour:
   sandSparkleMat: {fileID: 2100000, guid: 5e1866aefe24b8d4f956f6e0b84a6008, type: 2}
   universeBorderMat: {fileID: 2100000, guid: 802eb897d633f8649bb10e0da755d573, type: 2}
   rocksMat: {fileID: 2100000, guid: fa1cbc804d805f646bfad69705a1383d, type: 2}
-  dayEarthColor: {r: 0.08627451, g: 0.4784314, b: 0.10196079, a: 1}
-  dayFloorColor: {r: 0.04705883, g: 0.5529412, b: 0.07450981, a: 1}
-  dayHills: {fileID: 2800000, guid: f5b799accc2a8164b9b796050dd505df, type: 3}
+  dayEarthColor: {r: 0.70980392, g: 0.78431373, b: 0.92156863, a: 1}
+  dayFloorColor: {r: 0.8, g: 0.8627451, b: 0.97647059, a: 1}
+  dayHills: {fileID: 2800000, guid: 91a4754bc22c41e89a4d3d6c6a35941c, type: 3}
   daySea: {fileID: 2800000, guid: d848d38aabd65a74487b3ebea71844da, type: 3}
   daySkyRepeat: {fileID: 2800000, guid: 5c6dd87be863c9746977ea4325a49ab2, type: 3}
   dayFair: {fileID: 2800000, guid: 514e8335a45a371499499d4c7fe0a030, type: 3}
   dayObstacleWater: {fileID: 2800000, guid: da6ef98be98bef945ac82ecd1c37fbc5, type: 3}
   dayObstacleSand: {fileID: 2800000, guid: a1f4ea8484945254ea03ab9bd6683ee5, type: 3}
-  dayObstacleGreen: {fileID: 2800000, guid: 78430289c9bb8f841a052b4a7d5beb4f, type: 3}
+  dayObstacleGreen: {fileID: 2800000, guid: 3fd94d5a19854ba6b0fa11b1d95c479c, type: 3}
   dayPoundSparkleColor: {r: 0, g: 0.5137255, b: 0.7372549, a: 1}
   daySandSparkleColor: {r: 0.8509804, g: 0.7490196, b: 0.32156864, a: 1}
-  dayUniverseBorder: {fileID: 2800000, guid: 7327a9ef1afba7f4fa1a1fabdc7373d4, type: 3}
+  dayUniverseBorder: {fileID: 2800000, guid: 3c21139d21254e39a4132f8a8991fb07, type: 3}
   dayRocks: {fileID: 2800000, guid: b26c5f167c1481041a2bdc800d76bb15, type: 3}
-  nightEarthColor: {r: 0.050980397, g: 0.28235295, b: 0.0627451, a: 1}
-  nightFloorColor: {r: 0.08235294, g: 0.454902, b: 0.10196079, a: 1}
+  nightEarthColor: {r: 0.01176471, g: 0.28235294, b: 0.27058824, a: 1}
+  nightFloorColor: {r: 0.02352941, g: 0.35686275, b: 0.32941176, a: 1}
   nightHills: {fileID: 2800000, guid: 62b8c50a8ad94dc448218e8c394fd8bf, type: 3}
   nightSea: {fileID: 2800000, guid: 17e7654889f079e42a754de37f8e04f2, type: 3}
   nightSkyRepeat: {fileID: 2800000, guid: bb901b25f02685c4ba55c6fc90bf6c9e, type: 3}
@@ -81,8 +81,8 @@ MonoBehaviour:
   nightSandSparkleColor: {r: 0.6392157, g: 0.5882353, b: 0.3803922, a: 1}
   nightUniverseBorder: {fileID: 2800000, guid: b72429dfe653b2343ad6c3b38c3ae81f, type: 3}
   nightRocks: {fileID: 2800000, guid: b26c5f167c1481041a2bdc800d76bb15, type: 3}
-  sunsetEarthColor: {r: 0.56078434, g: 0.13725491, b: 0.13725491, a: 1}
-  sunsetFloorColor: {r: 0.8313726, g: 0.32941177, b: 0.19215688, a: 1}
+  sunsetEarthColor: {r: 0.39215686, g: 0.39215686, b: 0.18039216, a: 1}
+  sunsetFloorColor: {r: 0.47058824, g: 0.46666667, b: 0.2, a: 1}
   sunsetHills: {fileID: 2800000, guid: d187661853575014fb709109898fc276, type: 3}
   sunsetSea: {fileID: 2800000, guid: 5bf882d3ed4ddf94291e4bc6c2498d23, type: 3}
   sunsetSkyRepeat: {fileID: 2800000, guid: 00c4b981b9aac894ab95a232e0619f70, type: 3}
@@ -109,6 +109,10 @@ MonoBehaviour:
   greyRocks: {fileID: 2800000, guid: 660ad285fa539934baa2d668d104c800, type: 3}
   greyScaleMat: {fileID: 2100000, guid: 4f28696b907f2da409543c2b68117071, type: 2}
   spriteDefault: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  snowDecorationSprites:
+  - {fileID: 21300000, guid: b4bda4e463f7c7047a027be05798b060, type: 2}
+  - {fileID: 21300000, guid: 3fead4815cd4bca4ea5d2197a5599e62, type: 2}
+  - {fileID: 21300000, guid: 1e8d49e596ac2dc4d8e728d573ae937b, type: 2}
 --- !u!1001 &100100000
 Prefab:
   serializedVersion: 2

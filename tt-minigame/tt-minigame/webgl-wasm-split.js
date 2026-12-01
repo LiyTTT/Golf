@@ -1,5 +1,5 @@
 module.exports = {
-	originalWasmMd5: "5b13a75db2498893c4113fe7e7f2920c",
+	originalWasmMd5: "e0719054b79f3d682968c381a5a394df",
     wasmTableSize: "$WASMTABLESIZE",
     wasmSplitVersion: "$WASMSPLITVERSION",
     subJsUrl: "$SUBJSURL",

@@ -16,11 +16,11 @@ require('./plugin-config.js');
 
 const managerConfig = {
      DATA_CDN: "",
-     DATA_FILE_MD5: "3f8ebdef28cae213", 
-     CODE_FILE_MD5: "b2498893c4113fe7",
+     DATA_FILE_MD5: "dba3d04cac4864d2", 
+     CODE_FILE_MD5: "b79f3d682968c381",
      GAME_NAME: "webgl",
      APPID: "7713758210221606913",
-     DATA_FILE_SIZE: "31199326",
+     DATA_FILE_SIZE: "32788574",
      OPT_DATA_FILE_SIZE: "$OPT_DATA_FILE_SIZE",
      useDataCDNAsStreamingAssetsUrl: false,
 	 

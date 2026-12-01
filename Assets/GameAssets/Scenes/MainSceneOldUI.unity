@@ -204162,7 +204162,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Welcome to Golf Orbit!
+  m_Text: Welcome to Golf King!
 --- !u!114 &3079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210110,7 +210110,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Rate Golf Orbit?
+  m_Text: Rate Golf King?
 --- !u!114 &3277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210212,7 +210212,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Enjoying Golf Orbit?
+  m_Text: Enjoying Golf King?
 --- !u!114 &3280
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -52,6 +52,7 @@ namespace Game.Scene.MainScene
 			m_tikTokSdk.ReturnedFromBackground += OnTikTokResume;
 			AUIPopup.onPopupOpened += OnTikTokPopupOpened;
 			m_tikTokStartup = StartCoroutine(MarkTikTokFirstLobbyReady());
+			StartTikTokInterstitialDebugHud();
 		}
 
 		private void OnEnable()
@@ -64,6 +65,7 @@ namespace Game.Scene.MainScene
 
 		private void OnDisable()
 		{
+			StopTikTokInterstitialDebugHud();
 			AUIPopup.onPopupOpened -= OnTikTokPopupOpened;
 			if (m_tikTokSdk != null)
 			{
@@ -182,12 +184,18 @@ namespace Game.Scene.MainScene
 
 		private void TryShowTikTokInterstitial(TikTokInterstitialPlacement placement)
 		{
-			if (m_tikTokSdk == null || !m_tikTokSdk.IsForeground || m_tikTokSdk.IsFullscreenAdActive ||
-				!IsTikTokLobbyReady() || !ApplicationManager.isAdsEnabled ||
-				ApplicationManager.datas.noAds || ApplicationManager.datas.vip ||
-				(AdMgr.CurLimit != null && !AdMgr.CurLimit.CanShowSlot(AdSlotType.Insert)))
+			string unavailable = m_tikTokSdk == null ? "sdk_missing" :
+				!m_tikTokSdk.IsForeground ? "background" :
+				m_tikTokSdk.IsFullscreenAdActive ? "ad_in_flight" :
+				!IsTikTokLobbyReady() ? "lobby_not_ready" :
+				!ApplicationManager.isAdsEnabled ? "ads_disabled" :
+				ApplicationManager.datas.noAds ? "no_ads" :
+				ApplicationManager.datas.vip ? "vip" :
+				(AdMgr.CurLimit != null && !AdMgr.CurLimit.CanShowSlot(AdSlotType.Insert)) ? "slot_blocked" : null;
+			if (unavailable != null)
 			{
-				TikTokAnalytics.Skip(placement.ToString(), "not_ready");
+				TikTokAnalytics.Skip(placement.ToString(), unavailable);
+				Debug.Log($"[TikTok] Interstitial {placement} skipped: {unavailable}.");
 				return;
 			}
 
@@ -213,7 +221,12 @@ namespace Game.Scene.MainScene
 				Debug.Log($"[TikTok] Interstitial {placement} closed.");
 				AnalyticsManager.NewDesignEvent("ad_shown_interstitial", true, true, true);
 			}, placement.ToString());
-			if (!requested) TikTokAnalytics.Skip(placement.ToString(), "not_ready");
+			if (!requested)
+			{
+				string reason = m_tikTokSdk.InterstitialUnavailableReason ?? "not_ready";
+				TikTokAnalytics.Skip(placement.ToString(), reason);
+				Debug.Log($"[TikTok] Interstitial {placement} skipped: {reason}.");
+			}
 		}
 
 		private void PauseForTikTokInterstitial()

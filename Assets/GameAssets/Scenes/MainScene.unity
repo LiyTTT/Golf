@@ -195289,7 +195289,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -156.1, y: -39}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 3273.8, y: 4000}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2582
@@ -206673,7 +206673,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Enjoying Golf Orbit?
+  m_Text: Enjoying Golf King?
 --- !u!114 &3126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221214,7 +221214,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Rate Golf Orbit?
+  m_Text: Rate Golf King?
 --- !u!114 &3608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225836,7 +225836,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Welcome to Golf Orbit!
+  m_Text: Welcome to Golf King!
 --- !u!114 &3756
 MonoBehaviour:
   m_ObjectHideFlags: 0

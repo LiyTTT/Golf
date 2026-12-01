@@ -174,6 +174,8 @@ public class FeedbackManager : MonoBehaviour
 	private void Awake()
 	{
 		m_shotBallBurst = m_shotBallParticles.emission.GetBurst(0);
+		// Keep the single-line rating visible when the font's line height exceeds its rect.
+		m_gaugeShotText.verticalOverflow = VerticalWrapMode.Overflow;
 		m_gaugeShotTextContainer.localScale = Vector3.zero;
 		m_perfectShotUIParticles.transform.position = m_gaugeShotTextContainer.position;
 		m_perfectShotUIParticles.transform.position += Vector3.forward * 1f;

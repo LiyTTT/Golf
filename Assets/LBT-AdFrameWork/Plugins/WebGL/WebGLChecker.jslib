@@ -1,4 +1,9 @@
 mergeInto(LibraryManager.library, {
+    LBT_CanCreateTikTokInterstitial: function() {
+        // The bundled SDK's static capability table omits this API. Probe the
+        // same host object used by its actual interstitial implementation.
+        return typeof tt !== 'undefined' && tt && typeof tt.createInterstitialAd === 'function' ? 1 : 0;
+    },
     FreeMem: function(ptr) {
         _free(ptr);
     },

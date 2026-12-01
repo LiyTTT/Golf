@@ -221,9 +221,13 @@ public class DaytimeMaterial : MonoBehaviour
 	[SerializeField]
 	private Material spriteDefault;
 
+	[SerializeField]
+	private Sprite[] snowDecorationSprites = Array.Empty<Sprite>();
+
 	private DayTime lastDayTime;
 	private Dictionary<Material, Material> runtimeMaterials;
-	private SpriteRenderer[] decorations;
+	private List<SpriteRenderer> decorations;
+	private List<SpriteRenderer> snowDecorations;
 
 	public void ChangeDaytime(DayTime dayTime, PlanetManager planet)
 	{
@@ -328,7 +332,7 @@ public class DaytimeMaterial : MonoBehaviour
 			break;
 		}
 		}
-		for (int k = 0; k < decorations.Length; k++)
+		for (int k = 0; k < decorations.Count; k++)
 		{
 			SpriteRenderer decoration = decorations[k];
 			if (decoration == null)
@@ -346,6 +350,14 @@ public class DaytimeMaterial : MonoBehaviour
 			case "OuterGrass2":
 				decoration.color = color2;
 				break;
+			}
+		}
+		Color snowColor = dayTime == DayTime.Night || dayTime == DayTime.SunSet ? color : Color.white;
+		foreach (SpriteRenderer decoration in snowDecorations)
+		{
+			if (decoration != null)
+			{
+				decoration.color = new Color(snowColor.r, snowColor.g, snowColor.b, decoration.color.a);
 			}
 		}
 		lastDayTime = dayTime;
@@ -370,9 +382,24 @@ public class DaytimeMaterial : MonoBehaviour
 		universeBorderMat = CloneMaterial(universeBorderMat);
 		rocksMat = CloneMaterial(rocksMat);
 
+		var decorationParent = planet.decorationParent;
+		decorations = new List<SpriteRenderer>();
+		snowDecorations = new List<SpriteRenderer>();
 		var materials = new List<Material>();
 		foreach (Renderer renderer in planet.GetComponentsInChildren<Renderer>(true))
 		{
+			if (renderer is SpriteRenderer decoration)
+			{
+				if (decoration.sprite != null && Array.IndexOf(snowDecorationSprites, decoration.sprite) >= 0)
+				{
+					snowDecorations.Add(decoration);
+				}
+				else if (decoration.transform.IsChildOf(decorationParent))
+				{
+					decorations.Add(decoration);
+				}
+			}
+
 			renderer.GetSharedMaterials(materials);
 			bool changed = false;
 			for (int i = 0; i < materials.Count; i++)
@@ -388,7 +415,6 @@ public class DaytimeMaterial : MonoBehaviour
 				renderer.sharedMaterials = materials.ToArray();
 			}
 		}
-		decorations = planet.decorationParent.GetComponentsInChildren<SpriteRenderer>(true);
 	}
 
 	private Material CloneMaterial(Material source)

@@ -97,6 +97,8 @@ namespace Game.Scene.MainScene.UI
 
 		private Sequence m_endSpinGiftSequence;
 
+		private Sequence m_collectCloseSequence;
+
 		private bool m_freeGiftActivated;
 
 		private new MainSceneUIManager UIManager
@@ -207,6 +209,8 @@ namespace Game.Scene.MainScene.UI
 
 		protected override void OnDisable()
 		{
+			m_collectCloseSequence?.Kill();
+			m_collectCloseSequence = null;
 			CancelTikTokWheelOperations();
 			m_sunBurst.DOKill();
 			base.OnDisable();
@@ -422,9 +426,13 @@ namespace Game.Scene.MainScene.UI
 
 		private void Collect()
 		{
-			if (m_tikTokWheelMode && (m_tikTokSpinning || m_tikTokAdPending || m_tikTokRevealing || !m_tikTokShowingPrize)) return;
-			if (m_tikTokWheelMode) { m_tikTokRevealing = true; RefreshTikTokWheel(); }
+			if (m_collectCloseSequence != null ||
+				(m_tikTokWheelMode && (m_tikTokSpinning || m_tikTokAdPending || m_tikTokRevealing || !m_tikTokShowingPrize)))
+			{
+				return;
+			}
 			m_freeGiftActivated = false;
+			m_closeButton.isInteractable = false;
 			m_collectButton.isInteractable = false;
 			if (m_collectX2Button != null)
 			{
@@ -439,7 +447,13 @@ namespace Game.Scene.MainScene.UI
 			sequence.Insert(0.05f, m_background.DOFade(0f, 0.5f).SetEase(Ease.InQuint));
 			sequence.Insert(0.05f, m_endWheelGift.transform.DOScale(0f, 0.5f).SetEase(Ease.InBack));
 			sequence.Insert(0.05f, m_sunBurst.DOScale(0f, 0.5f).SetEase(Ease.InBack));
-			sequence.OnComplete(OnBackButtonPressed);
+			m_collectCloseSequence = sequence;
+			sequence.OnComplete(() =>
+			{
+				m_collectCloseSequence = null;
+				m_closeButton.isInteractable = true;
+				OnBackButtonPressed();
+			});
 		}
 
 		private void CollectX2()
