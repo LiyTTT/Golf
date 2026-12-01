@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: "\u5E7F\u544A\u53C2\u6570SO"
   m_EditorClassIdentifier: 
   adParams:
-  - projectName: Golf Orbit
-    platform: 100
+  - projectName: Golf King
+    platform: 12
     VersionCode: 1
     VersionName: 1.0.0
     PackageName: 
-    Icon: {fileID: 2800000, guid: 0eb65ee15eaf1f34295da2d6c1ffa0e1, type: 3}
+    Icon: {fileID: 2800000, guid: e5cbb790fcbbbbf4692ec019594f2875, type: 3}
     AppId: tte31395ae7d762df807
     ClientId: ClientId
     UsingTextArea: 0
@@ -32,16 +32,16 @@ MonoBehaviour:
     AdviseImg: {fileID: 0}
     SplashId: 
     BannerId: 
-    RewardVideoId: 7gkk8f22l49f1sw03o
+    RewardVideoId: ad7712729647759132680
     TreasureRewardVideoId: 
-    LoopNativeId: 8927osmp5dj9i63f3q
-    OtherNativeId: 8927osmp5dj9i63f3q
-    PauseNativeId: 8927osmp5dj9i63f3q
-    ResultNativeId: 8927osmp5dj9i63f3q
-    InsertId: 8927osmp5dj9i63f3q
+    LoopNativeId: ad7712729241428281362
+    OtherNativeId: ad7712729241428281362
+    PauseNativeId: ad7712729241428281362
+    ResultNativeId: ad7712729241428281362
+    InsertId: ad7712729241428281362
     SubscribeString: MSG21980012137157686296481724188962
     ImgUrl: 
-    FeedGameIds: CONTENT14868792066
+    FeedGameIds: CONTENT15825735938
     CustomFeedIds: CONTENT14759734018
     AdLimitPara:
       useLimitTime: 1
@@ -80,6 +80,24 @@ MonoBehaviour:
         useWorkingTime: 0
         useLocation: 0
         useGgType: 1
+        indexOfGG: 0
+        ggValue: 2
+      - slotType: 2
+        useBlackWhite: 1
+        blackWhiteOpen: 1
+        useLimitTime: 1
+        useWorkingTime: 0
+        useLocation: 0
+        useGgType: 0
+        indexOfGG: 0
+        ggValue: 2
+      - slotType: 8
+        useBlackWhite: 1
+        blackWhiteOpen: 1
+        useLimitTime: 1
+        useWorkingTime: 0
+        useLocation: 0
+        useGgType: 0
         indexOfGG: 0
         ggValue: 2
     playTiming:
