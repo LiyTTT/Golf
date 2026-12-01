@@ -1409,8 +1409,8 @@ MonoBehaviour:
   delayAfterLaunchInHours: 0.00001
   postponeCooldownInHours: 0.00001
   requireInternetConnection: 1
-  title: Do you like Golf Orbit ?
-  message: Would you like to rate Golf Orbit ?
+  title: Do you like Golf King ?
+  message: Would you like to rate Golf King ?
   rateButton: YES
   postponeButton: NO
   rejectButton: NO

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AdsManagement
 {
 	/// <summary>
-	/// Golf Orbit ad entry points delegate to AdMgr.
+	/// Golf King ad entry points delegate to AdMgr.
 	/// </summary>
 	public static class AdsManager
 	{

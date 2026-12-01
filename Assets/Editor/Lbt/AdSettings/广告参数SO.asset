@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "\u5E7F\u544A\u53C2\u6570SO"
   m_EditorClassIdentifier: 
   adParams:
-  - projectName: Golf Orbit
+  - projectName: Golf King
     platform: 11
     VersionCode: 1
     VersionName: 1.0.0
@@ -112,7 +112,7 @@ MonoBehaviour:
     PackType: 0
     PuryingPackName: com.sjf.jklsd.xyx.huawei
     PuryingAppID: C109429909
-  - projectName: Golf Orbit
+  - projectName: Golf King
     platform: 100
     VersionCode: 1
     VersionName: 1.0.0

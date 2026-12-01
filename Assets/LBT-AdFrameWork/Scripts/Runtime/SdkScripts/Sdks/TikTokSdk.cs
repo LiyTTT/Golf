@@ -40,6 +40,11 @@ namespace LBT.AdFrame
 		private Coroutine m_interstitialWatchdog;
 		private string m_interstitialTD;
 		private bool m_interstitialShown;
+		internal string InterstitialUnavailableReason { get; private set; }
+#if !UNITY_EDITOR
+		[System.Runtime.InteropServices.DllImport("__Internal")]
+		private static extern int LBT_CanCreateTikTokInterstitial();
+#endif
 
 		internal bool IsForeground => !m_backgroundSince.HasValue;
 		internal bool IsFullscreenAdActive => m_interstitial != null || m_rewardRequests > 0;
@@ -200,14 +205,20 @@ namespace LBT.AdFrame
 
 		internal bool TryShowInterstitial(Action onRequestStarted, Action<bool> onCompleted, string placement = "interstitial")
 		{
-			if (!Game.TikTokRuntimeConfig.AdsAllowed) return false;
+			InterstitialUnavailableReason = null;
+			if (!Game.TikTokRuntimeConfig.AdsAllowed) { InterstitialUnavailableReason = "ads_disabled"; return false; }
 #if UNITY_EDITOR
+			InterstitialUnavailableReason = "editor";
 			return false;
 #else
 			try
 			{
-				if (!m_sdkReady || !IsForeground || IsFullscreenAdActive ||
-					string.IsNullOrWhiteSpace(InsertId) || !CanIUse.CreateInterstitialAd)
+				if (!m_sdkReady) InterstitialUnavailableReason = "sdk_not_ready";
+				else if (!IsForeground) InterstitialUnavailableReason = "background";
+				else if (IsFullscreenAdActive) InterstitialUnavailableReason = "ad_in_flight";
+				else if (string.IsNullOrWhiteSpace(InsertId)) InterstitialUnavailableReason = "missing_ad_unit";
+				else if (LBT_CanCreateTikTokInterstitial() == 0) InterstitialUnavailableReason = "host_unsupported";
+				if (InterstitialUnavailableReason != null)
 				{
 					return false;
 				}
@@ -217,6 +228,7 @@ namespace LBT.AdFrame
 				TTInterstitialAd ad = TT.CreateInterstitialAd(new CreateInterstitialAdParam { InterstitialAdId = InsertId });
 				if (ad == null)
 				{
+					InterstitialUnavailableReason = "create_failed";
 					Game.TikTokAnalytics.EndAd(m_interstitialTD, false, true);
 					return false;
 				}
@@ -248,6 +260,7 @@ namespace LBT.AdFrame
 			}
 			catch (Exception error)
 			{
+				InterstitialUnavailableReason = "request_failed";
 				Debug.LogWarning($"[TikTokSdk] Interstitial request failed: {error.Message}");
 				Game.TikTokAnalytics.EndAd(m_interstitialTD, false, true);
 				CancelInterstitial();
