@@ -26,8 +26,9 @@ mergeInto(LibraryManager.library, {
        
         console.log("Detected platform: " + ua);
 
-        var buffer = _malloc(platform.length + 1);
-        writeStringToMemory(platform, buffer);
+        var size = lengthBytesUTF8(platform) + 1;
+        var buffer = _malloc(size);
+        stringToUTF8(platform, buffer, size);
         return buffer;
     }
 });

@@ -288,6 +288,7 @@ namespace LBT.AdFrame {
 		public void ShowReward(Action _rewardSuccess = null) {
 			if (!Game.TikTokRuntimeConfig.AdsAllowed) { InvokeOnRewardError(); return; }
 			if (CurLimit != null && !CurLimit.CanShowSlot(AdSlotType.Reward)) {
+				InvokeOnRewardError();
 				return;
 			}
 			CurSdk.Reward(_rewardSuccess);

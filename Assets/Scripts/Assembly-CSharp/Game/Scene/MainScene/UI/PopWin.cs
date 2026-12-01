@@ -140,6 +140,7 @@ namespace Game.Scene.MainScene.UI
 				m_freeGet.interactable = true;
 			}
 			gameObject.SetActive(true);
+			TikTokAnalytics.EntryVisible(m_freeGet, m_freeGet != null && m_freeGet.gameObject.activeInHierarchy, placement, "claim_confirm");
 		}
 
 		public void Hide()
@@ -149,6 +150,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnFreeGetClick()
 		{
+			TikTokAnalytics.Track("rewarded_entry_click", new {placement=m_placement, entry_id="claim_confirm"});
 			if (m_watching)
 			{
 				return;

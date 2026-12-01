@@ -542,6 +542,8 @@ namespace Game.Scene.MainScene.UI
 
 		private void RefreshDirectBonusButton()
 		{
+			TikTokAnalytics.EntryVisible(m_openBonusButton, m_bonusTeeReady && m_bonusStage == BonusStage.Video &&
+				m_openBonusButton.gameObject.activeInHierarchy, "R2", "coin_boost");
 			m_openBonusButton.isInteractable = m_bonusTeeReady && !m_waitingForDirectBonusAd &&
 				m_directBonusTween == null && m_bonusStage != BonusStage.WaitingForStock;
 		}
@@ -732,7 +734,8 @@ namespace Game.Scene.MainScene.UI
 
 		private void WatchGoldenBallAd()
 		{
-			UIManager.sceneManager.ShowRewarded(OnGoldenBallAdEnd);
+			TikTokAnalytics.EntryClick("R2", "golden_single");
+			UIManager.sceneManager.ShowRewarded(OnGoldenBallAdEnd, placement: "R2");
 		}
 
 		private void OnGoldenBallAdEnd(RewardedVideoEvent adEvent)
@@ -757,7 +760,8 @@ namespace Game.Scene.MainScene.UI
 
 		private void WatchBonusGoldenBallAd()
 		{
-			UIManager.sceneManager.ShowRewarded(OnBonusGoldenBallAdEnd);
+			TikTokAnalytics.EntryClick("R2", "coin_boost");
+			UIManager.sceneManager.ShowRewarded(OnBonusGoldenBallAdEnd, placement: "R2");
 		}
 
 		private void OnGoldenBallVIPButtonPressed()
@@ -861,6 +865,8 @@ namespace Game.Scene.MainScene.UI
 			Transform gem = FindDeepChild(transform, "GemContainer");
 			SetCurrencyEntry(coin, EconomyRules.CanClaimRewardedCoins);
 			SetCurrencyEntry(gem, EconomyRules.CanClaimRewardedDiamonds);
+			TikTokAnalytics.EntryVisible(coin, coin != null && coin.gameObject.activeInHierarchy && EconomyRules.CanClaimRewardedCoins, "R6", "coin_plus");
+			TikTokAnalytics.EntryVisible(gem, gem != null && gem.gameObject.activeInHierarchy && EconomyRules.CanClaimRewardedDiamonds, "R7", "gem_plus");
 			m_shopButton.isInteractable = EconomyRules.CanClaimRewardedCoins || (m_openCurrencyShop && EconomyRules.CanClaimRewardedDiamonds);
 		}
 

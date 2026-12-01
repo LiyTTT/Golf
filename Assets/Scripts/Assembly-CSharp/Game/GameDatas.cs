@@ -851,6 +851,7 @@ namespace Game
 				{
 					m_savedDatas.unlockedCharacters.Add(i);
 					dirty = true;
+					TikTokAnalytics.GolferUnlocked(i, "distance");
 					return i;
 				}
 			}

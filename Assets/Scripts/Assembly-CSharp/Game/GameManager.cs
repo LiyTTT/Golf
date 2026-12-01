@@ -407,6 +407,7 @@ namespace Game
 					StartGame(m_shotAngle);
 				}
 				ApplicationManager.datas.lifetimeShots++;
+				TikTokAnalytics.BeginRound();
 			}
 			else if (m_gameState == GameState.Green)
 			{
@@ -816,6 +817,7 @@ namespace Game
 				}
 				break;
 			}
+			TikTokAnalytics.EndRound(GetScore(), lastEarnedCoins, ApplicationManager.datas.GetWorldBestScore(ApplicationManager.datas.selectedWorldId));
 			if (GetScore() > ApplicationManager.datas.GetWorldBestScore(ApplicationManager.datas.selectedWorldId))
 			{
 				ApplicationManager.datas.SetWorldBestScore(ApplicationManager.datas.selectedWorldId, GetScore());

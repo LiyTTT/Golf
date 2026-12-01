@@ -355,6 +355,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnFreeTryButtonPressed()
 		{
+			TikTokAnalytics.EntryClick("R4", "golfer_trial");
 			int characterId = m_characterSelectedCard;
 			bool isPremium = m_isCharacterSelectedCardPremium;
 			if (!ApplicationManager.CanTryGolfer(characterId, isPremium)) return;
@@ -374,6 +375,7 @@ namespace Game.Scene.MainScene.UI
 			if (!TikTokRuntimeConfig.IsActive) return;
 			m_freeTryButton.gameObject.SetActive(ApplicationManager.CanTryGolfer(m_characterSelectedCard, m_isCharacterSelectedCardPremium));
 			m_freeTryButton.isInteractable = ApplicationManager.canWatchRewardedVideo;
+			TikTokAnalytics.EntryVisible(m_freeTryButton, m_freeTryButton.gameObject.activeInHierarchy, "R4", "golfer_trial");
 		}
 
 		private void GrantCharacterFreeTry(int characterId, bool isPremium)
@@ -437,6 +439,8 @@ namespace Game.Scene.MainScene.UI
 			m_freeTryButton.gameObject.SetActive(false);
 			m_missionText.gameObject.SetActive(false);
 			UIManager.sceneManager.UpdateGolfer();
+			TikTokAnalytics.GolferSelected(characterId, isPremium, true);
+			TikTokAnalytics.Reward(TikTokAnalytics.CurrentRewardRequest, "trial_rounds", ApplicationManager.GolferTrial.RemainingShots);
 		}
 
 		private void GrantPremiumCharacterFreeTry(int characterId)
@@ -514,6 +518,8 @@ namespace Game.Scene.MainScene.UI
 				MoveScrollBar(m_characterScrollRect, (RectTransform)m_premiumCharacterCards[m_characterSelectedCard].transform);
 			}
 			m_isCharacterSelectedCardPremium = isPremium;
+			if (isPremium ? ApplicationManager.datas.vip : ApplicationManager.datas.IsCharacterUnlocked(characterId))
+				TikTokAnalytics.GolferSelected(characterId, isPremium);
 			RefreshTrialEntry();
 		}
 
@@ -784,6 +790,7 @@ namespace Game.Scene.MainScene.UI
 				// Offer the VIP trial if the Golden Ball is locked.
 				m_tryButton.gameObject.SetActive(true);
 				m_ballCards[ballId].SetState(AShopCard.State.LockedSelected);
+				TikTokAnalytics.EntryVisible(m_tryButton, m_tryButton.gameObject.activeInHierarchy, "R2", "club_golden_ball_unlock");
 			}
 			else
 			{
@@ -858,6 +865,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnFreeTryBallButtonPressed()
 		{
+			TikTokAnalytics.EntryClick("R2", "club_golden_ball_unlock");
 			UIManager.sceneManager.ShowRewardedClaim(
 				"Get Golden Ball",
 				"Watch an ad to keep the Golden Ball.",
@@ -882,7 +890,7 @@ namespace Game.Scene.MainScene.UI
 					}
 					UIManager.sceneManager.UpdateBall();
 				},
-				"Golden Ball unlocked.");
+				"Golden Ball unlocked.", placement: "R2");
 		}
 
 		private void OnBuyBallClick()

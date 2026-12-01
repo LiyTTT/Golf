@@ -89,6 +89,7 @@ namespace Game.Scene.MainScene.UI
 		private bool m_hasPlayedJackpot;
 
 		private bool m_hasCollected;
+		private string m_tdJackpotRequest;
 
 		private int m_jackpotMultiplier = 10;
 
@@ -135,12 +136,14 @@ namespace Game.Scene.MainScene.UI
 			m_jackpotParticles.Play();
 			m_jackpotButton.transform.localScale = Vector3.one;
 			m_jackpotButton.gameObject.SetActive(true);
+			TikTokAnalytics.EntryVisible(m_jackpotButton, m_jackpotButton.gameObject.activeInHierarchy, "jackpot", "jackpot");
 			if (m_multiplierPrefab != null)
 			{
 				StartCoroutine(GenerateMultiplierTexts());
 			}
 			m_hasPlayedJackpot = false;
 			m_hasCollected = false;
+			m_tdJackpotRequest = null;
 			m_waitingForReward = false;
 			m_showingJackpotResult = false;
 			if (m_portraitReelWindow != null)
@@ -359,7 +362,8 @@ namespace Game.Scene.MainScene.UI
 			}
 			m_rewardedVideoRewarded = false;
 			m_jackpotButton.gameObject.SetActive(false);
-			UIManager.sceneManager.ShowRewarded(OnJackpotRewardedEnd);
+			TikTokAnalytics.EntryClick("jackpot", "jackpot");
+			UIManager.sceneManager.ShowRewarded(OnJackpotRewardedEnd, placement: "jackpot");
 		}
 
 		private void OnJackpotRewardedEnd(RewardedVideoEvent adEvent)
@@ -389,6 +393,7 @@ namespace Game.Scene.MainScene.UI
 				AnalyticsManager.NewDesignEvent("rewarded_jackpot", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_jackpot");
 				UIManager.ClosePopup<ProcessingPopup>();
+				m_tdJackpotRequest = TikTokAnalytics.CurrentRewardRequest;
 				LaunchJackpot();
 				break;
 			}
@@ -455,7 +460,7 @@ namespace Game.Scene.MainScene.UI
 					m_rightLightsAnim[j].SetBool("Stop", true);
 				}
 				m_panelContainer.localScale = Vector3.zero;
-				UIManager.GetPanel<EndGamePanel>().OnCloseJackpotPopup(jackpotMultiplier, m_hasPlayedJackpot);
+				UIManager.GetPanel<EndGamePanel>().OnCloseJackpotPopup(jackpotMultiplier, m_hasPlayedJackpot, m_tdJackpotRequest);
 			}
 		}
 	}

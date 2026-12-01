@@ -90,19 +90,25 @@ namespace Game
 		internal bool CanShow(TikTokInterstitialPlacement placement, TikTokInterstitialSettings settings, int lifetimeShots,
 			double now, double foregroundTime, double lastRewardCompleted, int currentUtcDay)
 		{
+			return SkipReason(placement, settings, lifetimeShots, now, foregroundTime, lastRewardCompleted, currentUtcDay) == null;
+		}
+
+		internal string SkipReason(TikTokInterstitialPlacement placement, TikTokInterstitialSettings settings, int lifetimeShots,
+			double now, double foregroundTime, double lastRewardCompleted, int currentUtcDay)
+		{
 			double cooldown = Math.Max(30f, settings.globalCooldownSeconds);
 			if (placement == TikTokInterstitialPlacement.I3)
 			{
 				cooldown = Math.Max(cooldown, settings.clubReturnCooldownSeconds);
 			}
 
-			return settings.enabled && settings.IsPlacementEnabled(placement) &&
-				lifetimeShots > Math.Max(0, settings.protectedShots) &&
-				foregroundTime - m_firstLobbyForegroundTime >= Math.Max(0f, settings.startupForegroundSeconds) &&
-				now - m_lastClosedTime >= cooldown &&
-				now - lastRewardCompleted >= Math.Max(0f, settings.rewardedCooldownSeconds) &&
-				m_sessionImpressions < settings.sessionLimit &&
-				(currentUtcDay != utcDay ? 0 : dailyImpressions) < settings.dailyLimit;
+			if (!settings.enabled || !settings.IsPlacementEnabled(placement)) return "disabled";
+			if (lifetimeShots <= Math.Max(0, settings.protectedShots) ||
+				foregroundTime - m_firstLobbyForegroundTime < Math.Max(0f, settings.startupForegroundSeconds)) return "newbie";
+			if (now - m_lastClosedTime < cooldown) return "cooldown";
+			if (now - lastRewardCompleted < Math.Max(0f, settings.rewardedCooldownSeconds)) return "after_rewarded";
+			if (m_sessionImpressions >= settings.sessionLimit || (currentUtcDay != utcDay ? 0 : dailyImpressions) >= settings.dailyLimit) return "cap";
+			return null;
 		}
 
 		internal void RecordImpression(double now, int currentUtcDay)

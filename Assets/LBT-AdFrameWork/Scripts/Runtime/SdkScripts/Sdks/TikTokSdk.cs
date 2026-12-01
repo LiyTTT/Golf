@@ -38,6 +38,8 @@ namespace LBT.AdFrame
 		private AdErrorDelegate m_interstitialError;
 		private Action<bool> m_interstitialCompleted;
 		private Coroutine m_interstitialWatchdog;
+		private string m_interstitialTD;
+		private bool m_interstitialShown;
 
 		internal bool IsForeground => !m_backgroundSince.HasValue;
 		internal bool IsFullscreenAdActive => m_interstitial != null || m_rewardRequests > 0;
@@ -196,7 +198,7 @@ namespace LBT.AdFrame
 			// }
 		}
 
-		internal bool TryShowInterstitial(Action onRequestStarted, Action<bool> onCompleted)
+		internal bool TryShowInterstitial(Action onRequestStarted, Action<bool> onCompleted, string placement = "interstitial")
 		{
 			if (!Game.TikTokRuntimeConfig.AdsAllowed) return false;
 #if UNITY_EDITOR
@@ -210,15 +212,18 @@ namespace LBT.AdFrame
 					return false;
 				}
 
+				m_interstitialShown = false;
+				m_interstitialTD = Game.TikTokAnalytics.BeginAd(placement, "interstitial");
 				TTInterstitialAd ad = TT.CreateInterstitialAd(new CreateInterstitialAdParam { InterstitialAdId = InsertId });
 				if (ad == null)
 				{
+					Game.TikTokAnalytics.EndAd(m_interstitialTD, false, true);
 					return false;
 				}
 
 				m_interstitial = ad;
 				m_interstitialCompleted = onCompleted;
-				m_interstitialClose = () => CompleteInterstitial(ad, true, false);
+				m_interstitialClose = () => { Game.TikTokAnalytics.Pump(); CompleteInterstitial(ad, m_interstitialShown, false); };
 				m_interstitialError = (code, message) =>
 				{
 					Debug.LogWarning($"[TikTokSdk] Interstitial failed ({code}): {message}");
@@ -226,6 +231,12 @@ namespace LBT.AdFrame
 				};
 				ad.OnClose += m_interstitialClose;
 				ad.OnError += m_interstitialError;
+				Game.TikTokAnalytics.ObserveAd(m_interstitialTD, (type, ended, shown) => {
+					if (!ReferenceEquals(m_interstitial, ad)) return;
+					if (type == "show") m_interstitialShown = true;
+					else if (type == "error") CompleteInterstitial(ad, false, true);
+					else if (type == "close") CompleteInterstitial(ad, shown, false);
+				});
 				onRequestStarted();
 				ad.Show();
 				if (ReferenceEquals(m_interstitial, ad))
@@ -238,6 +249,7 @@ namespace LBT.AdFrame
 			catch (Exception error)
 			{
 				Debug.LogWarning($"[TikTokSdk] Interstitial request failed: {error.Message}");
+				Game.TikTokAnalytics.EndAd(m_interstitialTD, false, true);
 				CancelInterstitial();
 				return false;
 			}
@@ -273,6 +285,8 @@ namespace LBT.AdFrame
 			}
 
 			m_interstitial = null;
+			Game.TikTokAnalytics.EndAd(m_interstitialTD, false, destroy);
+			m_interstitialTD = null;
 			Action<bool> completed = m_interstitialCompleted;
 			m_interstitialCompleted = null;
 			ad.OnClose -= m_interstitialClose;
@@ -330,11 +344,12 @@ namespace LBT.AdFrame
 			Debug.Log("编辑器直接奖励");
 			_rewardSuccess?.Invoke();
 #else
+			string tdRequest = Game.TikTokAnalytics.PendingRewardRequest;
 			TTRewardedVideoAd rewardedVideoAd = TT.CreateRewardedVideoAd(new CreateRewardedVideoAdParam { AdUnitId = RewardVideoId });
 			bool observing = true;
 			Coroutine watchdog = null;
 
-			void EndObservation()
+			void EndObservation(bool end, bool failed)
 			{
 				if (!observing)
 				{
@@ -342,39 +357,47 @@ namespace LBT.AdFrame
 				}
 
 				observing = false;
+				Game.TikTokAnalytics.EndAd(tdRequest, end, failed);
 				m_rewardRequests--;
 				if (watchdog != null)
 				{
 					StopCoroutine(watchdog);
 					watchdog = null;
 				}
+				try { rewardedVideoAd?.Destroy(); } catch (Exception) { Debug.LogWarning("[TikTokSdk] Rewarded cleanup failed."); }
+				if (failed) AdMgr.InvokeOnRewardError();
+				else {
+					if (end) {
+						LastRewardedCompletionTime = Time.realtimeSinceStartupAsDouble;
+						_rewardSuccess?.Invoke();
+					}
+					AdMgr.InvokeOnRewardClose();
+				}
 			}
 
 			rewardedVideoAd.OnClose += (bool end) =>
 			{
-				EndObservation();
-				if (end)
-				{
-					LastRewardedCompletionTime = Time.realtimeSinceStartupAsDouble;
-					_rewardSuccess?.Invoke();
-				}
-				else
-				{
-					Debug.Log("用户提前关闭广告，不发放奖励");
-				}
+				Game.TikTokAnalytics.Pump();
+				EndObservation(end, false);
 			};
 
 			// 监听错误事件
 			rewardedVideoAd.OnError += (errorCode, errorMessage) =>
 			{
-				EndObservation();
-				Debug.Log($"广告错误: {errorCode}, {errorMessage}");
+				EndObservation(false, true);
+				Debug.LogWarning($"[TikTokSdk] Rewarded ad failed ({errorCode}).");
 			};
 			m_rewardRequests++;
+			Game.TikTokAnalytics.ObserveAd(tdRequest, (type, end, shown) => {
+				if (!observing) return;
+				if (type == "show") AdMgr.InvokeOnRewardShow();
+				else if (type == "error") EndObservation(false, true);
+				else if (type == "close") EndObservation(end, false);
+			});
 			watchdog = StartCoroutine(WatchRewardRequest(() =>
 			{
 				watchdog = null;
-				EndObservation();
+				EndObservation(false, true);
 			}));
 			try
 			{
@@ -382,7 +405,7 @@ namespace LBT.AdFrame
 			}
 			catch
 			{
-				EndObservation();
+				EndObservation(false, true);
 				throw;
 			}
 #endif

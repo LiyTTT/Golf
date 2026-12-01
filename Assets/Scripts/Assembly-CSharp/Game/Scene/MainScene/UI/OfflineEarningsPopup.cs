@@ -40,6 +40,7 @@ namespace Game.Scene.MainScene.UI
 			m_rewardInProgress = false;
 			m_closeAnimButton.gameObject.SetActive(!m_rewardEnabled);
 			if (m_3get != null) m_3get.gameObject.SetActive(m_rewardEnabled);
+			TikTokAnalytics.EntryVisible(m_3get, m_3get != null && m_3get.gameObject.activeInHierarchy && m_rewardEnabled, "R9", "offline_x3");
 			SetClaimButtonsInteractable(true);
 			RefreshCoinTexts();
 			if (m_rewardEnabled) m_revealStandardClaim = DOVirtual.DelayedCall(StandardClaimDelay, ShowStandardClaim);
@@ -132,6 +133,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void OnRewardedClick()
 		{
+			TikTokAnalytics.EntryClick("R9", "offline_x3");
 			if (m_hasClaimed || m_rewardInProgress || !m_rewardEnabled || !ApplicationManager.canWatchRewardedVideo)
 			{
 				return;

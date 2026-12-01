@@ -207,6 +207,7 @@ namespace Game.Scene.MainScene.UI
 			}
 			m_giveUpButton.gameObject.SetActive(true);
 			m_oneMoreChanceButton.gameObject.SetActive(canRetry);
+			TikTokAnalytics.EntryVisible(m_oneMoreChanceButton, canRetry && m_oneMoreChanceButton.gameObject.activeInHierarchy, "putt_retry", "putt_retry");
 			m_giveUpButton.Hide(0f);
 			if (canRetry)
 			{
@@ -238,7 +239,8 @@ namespace Game.Scene.MainScene.UI
 			m_waitingForRetryAd = true;
 			m_oneMoreChanceButton.isInteractable = false;
 			m_giveUpButton.isInteractable = false;
-			UIManager.sceneManager.ShowRewarded(OnRewardedVideoEnd);
+			TikTokAnalytics.EntryClick("putt_retry", "putt_retry");
+			UIManager.sceneManager.ShowRewarded(OnRewardedVideoEnd, placement: "putt_retry");
 		}
 
 		public void OnOneMoreChance()
@@ -309,6 +311,7 @@ namespace Game.Scene.MainScene.UI
 				AnalyticsManager.NewDesignEvent("rewarded_putt_retry", false, true);
 				AnalyticsManager.NewDesignEvent("rewarded_shown", "source", "rewarded_putt_retry");
 				OnOneMoreChance();
+				TikTokAnalytics.Reward(TikTokAnalytics.CurrentRewardRequest, "putt_retry", 1);
 				UIManager.ClosePopup<ProcessingPopup>();
 				break;
 			}

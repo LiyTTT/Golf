@@ -1,14 +1,14 @@
 {
-  "deviceOrientation":"landscape",
-  "menuButtonStyle":"dark",
-  "enableWebGL2":true,
-  "enableIOSHighPerformanceMode": true,
-  "enableIOSHighPerformanceModePlus": false,
-  "subpackages": [
-    {
-      "name" : "StreamingAssets",
-      "root" : "StreamingAssets/"
-    },
+    "deviceOrientation":"portrait",
+    "menuButtonStyle":"dark",
+    "enableWebGL2":true,
+    "gameEngine":"unity",
+    "originalWasmMd5":"5b13a75db2498893c4113fe7e7f2920c",
+    "wasmFuncCount":92342,
+    "wasmCodeSize":31047692,
+    "enableIOSHighPerformanceMode": true,
+    "enableIOSHighPerformanceModePlus": true,
+    "subpackages": [
     {
       "name" : "wasmcode",
       "root" : "wasmcode/"
@@ -17,13 +17,16 @@
       "name" : "data-package",
       "root" : "data-package/"
     }
-  ],
-  "plugins": {
-    "UnityPlugin": {
-      "version": "4.35.0",
-      "provider": "tt674511f8f84ea91612"
+    ,{
+      "name" : "StreamingAssets",
+      "root" : "StreamingAssets/"
+    }
+    ],
+     "plugins": {
+     "UnityPlugin": {
+     "version": "0.1.0",
+     "provider": "tt674511f8f84ea91612"
     }
   },
-  "graphicsDeviceType": []
-  
+    "sdkVersion":"1.1.3-Release"
 }

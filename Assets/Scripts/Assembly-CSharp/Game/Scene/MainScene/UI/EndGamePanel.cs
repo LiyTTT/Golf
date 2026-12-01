@@ -131,6 +131,8 @@ namespace Game.Scene.MainScene.UI
 		private float m_endPanelContainerScreenYDelta;
 
 		private int m_coinGain;
+		private string m_tdRewardRequest;
+		private int m_tdBaseCoins;
 
 		private bool m_characterUnlocked;
 
@@ -417,6 +419,8 @@ namespace Game.Scene.MainScene.UI
 				m_goldenBallParticles.Stop();
 			}
 			m_coinGain = earnedCoins;
+			m_tdRewardRequest = null;
+			m_tdBaseCoins = earnedCoins;
 			if (m_distance != null)
 			{
 				m_distance.text = score.ToString("n0", ApplicationManager.currentCulture) + " " + ScriptLocalization.distance_unit_abrevation;
@@ -488,7 +492,9 @@ namespace Game.Scene.MainScene.UI
 					m_jackpotFillBarParticlesContainer.DOComplete(true);
 				}
 				UISounds.PlayCoinGainSound();
+				int beforeCoins = ApplicationManager.datas.coins;
 				UIManager.sceneManager.AddCoins(m_coinGain);
+				TikTokAnalytics.Reward(m_tdRewardRequest, "coins", Math.Max(0d, (double)ApplicationManager.datas.coins - beforeCoins - m_tdBaseCoins));
 				feedback.OnCollectCoinFeedback(m_coinGain);
 				if (ApplicationManager.datas.isVibrationActive)
 				{
@@ -548,6 +554,7 @@ namespace Game.Scene.MainScene.UI
 			bool canClaimWithAd = canClaim && m_rewardEnabled && ApplicationManager.canWatchRewardedVideo;
 			m_collectCoinsButton.isInteractable = canClaim;
 			m_collectCoinsRewardButton.isInteractable = canClaimWithAd;
+			TikTokAnalytics.EntryVisible(m_collectCoinsRewardButton, m_collectCoinsRewardButton.gameObject.activeInHierarchy && m_rewardEnabled && !m_hasCollectCoins, "R3", "shot_coins_x3");
 			if (m_takeAgain != null)
 			{
 				m_takeAgain.interactable = canClaimWithAd;
@@ -626,6 +633,7 @@ namespace Game.Scene.MainScene.UI
 
 		private void BeginRewardedClaim(int multiplier)
 		{
+			TikTokAnalytics.EntryClick("R3", "shot_coins_x3");
 			if (m_hasCollectCoins || m_rewardInProgress || !m_rewardEnabled || !ApplicationManager.canWatchRewardedVideo)
 			{
 				return;
@@ -662,6 +670,7 @@ namespace Game.Scene.MainScene.UI
 					UIManager.ClosePopup<ProcessingPopup>();
 					break;
 				case RewardedVideoEvent.Rewarded:
+					m_tdRewardRequest = TikTokAnalytics.CurrentRewardRequest;
 					m_rewardedVideoRewarded = true;
 					UIManager.sceneManager.rewardedShown = true;
 					AnalyticsManager.NewDesignEvent("rewarded_shown", false, true);
@@ -755,7 +764,7 @@ namespace Game.Scene.MainScene.UI
 			UIManager.sceneManager.OpenJackpotPanel(m_coinGain);
 		}
 
-		public void OnCloseJackpotPopup(int jackpotMultiplier, bool hasPlayedJackpot)
+		public void OnCloseJackpotPopup(int jackpotMultiplier, bool hasPlayedJackpot, string rewardRequest = null)
 		{
 			if (!m_enableJackpot)
 			{
@@ -770,6 +779,8 @@ namespace Game.Scene.MainScene.UI
 			{
 				m_rewardInProgress = true;
 				m_jackpotButton.transform.localScale = Vector3.zero;
+				m_tdRewardRequest = rewardRequest;
+				m_tdBaseCoins = m_coinGain;
 				m_jackpotButton.gameObject.SetActive(false);
 				AnimateRewardMutliplierText(string.Format("x{0} !", jackpotMultiplier), jackpotMultiplier);
 				m_jackpotFillBar.fillAmount = 0f;

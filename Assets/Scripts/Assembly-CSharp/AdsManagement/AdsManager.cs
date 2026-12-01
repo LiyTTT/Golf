@@ -72,6 +72,10 @@ namespace AdsManagement
 		/// </summary>
 		public static bool ShouldSimulateRewardedReward()
 		{
+#if UNITY_WEBGL && WEB_TIKTOK && !UNITY_EDITOR
+			// A packaged TikTok game must never inherit an Editor ad-resource simulation flag.
+			return false;
+#else
 			if (Application.isEditor)
 			{
 				return true;
@@ -101,6 +105,7 @@ namespace AdsManagement
 				Debug.LogWarning("[AdsManager] ShouldSimulateRewardedReward check failed: " + ex.Message);
 			}
 			return false;
+#endif
 		}
 
 		public static void Initialize()
@@ -192,21 +197,32 @@ namespace AdsManagement
 		{
 			if (!Game.TikTokRuntimeConfig.IsRewardEnabled(placementId) || s_rewardInFlight)
 			{
+				Game.TikTokAnalytics.Skip(placementId, s_rewardInFlight ? "busy" : "disabled");
 				onEvent?.Invoke(RewardedVideoEvent.Failed);
 				onEvent?.Invoke(RewardedVideoEvent.Closed);
 				return;
 			}
+			string tdRequest = Game.TikTokAnalytics.BeginAd(placementId, "rewarded");
+			Action<RewardedVideoEvent> originalEvent = onEvent;
+			onEvent = evt => {
+				if (evt == RewardedVideoEvent.Rewarded) {
+					Game.TikTokAnalytics.EndAd(tdRequest, true);
+					Game.TikTokAnalytics.Deliver(tdRequest, () => originalEvent?.Invoke(evt), placementId != "R3");
+				} else {
+					if (evt == RewardedVideoEvent.Failed) Game.TikTokAnalytics.EndAd(tdRequest, false, true);
+					if (evt == RewardedVideoEvent.Closed) Game.TikTokAnalytics.EndAd(tdRequest, false);
+					originalEvent?.Invoke(evt);
+				}
+			};
 			// Grant the reward immediately in Editor mode.
 			if (ShouldSimulateRewardedReward())
 			{
 				Debug.Log("[AdsManager] Simulated a successful rewarded ad and granted the reward.");
-				if (onEvent != null)
-				{
-					onEvent(RewardedVideoEvent.Opened);
-					onEvent(RewardedVideoEvent.Rewarded);
-					onEvent(RewardedVideoEvent.Closed);
-				}
 				s_timeSinceLastRewardedVideo = 0f;
+				try {
+					onEvent?.Invoke(RewardedVideoEvent.Opened);
+					onEvent?.Invoke(RewardedVideoEvent.Rewarded);
+				} finally { onEvent?.Invoke(RewardedVideoEvent.Closed); }
 				return;
 			}
 
@@ -257,14 +273,8 @@ namespace AdsManagement
 				cleanup();
 				s_rewardInFlight = false;
 				s_timeSinceLastRewardedVideo = 0f;
-				if (gotReward && onEvent != null)
-				{
-					onEvent(RewardedVideoEvent.Rewarded);
-				}
-				if (onEvent != null)
-				{
-					onEvent(RewardedVideoEvent.Closed);
-				}
+				try { if (gotReward) onEvent?.Invoke(RewardedVideoEvent.Rewarded); }
+				finally { onEvent?.Invoke(RewardedVideoEvent.Closed); }
 			};
 
 			Action completeFail = delegate
@@ -276,11 +286,8 @@ namespace AdsManagement
 				finished = true;
 				cleanup();
 				s_rewardInFlight = false;
-				if (onEvent != null)
-				{
-					onEvent(RewardedVideoEvent.Failed);
-					onEvent(RewardedVideoEvent.Closed);
-				}
+				try { onEvent?.Invoke(RewardedVideoEvent.Failed); }
+				finally { onEvent?.Invoke(RewardedVideoEvent.Closed); }
 			};
 
 			onShow = delegate

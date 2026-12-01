@@ -193,6 +193,7 @@ namespace Game.UI
 				level++;
 				ApplicationManager.datas.SetUpgradeLevel(m_upgradeType, level);
 				ApplicationManager.datas.coins -= cost;
+				TikTokAnalytics.Upgrade(m_upgradeType, level, firstFree ? "free" : "coin");
 				if (firstFree)
 				{
 					EconomyRules.MarkFirstUpgradeUsed();
@@ -217,6 +218,8 @@ namespace Game.UI
 
 		public void SetState()
 		{
+			if (IsAttributeUpgrade()) TikTokAnalytics.EntryVisible(this, gameObject.activeInHierarchy && cost > GetCurrencyAmount() &&
+				EconomyRules.CanFreeUpgrade(m_upgradeType), "R1", "upgrade_" + GetUpgradeAttributeName());
 			if (GetCurrencyAmount() >= cost)
 			{
 				EnableButton();
@@ -369,6 +372,7 @@ namespace Game.UI
 
 		private void TryRewardedUpgrade()
 		{
+			if (EconomyRules.CanFreeUpgrade(m_upgradeType)) TikTokAnalytics.EntryClick("R1", "upgrade_" + GetUpgradeAttributeName());
 			if (m_watchingRewarded || !IsAttributeUpgrade())
 			{
 				return;
@@ -420,6 +424,8 @@ namespace Game.UI
 		{
 			level++;
 			ApplicationManager.datas.SetUpgradeLevel(m_upgradeType, level);
+			TikTokAnalytics.Upgrade(m_upgradeType, level, "ad");
+			TikTokAnalytics.Reward(TikTokAnalytics.CurrentRewardRequest, "upgrade_level", 1);
 			RefreshUpgradeDisplay();
 			ApplicationManager.SaveGameDatas();
 			SetState();

@@ -220,6 +220,9 @@ namespace Game.Scene.MainScene
 
 		private void LateUpdate()
 		{
+			if (m_mainPanel != null && UI.IsLobbyVisible && m_gameManager.IsTeeInputReady &&
+				!LoadingScreen.IsVisible && !BlackScreen.IsVisible && !AlertManager.Instance.isOpen &&
+				!AdsManagement.AdsManager.IsRewardInFlight && !PopWin.IsOpen && !HUDMgr.IsOpen) TikTokAnalytics.LoadDone();
 			if (m_mainPanel != null) m_mainPanel.RefreshTrialStatus(UI.IsTrialHudVisible);
 			if (ApplicationManager.GolferTrial.Active || TikTokRuntimeConfig.IsActive) {
 				bool transitionBlocked = false;
@@ -327,6 +330,7 @@ namespace Game.Scene.MainScene
 
 		public void ClaimCoinsByRewarded()
 		{
+			TikTokAnalytics.EntryClick("R6", "coin_plus");
 			if (!TikTokRuntimeConfig.IsRewardEnabled("R6")) { Toast.ShowToast("Coin rewards are disabled.", ToastLength.LENGTH_SHORT); return; }
 			if (!EconomyRules.CanClaimRewardedCoins)
 			{
@@ -352,6 +356,7 @@ namespace Game.Scene.MainScene
 
 		public void ClaimDiamondsByRewarded()
 		{
+			TikTokAnalytics.EntryClick("R7", "gem_plus");
 			if (!TikTokRuntimeConfig.IsRewardEnabled("R7")) { Toast.ShowToast("Gem rewards are disabled.", ToastLength.LENGTH_SHORT); return; }
 			if (!EconomyRules.CanClaimRewardedDiamonds)
 			{
@@ -385,12 +390,17 @@ namespace Game.Scene.MainScene
 		/// </summary>
 		public void ClaimVipByRewarded(string title = "Try VIP", string content = "Watch an ad to unlock all VIP perks.")
 		{
+			TikTokAnalytics.EntryClick("vip_unlock", "vip_unlock");
 			ShowRewardedClaim(title, content, delegate
 			{
+				bool owned = ApplicationManager.datas.vip;
 				ApplicationManager.GrantVipFromRewarded();
+				if (!owned && ApplicationManager.datas.vip && TikTokAnalytics.Enabled) {
+					for (int i = 0; i < ApplicationManager.assets.premiumGolfers.Length; i++) TikTokAnalytics.GolferUnlocked(i, "ad", true);
+				}
 				UpdateBall();
 				UpdateGolfer();
-			}, "VIP unlocked.");
+			}, "VIP unlocked.", placement: "vip_unlock");
 		}
 
 		/// <summary>
@@ -404,25 +414,25 @@ namespace Game.Scene.MainScene
 				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.handfullOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.handfullOfGemsAmount;
-				}, "Gems claimed.");
+				}, "Gems claimed.", placement: "gem_pack_" + productId);
 				break;
 			case GameAssets.IAPAsset.Id.BagOfGems:
 				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.pileOfGems.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.pileOfGems;
-				}, "Gems claimed.");
+				}, "Gems claimed.", placement: "gem_pack_" + productId);
 				break;
 			case GameAssets.IAPAsset.Id.CupOfGems:
 				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.cupOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.cupOfGemsAmount;
-				}, "Gems claimed.");
+				}, "Gems claimed.", placement: "gem_pack_" + productId);
 				break;
 			case GameAssets.IAPAsset.Id.ChestOfGems:
 				ShowRewardedClaim("Get Gems", $"Watch an ad to get {ApplicationManager.config.game.iap.chestOfGemsAmount.ToString("N0", ApplicationManager.currentCulture)} gems.", delegate
 				{
 					ApplicationManager.datas.diamonds += ApplicationManager.config.game.iap.chestOfGemsAmount;
-				}, "Gems claimed.");
+				}, "Gems claimed.", placement: "gem_pack_" + productId);
 				break;
 			case GameAssets.IAPAsset.Id.WeeklyVIP:
 			case GameAssets.IAPAsset.Id.MonthlyVIP:
@@ -440,12 +450,13 @@ namespace Game.Scene.MainScene
 		/// </summary>
 		public void ClaimGoldenBallByRewarded()
 		{
+			TikTokAnalytics.EntryClick("R2", "golden_ball_unlock");
 			ShowRewardedClaim("Get Golden Ball", "Watch an ad to keep the Golden Ball.", delegate
 			{
 				ApplicationManager.datas.UnlockBall(1);
 				ApplicationManager.datas.selectedBallId = 1;
 				UpdateBall();
-			}, "Golden Ball unlocked.");
+			}, "Golden Ball unlocked.", placement: "R2");
 		}
 
 		public void WorldLanding(WorldElement.WorldElementType elementType)
@@ -647,6 +658,7 @@ namespace Game.Scene.MainScene
 		{
 			if (!ApplicationManager.canWatchRewardedVideo || !CanStartRewardPlacement(placement))
 			{
+				TikTokAnalytics.Skip(placement, !CanStartRewardPlacement(placement) ? "disabled_or_cap" : "not_ready");
 				adEvent?.Invoke(RewardedVideoEvent.Failed);
 				adEvent?.Invoke(RewardedVideoEvent.Closed);
 				return;

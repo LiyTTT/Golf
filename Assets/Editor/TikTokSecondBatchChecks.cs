@@ -60,6 +60,7 @@ public static class TikTokSecondBatchChecks
 			typeof(TikTokRuntimeConfig).GetMethod("ResetSession", PrivateStatic).Invoke(null, null);
 			Check(!TikTokRuntimeConfig.IsActive && ApplicationManager.TrialShotCount == 1, "Editor can opt out on next Play");
 			Config();
+			CheckSeasonalGolfers(data);
 			Check(ApplicationManager.TrialShotCount == 3 && GiftWheelRules.CooldownSeconds == 14400, "package defaults");
 			Check(ApplicationManager.CanTryGolfer(1, false), "locked golfer can be tried");
 			ApplicationManager.BeginCharacterFreeTry(1, false);
@@ -124,7 +125,52 @@ public static class TikTokSecondBatchChecks
 			foreach (var entry in trialState) entry.Key.SetValue(trial, entry.Value);
 			noticeField.SetValue(null, notice);
 			foreach (var entry in state) entry.Key.SetValue(null, entry.Value);
+			typeof(ApplicationManager).GetMethod("ReleaseSeasonalGameAssets", PrivateInstance).Invoke(app, null);
 			UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(data); UnityEngine.Object.DestroyImmediate(config);
 		}
+	}
+
+	private static void CheckSeasonalGolfers(GameDatas data)
+	{
+		var original = AssetDatabase.LoadAssetAtPath<GameAssets>("Assets/ScriptableObjects/GameAssets.asset");
+		var active = ApplicationManager.assets;
+		Check(original.golfers[0].name == "Golfer" && original.golfers[17].name == "Santa", "source roster remains unchanged");
+		Check(active != original && active == ApplicationManager.assets, "seasonal asset copy cached once");
+		Check(active.golfers[0].name == "Santa" && active.golfers[0].prefab == original.golfers[17].prefab &&
+			active.golfers[0].shopPreview == original.golfers[17].shopPreview && active.golfers[0].shopHead == original.golfers[17].shopHead,
+			"default slot uses complete Santa presentation");
+		Check(active.golfers[17].name == "Golfer" && active.golfers[17].prefab == original.golfers[0].prefab &&
+			active.golfers[17].shopPreview == original.golfers[0].shopPreview && active.golfers[17].shopHead == original.golfers[0].shopHead,
+			"old default occupies former Santa unlock slot");
+		for (int i = 0; i < original.golfers.Length; i++)
+			if (i != 0 && i != 17) Check(active.golfers[i].prefab == original.golfers[i].prefab, "other golfer " + i + " unchanged");
+		Check(active.premiumGolfers[0].prefab == original.premiumGolfers[0].prefab, "premium roster unchanged");
+		Check(data.selectedCharacterId == 0 && data.unlockedCharacterCount == 1 && ApplicationManager.ActiveGolferId == 0 &&
+			!ApplicationManager.CanTryGolfer(0, false) && ApplicationManager.CanTryGolfer(17, false), "fresh save owns Santa and can try old default");
+		ApplicationManager.BeginCharacterFreeTry(17, false);
+		for (int i = 0; i < 3; i++) { ApplicationManager.GolferTrial.BeginRound(); ApplicationManager.GolferTrial.CompleteRound(); }
+		Check(ApplicationManager.EndCharacterFreeTry() && ApplicationManager.ActiveGolferId == 0 && !ApplicationManager.GolferTrial.Active,
+			"old default three-round trial restores Santa");
+		ApplicationManager.TakeTrialExpiredNotice();
+		var savedField = typeof(GameDatas).GetField("m_savedDatas", PrivateInstance);
+		object saved = savedField.GetValue(data);
+		try {
+			savedField.SetValue(data, new GameDatas.SavedDatas());
+			for (int i = 1; i < 17; i++) data.UnlockCharacter(i);
+			Check(data.UnlockRandomCharacter() == 17 && ApplicationManager.assets.golfers[17].name == "Golfer", "unlock order still awards slot 17");
+			data.selectedCharacterId = 17; ApplicationManager.NormalizeOwnedGolferSelection();
+			Check(data.selectedCharacterId == 17 && data.unlockedCharacterCount == 18, "old slot 17 ownership and selection preserved");
+			using (var stream = new MemoryStream()) {
+				var formatter = new BinaryFormatter(); formatter.Serialize(stream, savedField.GetValue(data)); stream.Position = 0;
+				var loaded = (GameDatas.SavedDatas)formatter.Deserialize(stream);
+				Check(loaded.selectedCharacterId == 17 && loaded.unlockedCharacters.Contains(17), "owned original golfer survives save reload without ID migration");
+			}
+			data.selectedCharacterId = 5; ApplicationManager.NormalizeOwnedGolferSelection();
+			Check(data.selectedCharacterId == 5, "other old save selections preserved");
+		} finally { savedField.SetValue(data, saved); }
+		typeof(TikTokRuntimeConfig).GetField("s_editorPreview", PrivateStatic).SetValue(null, false);
+		Check(ApplicationManager.assets == original && ApplicationManager.assets.golfers[0].name == "Golfer", "domestic roster unchanged");
+		typeof(TikTokRuntimeConfig).GetField("s_editorPreview", PrivateStatic).SetValue(null, true);
+		Check(ApplicationManager.assets == active && original.golfers[17].name == "Santa", "scope switch reuses copy without swapping twice");
 	}
 }

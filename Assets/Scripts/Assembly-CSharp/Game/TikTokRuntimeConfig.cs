@@ -72,6 +72,12 @@ namespace Game
 			public bool Bool(string key) => (bool)m_values[key];
 			public int Int(string key) => (int)m_values[key];
 			public float Number(string key) => (float)m_values[key];
+			internal string AnalyticsVersion()
+			{
+				uint hash = 2166136261;
+				foreach (char ch in JsonConvert.SerializeObject(new {values=m_values, tiers=m_tiers})) hash = unchecked((hash ^ ch) * 16777619);
+				return "effective-" + hash.ToString("x8", CultureInfo.InvariantCulture);
+			}
 			public int GetUpgradePrice(int level, float priceMultiplier)
 			{
 				// Keep float rounding identical to the existing GameConfig price curve.
@@ -152,6 +158,7 @@ namespace Game
 			if (s_enablePreviewOnApply) s_editorPreview = true;
 			s_enablePreviewOnApply = false;
 			s_current = s_pending;
+			TikTokAnalytics.Config(s_current.AnalyticsVersion());
 			s_interstitials = s_current.Interstitials;
 			s_pending = null;
 			Changed?.Invoke();

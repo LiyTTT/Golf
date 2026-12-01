@@ -1,0 +1,124 @@
+第三批：Golf TikTok TD 埋点与广告链路
+日期：2026-12-01
+
+一、接入方式与出包
+沿用 Sand 的 TD 项目：651402d82a254e1096444a144df78f74
+接收地址：https://global-receiver-ta.thinkingdata.cn
+SDK：官方 mp-sdk v3.7.8，Sand 的 TOUTIAO_MG 构建，原样复制，Apache-2.0。
+
+Unity 菜单 Golf > TikTok TD > Build TikTok with TD：
+先调用当前官方 TikTok SDK 的 BuildWebGL（含小游戏转换），成功后注入 TD。
+使用当前 TikTok 导出配置及 OutputDir，需要 WebGL 配置已选 WEB_TIKTOK。
+TD 必须在 game.js 顶部、Unity 引擎加载前启动。
+
+如继续用原 SDK 的导出按钮，Editor 会在导出文件稳定且空闲 3 秒后自动补装 TD。
+仅检查当前配置的 TikTok 导出目录，不扫描其他包；缺少 C# 原生桥接的旧包会拒绝安装并提示重新编译。
+也可在转换完成后手动执行：
+Golf > TikTok TD > Install TD into selected export，选择包含 game.js/game.json 的小游戏目录。
+安装会校验 App ID 和加载器模板；可重复执行，不重复插入脚本。
+“安装到已有导出”不能给旧 wasm 增加 C# 事件；本次必须重新编译出包。
+首次接入时没有覆盖策划包；2026-12-01 真机报错排查时，发现新导出包未注入 TD，已备份并给当前目录补装。
+
+本批不新增后台 configuration_key。现有第一、二批配置继续生效。
+TD App ID、接收地址、游戏和渠道信息由导出器固定写入，不从登录配置读取。
+平台请求域名配置需允许 global-receiver-ta.thinkingdata.cn，以及现有 www.kltct.com 登录域名。
+
+二、身份与公共属性
+game=Golf King；game_id=KLT-1010；channel=19；channel_name=TikTok。
+app_version/game_version=出包时 PlayerSettings.bundleVersion。
+source=启动 query.source，或 query.link，否则字符串 0。
+ab_group=default，暂未实现真实后台 AB 分组。
+cfg_version=local，登录配置在大厅安全应用后改为 effective-xxxxxxxx。
+cfg_version_source=effective_hash 表示客户端实际生效配置的确定性摘要（含升级价格梯度），不是后台下发版本号。
+国家、广告系列、广告组、素材等没有真实来源的字段不伪造，系统信息由 TD SDK 正常采集。
+
+TD 不等待 OpenID 即可收集、排队并上传事件。不会因登录超时永久关闭事件上传。
+平台登录取 code 超时 20 秒；每次后台登录请求超时 20 秒；可重试故障最多三次，重新取 code。
+失败后，恢复前台或网络重新连接会触发恢复登录；单次执行，启动间隔至少 30 秒。
+这些等待不影响游戏加载、按钮操作和匿名事件。只有当前成功的服务端响应才标记业务已登录。
+只接受服务端返回的非空 openid，使用 TD.login(openid) 补充 #account_id，保留匿名 #distinct_id。
+is_new_user 只来自成功服务端响应 isNew，兼容 true/false、0/1 及对应字符串，不从本地猜新用户。
+
+identity_status：pending 等待本次登录；cached 使用可信缓存；identified 本次服务端确认；failed 无缓存且登录失败。
+缓存只保存服务端验证过的 OpenID；缓存范围含后台地址、游戏 ID、渠道、平台 App ID、TD App ID 和接收地址。
+缓存不保存 isNew。重启先使用可信缓存，后台返回新账号时更新。旧匿名/缓存事件不重发、不改绑。
+load_start 实际进入 TD 队列前保持启动身份快照，避免异步系统信息回调把启动事件套上后到达的账号。
+TD 初始化自身失败会每 3 秒独立恢复；SDK 暂不可用时最多暂存 256 个业务事件，超出淘汰最旧事件。
+SDK 已初始化后的事件持久化及批量网络重试由官方 SDK 处理，不另造重复上传队列。
+Unity Editor 仅保留最多 256 条本地调试命令（TikTokAnalytics.LocalEvents），不连接正式 TD。
+旧 enableAnalytics=false 不会关闭这一套 TD。
+
+三、事件口径
+load_start：JS 引导启动，早于 Unity 加载。
+load_progress：插件加载阶段里程碑 25/50/75，各一次；不表示资源字节下载百分比。
+load_done：大厅可操作且加载/黑屏/弹窗等阻挡消失；ms 从 JS 引导启动计算。
+first_shot：实际第一杆，TD.trackFirst，按游戏和设备去重。
+shot_end：一整局击球/推杆结束一次；shot_idx、distance_ft、coins、is_trial、golfer_id/name、is_premium。
+coins 是游戏该局结算的基础金币口径（含游戏现有球/洞分加成），不包含后续广告翻倍。
+record_break：本世界距离超过旧最高记录时；distance_ft、prev_ft。
+upgrade：实际升级成功；type=power/speed/bounce，level 为内部升级等级（UI 显示 level+1），source=coin/ad/free。
+golfer_unlock：实际里程解锁 source=distance；首次广告获得 VIP 后开放的高级角色 source=ad，is_premium=true。
+含 golfer_id/name。试用不冒充永久解锁；没有实现的限时角色来源不造 limited 数据。
+golfer_select：实际切换到已拥有角色或已获得试用角色；golfer_id/name、is_premium、is_trial。
+session_end：真实退后台/退出时 shots、secs；每段前台计数，广告请求中的 host hide 不冒充退出。
+login_diagnostic：每次登录尝试的 attempt、status、ms、success；不含 code、完整响应或明文 OpenID 日志。
+
+rewarded_entry_show：入口持续可见区间一次；placement、entry_id。
+rewarded_entry_click：真实按钮操作；入口与确认按钮用不同 entry_id 区分。
+入口覆盖免费升级、金球、结算加倍、角色试用、转盘再转/减等待、金币/宝石、离线、推杆重试、jackpot 和奖励确认按钮。
+ad_skip：有广告机会但因 newbie/cooldown/cap/after_rewarded/not_ready/disabled 等跳过。
+ad_request：开始实际广告请求，带 request_id、placement、ad_type、entry_id。
+ad_fill：真实 onLoad，或 show Promise 成功时补记；fill_source=onLoad/show_success。
+ad_nofill：填充前原生错误、展示拒绝或超时；reason。已填充后出错用 ad_error。
+ad_show：show Promise 真实成功；不会把 Show() 方法调用当成展示成功。
+ad_close：真实关闭，is_ended、shown。C# 原生结束回调也可补充关闭，按请求去重。
+ad_click：仅宿主实际提供 onClick 时采集，不根据用户点击游戏入口推断广告点击。
+ad_reward：业务奖励已发放后；request_id/reward_id、reward_type、amount，每个请求一次。
+R3 amount 只统计基础金币以外实际追加的金币，扣除溢出上限；轮盘再转在动画结束实际发奖后统计。
+R4=实际授予的试用局数，R5_reduce=实际减少的等待秒数；其余按真实金币、宝石、球或权益发放。
+jackpot 的延迟金币也保留广告请求上下文，到实际入账时才上报追加量。
+
+四、广告位及能力边界
+插屏沿用 I1/I2/I3/I4 原有机会和频控，不增加弹窗或改变节奏。
+激励 R1 免费升级；R2 现有金球（entry_id 区分入口，不新增“5分钟金币x2”）；R3 结算；R4 角色试用；
+R5_respin 再转；R5_reduce 减等待；R6 金币；R7 宝石；R9 离线加倍。
+其他真实入口使用 putt_retry、jackpot、vip_unlock、gem_pack_商品ID 等名称。
+没有新增刷新记录、升级弹窗、R8/R10 或 Banner。
+监听 tt / TTMinis.game / jssdk 原生广告工厂，保留原对象、this、原返回 Promise 与 SDK 回调。
+SDK C# 只提供关闭/错误；JS 观察真实加载、展示 Promise、可用的点击回调。
+平台当前没有经本项目验证的广告收入回调，因此不发送 ad_revenue，不发送 0 收入、不估算 eCPM。
+TikTok Ads/MMP 的收入 Value 回传没有在本批启用。
+当前包和宿主是否实际支持 onClick / 展示 Promise，要以真机回调验收为准；不支持则相应事件缺失，不能造数。
+提前关广告、原生错误、展示拒绝和超时会结束等待，恢复按钮/音量/插屏前的输入及时间状态；不会发奖。
+
+五、检查与真机验收
+自动检查命令：node --test Tools/tiktok-td.test.cjs Tools/webgl-platform-checker.test.cjs。
+Unity：Golf > TikTok TD > Run Third Batch Checks；原有第一、二批检查菜单保留。
+检查入口覆盖 TD SDK/模拟传输、WebGL 桥接、旧包拒绝、导出幂等及 UTF-8 字符串；具体通过结果以本次检查输出为准。
+第一批 60 项、第二批 69 项回归；WebGL + WEB_TIKTOK 的 34 个程序集编译。
+导出安装验证副本在 Temp/GolfTDExportChecks，不是完整可发布包。
+2026-12-01 已另行完成完整 TikTok 构建，当前包在 tt-minigame/tt-minigame；构建前完整备份位于 Temp/GolfRuntimeFix-2026-12-01T06-23-43-086Z/full-export。
+这些检查验证本地行为、SDK 入队和模拟传输，不代表正式 TD 后台已收到事件，也不等于 TikTok 真广告验收。
+
+重新出包后，在 TD 实时事件中筛选 game_id=KLT-1010 且 channel=19（共享项目里不要混看 Sand）：
+1. 全新启动：看到 load_start、里程碑、load_done；后台登录未到时 pending/匿名也有事件。
+2. 延迟 12/18 秒及大于 20 秒的网络场景：能正常击球/升级，事件持续；登录成功后后续事件带 #account_id，distinct ID 连贯。
+3. 完全断开登录接口：匿名事件仍可上传；恢复网络或切回前台后重新登录，事件不补发成重复记录。
+4. 老用户冷启动：load_start 可带 cached；后台确认后 identified；换账号后仅后续事件变成新账号。
+5. 免费/金币/广告升级各一次：核对 upgrade source；试用三局、转盘发奖、离线翻倍、结算追加金币数值与存档实际增量一致。
+6. 广告展示成功/提前关闭/无填充/错误各测一次：检查 request→fill→show→close→reward 的真实顺序，提前关不应有 reward，界面可继续操作。
+7. 重复回调及关闭弹窗：每 request_id 最多一条 show/close/reward；延迟发奖被取消且未到账时没有 reward。
+8. 普通后台一次应有一条 session_end；广告切宿主后台不多记退出。
+9. TD 后台收到真实数据、宿主广告实际行为与事件数核对无误后，再认定线上验收通过。
+
+六、2026-12-01 真机日志修复
+writeStringToMemory：来自 LBT 的 WebGLChecker.jslib，已改为 lengthBytesUTF8 + stringToUTF8。
+当前小游戏目录和原始 WebGL 输出中的对应 JS 函数已同步修复；原文件备份在 Temp/GolfRuntimeFix-时间戳。
+Green Panda campaigns/placements：原工程的旧互推初始化，不是 TD 登录或事件接收地址。
+TikTok 源码启动路径已停用这一初始化；14:36 已完成完整重新编译和 SDK 转换，当前包包含该修复。
+实际构建的 ManagedStripped/Assembly-CSharp.dll 已检查，ApplicationManager.Awake 不再调用 GPCManager.Init；请求是否消失仍需更新包后真机复核。
+普通 SDK 导出会覆盖 game.js：已增加自动补装、旧包桥接校验，以及运行时缺失引导的一次性提示。
+当前完整包已通过 TD 引导、四个原生桥接入口和运行文件一致性校验；30 项 JS 检查、13 项 Unity 检查通过。
+这些结果不等于 TD 服务端收件确认；需重新上传当前目录、预览并产生真实事件后，再检查看板。
+音频 Decode error 来自 Unity WebAudio 解码回调。测试反馈操作和声音正常，本次不改音频资源或屏蔽日志；
+若后续发现某个音效缺失，再结合具体资源和完整日志定位，不能把这些音频日志直接认定为 TD 故障。

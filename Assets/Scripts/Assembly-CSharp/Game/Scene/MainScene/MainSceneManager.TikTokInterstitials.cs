@@ -187,17 +187,20 @@ namespace Game.Scene.MainScene
 				ApplicationManager.datas.noAds || ApplicationManager.datas.vip ||
 				(AdMgr.CurLimit != null && !AdMgr.CurLimit.CanShowSlot(AdSlotType.Insert)))
 			{
+				TikTokAnalytics.Skip(placement.ToString(), "not_ready");
 				return;
 			}
 
-			if (!s_tikTokPolicy.CanShow(placement, ApplicationManager.config.TikTokInterstitials,
+			string skip = s_tikTokPolicy.SkipReason(placement, ApplicationManager.config.TikTokInterstitials,
 				ApplicationManager.datas.lifetimeShots, Time.realtimeSinceStartupAsDouble, m_tikTokSdk.ForegroundTime,
-				m_tikTokSdk.LastRewardedCompletionTime, LocalDailyCounter.Today))
+				m_tikTokSdk.LastRewardedCompletionTime, LocalDailyCounter.Today);
+			if (skip != null)
 			{
+				TikTokAnalytics.Skip(placement.ToString(), skip);
 				return;
 			}
 
-			m_tikTokSdk.TryShowInterstitial(PauseForTikTokInterstitial, shown =>
+			bool requested = m_tikTokSdk.TryShowInterstitial(PauseForTikTokInterstitial, shown =>
 			{
 				RestoreAfterTikTokInterstitial();
 				if (!shown)
@@ -209,7 +212,8 @@ namespace Game.Scene.MainScene
 				LocalDailyCounter.Set(TikTokDailyCountKey, s_tikTokPolicy.dailyImpressions);
 				Debug.Log($"[TikTok] Interstitial {placement} closed.");
 				AnalyticsManager.NewDesignEvent("ad_shown_interstitial", true, true, true);
-			});
+			}, placement.ToString());
+			if (!requested) TikTokAnalytics.Skip(placement.ToString(), "not_ready");
 		}
 
 		private void PauseForTikTokInterstitial()

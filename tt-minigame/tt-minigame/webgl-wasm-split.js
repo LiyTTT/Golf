@@ -1,5 +1,5 @@
 module.exports = {
-	originalWasmMd5: "$ORIGINALWASMMD5",
+	originalWasmMd5: "5b13a75db2498893c4113fe7e7f2920c",
     wasmTableSize: "$WASMTABLESIZE",
     wasmSplitVersion: "$WASMSPLITVERSION",
     subJsUrl: "$SUBJSURL",
@@ -7,10 +7,11 @@ module.exports = {
     enableWasmCollect: "$ENABLEWASMCOLLECT",
     enableWasmSplit: "$ENABLEWASMSPLIT",
     globalVarList: ["$GLOBALVARLIST"],
-    wasmCollectAPIVer: "$WASMCOLLECTAPIVER",
+    wasmCollectAPIVer: "v4",
 
-    ANDROID_CODE_FILE_MD5: "$ANDROID_CODE_FILE_MD5", // android wasm 分包主包 md5
-    ANDROID_SUB_CODE_FILE_MD5: "$SUB_CODE_FILE_MD5", // android wasm分包 md5
-    IOS_CODE_FILE_MD5: "$IOS_CODE_FILE_MD5", // ios wasm 分包主包 md5
-    
+    ANDROID_CODE_FILE_MD5: "$ANDROID_CODE_FILE_MD5",
+    ANDROID_SUB_CODE_FILE_MD5: "$SUB_CODE_FILE_MD5", 
+    ARCHIVE_CODE_FILE_MD5: "$ARCHIVE_CODE_FILE_MD5", 
+    IOS_CODE_FILE_MD5: "$IOS_CODE_FILE_MD5",
+    enableArchiveMode: "$ENABLEARCHIVEMODE"
 }

@@ -1,3 +1,10 @@
+// <golf-td-bootstrap>
+try { require('./golf-td/golf-td.js').start({"game":"Golf King","gameId":"KLT-1010","channel":19,"channelName":"TikTok","version":"1.0.0","platformAppId":"7713758210221606913","backendUrl":"https://www.kltct.com/kltgame","appId":"651402d82a254e1096444a144df78f74","serverUrl":"https://global-receiver-ta.thinkingdata.cn"}); } catch (_) { console.warn('[GolfTD] Early startup failed; game continues'); }
+// </golf-td-bootstrap>
+// 使用高性能文件读写
+tt._setAbSettings && tt._setAbSettings({
+  useBuffer: true
+});
 const unityNamespace = require("./unity-namespace.js");
 const wasmSplitValues = require('./webgl-wasm-split');
 const {
@@ -9,11 +16,11 @@ require('./plugin-config.js');
 
 const managerConfig = {
      DATA_CDN: "",
-     DATA_FILE_MD5: "374c947a93c4a089", 
-     CODE_FILE_MD5: "7f666f3165710fa6",
+     DATA_FILE_MD5: "3f8ebdef28cae213", 
+     CODE_FILE_MD5: "b2498893c4113fe7",
      GAME_NAME: "webgl",
-     APPID: "tte31395ae7d762df807",
-     DATA_FILE_SIZE: "25066736",
+     APPID: "7713758210221606913",
+     DATA_FILE_SIZE: "31199326",
      OPT_DATA_FILE_SIZE: "$OPT_DATA_FILE_SIZE",
      useDataCDNAsStreamingAssetsUrl: false,
 	 
@@ -42,7 +49,8 @@ const managerConfig = {
 GameGlobal.managerConfig = managerConfig;
 
 function main() {
-  const UnityManager = requirePlugin('UnityPlugin/index.js');
+  // const UnityManager = requirePlugin('UnityPlugin/index.js');
+  const UnityManager = require('./plugin.js');
   console.log("UnityManager.version = ", UnityManager.version);
   const info = tt.getSystemInfoSync();
   const canvas = tt.createCanvas();
@@ -108,6 +116,10 @@ function main() {
 
   const gameManager = new UnityManager(canvas, managerConfig, unityNamespace);
   gameManager.onLaunchProgress((e) => {
+/* <golf-td-progress> */
+try { var r = typeof GameGlobal !== 'undefined' ? GameGlobal : globalThis; var pct = e.type === launchEventType.loadWasm ? 25 : e.type === launchEventType.compileWasm ? 50 : e.type === launchEventType.loadAssets ? 75 : 0; if (r.__golfTD && pct) r.__golfTD.milestone(pct); } catch (_) {}
+/* </golf-td-progress> */
+
     // 插件加载各个阶段完成时的时机回调
     
     // interface LaunchEvent {

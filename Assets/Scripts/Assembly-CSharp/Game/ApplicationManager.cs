@@ -210,7 +210,7 @@ namespace Game
 		{
 			get
 			{
-				return singleton.m_gameAssets;
+				return singleton.GetActiveGameAssets();
 			}
 		}
 
@@ -395,10 +395,12 @@ namespace Game
 				singleton.m_gameConfig = UnityEngine.Object.Instantiate(config);
 			}
 			config.Inititialize();
-			if (Application.platform != RuntimePlatform.Android || !AdsManager.ShouldSimulateRewardedReward())
+#if !(UNITY_WEBGL && WEB_TIKTOK)
+			if (m_gpcManager != null && (Application.platform != RuntimePlatform.Android || !AdsManager.ShouldSimulateRewardedReward()))
 			{
 				m_gpcManager.Init(new GPGAdsDelegate());
 			}
+#endif
 		}
 
 		public static IEnumerator ContinueLoading()
@@ -455,7 +457,8 @@ namespace Game
 
 		private void OnDestroy()
 		{
-			SaveGameDatas();
+			try { SaveGameDatas(); }
+			finally { ReleaseSeasonalGameAssets(); }
 		}
 
 		public static void SetCurrentSceneManager(ASceneManager current)

@@ -15,10 +15,12 @@ namespace Game.Scene.MainScene.UI
 		private bool m_tikTokFreeSpin;
 		private int m_tikTokWheelRequest;
 		private Tween m_tikTokSpinTween;
+		private string m_tdWheelRequest;
 
 		private void ResetTikTokWheelState()
 		{
 			m_tikTokWheelMode = TikTokRuntimeConfig.IsActive;
+			m_tdWheelRequest = null;
 			m_tikTokWheelRequest++;
 			m_tikTokSpinning = m_tikTokShowingPrize = m_tikTokAdPending = m_tikTokPrizeGranted = m_tikTokRevealing = false;
 			if (!m_tikTokWheelMode) return;
@@ -61,10 +63,12 @@ namespace Game.Scene.MainScene.UI
 			m_spinButton.isInteractable = !busy && ready;
 			bool reduce = !m_tikTokShowingPrize && !ready && TikTokRuntimeConfig.IsRewardEnabled("R5_reduce");
 			m_divideTimeButton.gameObject.SetActive(reduce);
+			TikTokAnalytics.EntryVisible(m_divideTimeButton, reduce && m_divideTimeButton.gameObject.activeInHierarchy, "R5_reduce", "wheel_halve");
 			m_divideTimeButton.isInteractable = reduce && !busy && ApplicationManager.canWatchRewardedVideo;
 			if (m_collectX2Button != null) {
 				m_collectX2Button.gameObject.SetActive(m_tikTokShowingPrize && TikTokRuntimeConfig.IsRewardEnabled("R5_respin"));
 				m_collectX2Button.isInteractable = !busy && ApplicationManager.canWatchRewardedVideo;
+				TikTokAnalytics.EntryVisible(m_collectX2Button, m_collectX2Button.gameObject.activeInHierarchy, "R5_respin", "wheel_respin");
 			}
 			m_collectButton.isInteractable = !busy && m_tikTokShowingPrize;
 			bool countdown = !m_tikTokShowingPrize && !ready && !m_tikTokSpinning;
@@ -104,6 +108,7 @@ namespace Game.Scene.MainScene.UI
 		private void RequestTikTokWheelAd(bool respin)
 		{
 			string placement = respin ? "R5_respin" : "R5_reduce";
+			TikTokAnalytics.EntryClick(placement, respin ? "wheel_respin" : "wheel_halve");
 			if (m_tikTokSpinning || m_tikTokAdPending || m_tikTokRevealing || !ApplicationManager.canWatchRewardedVideo || !TikTokRuntimeConfig.IsRewardEnabled(placement) ||
 				(respin ? !m_tikTokShowingPrize : m_tikTokShowingPrize || GiftWheelRules.RemainingSeconds == 0)) return;
 			int request = ++m_tikTokWheelRequest;
@@ -114,8 +119,13 @@ namespace Game.Scene.MainScene.UI
 				if (adEvent == RewardedVideoEvent.Rewarded) {
 					m_tikTokAdPending = false;
 					m_tikTokWheelRequest++;
-					if (respin) BeginTikTokSpin(true);
-					else { GiftWheelRules.HalveRemaining(); RefreshTikTokWheel(); }
+					if (respin) { m_tdWheelRequest = TikTokAnalytics.CurrentRewardRequest; BeginTikTokSpin(true); }
+					else {
+						int before = GiftWheelRules.RemainingSeconds;
+						GiftWheelRules.HalveRemaining();
+						TikTokAnalytics.Reward(TikTokAnalytics.CurrentRewardRequest, "cooldown_seconds_saved", before - GiftWheelRules.RemainingSeconds);
+						RefreshTikTokWheel();
+					}
 				} else if (adEvent == RewardedVideoEvent.Closed || adEvent == RewardedVideoEvent.Failed) {
 					m_tikTokAdPending = false;
 					m_tikTokWheelRequest++;

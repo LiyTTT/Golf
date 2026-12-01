@@ -378,6 +378,7 @@ namespace Game.Scene.MainScene.UI
 				if (!m_tikTokWheelMode) UIManager.sceneManager.ResetFreeGift();
 				return;
 			}
+			var tdBefore = TikTokAnalytics.RewardSnapshot.Capture();
 			switch (gifts[m_giftIndex].type)
 			{
 			case GameConfig.GameSettings.WheelGiftType.Diamond:
@@ -415,6 +416,7 @@ namespace Game.Scene.MainScene.UI
 				break;
 			}
 			if (!m_tikTokWheelMode || m_tikTokFreeSpin) UIManager.sceneManager.ResetFreeGift();
+			if (m_tikTokWheelMode && !m_tikTokFreeSpin) tdBefore.Report(m_tdWheelRequest);
 			if (m_tikTokWheelMode) ApplicationManager.SaveGameDatas();
 		}
 

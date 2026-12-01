@@ -1,0 +1,9 @@
+[2026-12-01 05:58:47] Config saved: activeHost=https://ta.thinkingdata.cn, hosts=1
+[2026-12-01 05:59:47] Generating CLI token for https://ta.thinkingdata.cn
+[2026-12-01 05:59:48] secure-store: saved CLI credential for https://ta.thinkingdata.cn
+[2026-12-01 05:59:48] Config saved: activeHost=https://ta.thinkingdata.cn, hosts=1
+[2026-12-01 05:59:48] Active host set to https://ta.thinkingdata.cn after login
+[2026-12-01 06:02:01] CMD context prepare
+[2026-12-01 06:02:01] cli-token: renewed for https://ta.thinkingdata.cn (local day 2026-12-01)
+[2026-12-01 06:02:01] CLI_SOURCE_SEND {"request_id":"cd63844c-5fa9-4415-8842-aa2a704f42e6","method":"POST","host":"ta.thinkingdata.cn","path":"/api/cli/analysis/v1/capabilities/business_semantics.background.get/execute","source":null,"source_state":"missing","cli_package":"@thinkingai/ae-cli","cli_version":"6.1.46","sandbox_detected":false,"sandbox_detection":"not_detected"}
+[2026-12-01 06:02:02] CLI_SOURCE_SEND {"request_id":"043cc570-ed36-49cc-becd-513d542608fd","method":"POST","host":"ta.thinkingdata.cn","path":"/api/cli/analysis/v1/capabilities/business_semantics.global_personal_context.list/execute","source":null,"source_state":"missing","cli_package":"@thinkingai/ae-cli","cli_version":"6.1.46","sandbox_detected":false,"sandbox_detection":"not_detected"}

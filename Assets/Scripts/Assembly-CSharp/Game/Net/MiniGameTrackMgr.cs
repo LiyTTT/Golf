@@ -54,8 +54,8 @@ namespace Game.Net
 		}
 
 #if UNITY_WEBGL && WEB_TIKTOK && !UNITY_EDITOR
-		private const float PlatformLoginTimeout = 10f;
-		private const int BackendLoginTimeout = 15;
+		private const float PlatformLoginTimeout = 20f;
+		private const int BackendLoginTimeout = 20;
 		private static readonly float[] RetryDelays = { 0.5f, 1.5f };
 
 		[Serializable]
@@ -68,6 +68,9 @@ namespace Game.Net
 
 		private TikTokSdk m_sdk;
 		private string m_openIdCacheKey;
+		private bool m_loginRunning, m_recoveryRequested;
+		private double m_lastLoginStarted = double.NegativeInfinity;
+		private bool m_monitorStarted;
 
 		internal static void Init(TikTokSdk sdk)
 		{
@@ -90,17 +93,24 @@ namespace Game.Net
 		private void OnSdkReady()
 		{
 			m_sdk.SdkReady -= OnSdkReady;
+			if (!m_monitorStarted) {
+				m_monitorStarted = true;
+				m_sdk.ReturnedFromBackground += OnReturned;
+				StartCoroutine(MonitorRecovery());
+			}
 			try
 			{
 				if (!m_sdk.CanRequestLoginCode)
 				{
 					Debug.LogWarning("[TikTokLogin] Platform login is unavailable.");
+					TikTokAnalytics.Identity(null, null);
 					return;
 				}
 			}
 			catch (Exception)
 			{
 				Debug.LogWarning("[TikTokLogin] Platform login availability check failed.");
+				TikTokAnalytics.Identity(null, null);
 				return;
 			}
 
@@ -118,7 +128,26 @@ namespace Game.Net
 				}
 			}
 
+			TryStartLogin();
+		}
+
+		private void TryStartLogin()
+		{
+			if (m_loginRunning || IsLoggedIn || Time.realtimeSinceStartupAsDouble - m_lastLoginStarted < 30d) return;
+			m_recoveryRequested = false;
+			m_loginRunning = true;
+			m_lastLoginStarted = Time.realtimeSinceStartupAsDouble;
 			StartCoroutine(Login());
+		}
+		private void OnReturned(double hiddenAt, double away) { m_recoveryRequested = true; }
+		private IEnumerator MonitorRecovery()
+		{
+			var wait = new WaitForSecondsRealtime(2f);
+			while (!IsLoggedIn) {
+				yield return wait;
+				if (TikTokAnalytics.ConsumeLoginRecovery()) m_recoveryRequested = true;
+				if (m_recoveryRequested) TryStartLogin();
+			}
 		}
 
 		private IEnumerator Login()
@@ -146,8 +175,11 @@ namespace Game.Net
 
 				double elapsed = Time.realtimeSinceStartupAsDouble - startedAt;
 				Debug.Log($"[TikTokLogin] Attempt {attempt + 1}: {result} ({elapsed:F2}s).");
+				TikTokAnalytics.Track("login_diagnostic", new {attempt=attempt+1, status=result, ms=(int)(elapsed*1000), success=IsLoggedIn});
 				if (IsLoggedIn || !retryable || attempt == RetryDelays.Length)
 				{
+					m_loginRunning = false;
+					if (!IsLoggedIn) TikTokAnalytics.Identity(null, null);
 					yield break;
 				}
 
@@ -298,6 +330,7 @@ namespace Game.Net
 
 			TikTokRuntimeConfig.QueueLoginConfig(body["config"] as JArray);
 			m_openId = openId;
+			TikTokAnalytics.Identity(openId, ReadBoolean(body["isNew"]) ?? ReadBoolean((body["data"] as JObject)?["isNew"]));
 			if (m_openIdCacheKey != null && openId != m_cachedOpenId)
 			{
 				try
@@ -316,6 +349,15 @@ namespace Game.Net
 
 		private static string ReadString(JToken token) => token?.Type == JTokenType.String ? token.Value<string>() : null;
 
+		private static bool? ReadBoolean(JToken token)
+		{
+			if (token == null) return null;
+			string value = token.ToString().Trim().ToLowerInvariant();
+			if (value == "true" || value == "1") return true;
+			if (value == "false" || value == "0") return false;
+			return null;
+		}
+
 		private static int? ReadInteger(JToken token)
 		{
 			if ((token?.Type == JTokenType.Integer || token?.Type == JTokenType.String) &&
@@ -331,6 +373,7 @@ namespace Game.Net
 			if (m_sdk != null)
 			{
 				m_sdk.SdkReady -= OnSdkReady;
+				m_sdk.ReturnedFromBackground -= OnReturned;
 			}
 			if (s_instance == this)
 			{
