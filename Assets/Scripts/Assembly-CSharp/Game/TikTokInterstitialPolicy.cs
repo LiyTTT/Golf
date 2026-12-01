@@ -93,6 +93,36 @@ namespace Game
 			return SkipReason(placement, settings, lifetimeShots, now, foregroundTime, lastRewardCompleted, currentUtcDay) == null;
 		}
 
+		internal struct DebugState
+		{
+			public double seconds, clubSeconds;
+			public int protectedRounds, nextSettlementShot, clubReturns;
+			public bool lobbyClockStarted, capped;
+		}
+
+		// Read-only: observing the test HUD must not consume an advertising opportunity.
+		internal DebugState GetDebugState(TikTokInterstitialSettings settings, int lifetimeShots,
+			double now, double foregroundTime, double lastRewardCompleted, int currentUtcDay)
+		{
+			bool started = !double.IsPositiveInfinity(m_firstLobbyForegroundTime);
+			double startup = started ? Math.Max(0, settings.startupForegroundSeconds - (foregroundTime - m_firstLobbyForegroundTime)) : 0;
+			double rewarded = Math.Max(0, settings.rewardedCooldownSeconds - (now - lastRewardCompleted));
+			double common = Math.Max(30, settings.globalCooldownSeconds);
+			int first = Math.Max(0, settings.protectedShots) + 1;
+			int interval = Math.Max(1, settings.settlementEveryShots);
+			int next = Math.Max(first, Math.Max(lifetimeShots, m_lastSettlementShot + 1));
+			int remainder = (next - first) % interval;
+			if (remainder != 0) next += interval - remainder;
+			int visits = Math.Max(1, settings.clubReturnEveryVisits);
+			return new DebugState {
+				seconds = Math.Max(startup, Math.Max(rewarded, Math.Max(0, common - (now - m_lastClosedTime)))),
+				clubSeconds = Math.Max(startup, Math.Max(rewarded, Math.Max(0, Math.Max(common, settings.clubReturnCooldownSeconds) - (now - m_lastClosedTime)))),
+				protectedRounds = Math.Max(0, first - lifetimeShots), nextSettlementShot = next,
+				clubReturns = visits - m_clubReturns % visits, lobbyClockStarted = started,
+				capped = m_sessionImpressions >= settings.sessionLimit || (currentUtcDay == utcDay ? dailyImpressions : 0) >= settings.dailyLimit
+			};
+		}
+
 		internal string SkipReason(TikTokInterstitialPlacement placement, TikTokInterstitialSettings settings, int lifetimeShots,
 			double now, double foregroundTime, double lastRewardCompleted, int currentUtcDay)
 		{

@@ -52,6 +52,7 @@ namespace Game.Scene.MainScene
 			m_tikTokSdk.ReturnedFromBackground += OnTikTokResume;
 			AUIPopup.onPopupOpened += OnTikTokPopupOpened;
 			m_tikTokStartup = StartCoroutine(MarkTikTokFirstLobbyReady());
+			StartTikTokInterstitialDebugHud();
 		}
 
 		private void OnEnable()
@@ -64,6 +65,7 @@ namespace Game.Scene.MainScene
 
 		private void OnDisable()
 		{
+			StopTikTokInterstitialDebugHud();
 			AUIPopup.onPopupOpened -= OnTikTokPopupOpened;
 			if (m_tikTokSdk != null)
 			{

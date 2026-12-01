@@ -56,7 +56,7 @@ namespace Game.Scene.MainScene.UI
 		private void RefreshTikTokWheel()
 		{
 			int remaining = GiftWheelRules.RemainingSeconds;
-			bool busy = m_tikTokSpinning || m_tikTokAdPending || m_tikTokRevealing;
+			bool busy = m_tikTokSpinning || m_tikTokAdPending || m_tikTokRevealing || m_collectCloseSequence != null;
 			bool ready = remaining == 0;
 			m_closeButton.isInteractable = !busy;
 			m_spinButton.gameObject.SetActive(!busy && !m_tikTokShowingPrize && ready);

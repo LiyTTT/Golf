@@ -131,3 +131,21 @@ TD 新鲜查询：Golf King / channel=19，I1 有 3 次 ad_skip(reason=not_ready
 SDK 与游戏前置检查的跳过原因现在写入 TD 和 [TikTok] Interstitial 日志：host_unsupported / sdk_not_ready / missing_ad_unit / lobby_not_ready / slot_blocked 等。
 检查：36 项 JS（含实际导出能力表复现）、60 项配置/广告策略和 13 项第三批检查通过；TikTok WebGL 的 34 个程序集编译通过。
 本项修改后尚未重新构建完整 WASM；必须重新出包、上传并真机验证 ad_request(ad_type=interstitial) 和 ad_show，不能复用第六节构建的旧包认定修复成功。
+
+八、临时插屏倒计时 HUD
+策划测试包会在屏幕顶部安全区显示 AD TEST。AD CD 为普通插屏的剩余时间限制，CLUB CD 包含 Club 的额外冷却。
+倒计时取启动前台保护、上次插屏关闭后冷却、激励完成后冷却的最大剩余值，读取当前生效配置；未进入首次可操作大厅时显示 --。
+同时显示新手还需完成的局数、I1 下次普通领取机会的累计局号、Club 还需返回次数；关闭的广告位显示 OFF。
+CD=0 只表示时间限制已满足，仍须在对应结算/解锁/Club 返回/后台返回机会触发；弹窗、VIP/去广告及次数上限仍按原规则执行。
+该提示每 0.25 秒读取一次，文字变化才更新，无射线拦截；不请求广告、不改频率、不消耗机会、不修改 Scene/Prefab 或存档。
+临时开关：MainSceneManager.TikTokInterstitialDebug.cs 中 ShowInterstitialTestHud=false，已按正式出包要求关闭；需要再测试时可临时改回 true。
+69 项配置/策略检查与 34 个 TikTok 程序集编译通过；顶部 UI 已做隔离渲染检查，仍需重新出包确认真机安全区显示。
+
+九、插屏关闭后 CD 未重置修复
+真机截图显示已触发 I1 后仍为 AD CD=0 / CLUB CD=0；TD 对应插屏只有 ad_request / ad_close，缺少 ad_show 观察记录。
+旧代码依赖 TD 原生 show 观察结果，导致 SDK 实际关闭后仍返回 shown=false，未更新插屏冷却和次数。
+已核对本项目 ttsdk.dll：JsInterstitialAd 等待原生成功关闭才触发 OnClose，失败使用 OnError；原插件的 JS 成功回调也仅在真实 onClose 调用。
+冷却现改由实际 SDK OnClose / 宿主关闭观察驱动，不依赖 TD show 是否被观察到；不把请求调用冒充展示，不补造 ad_show。
+重复关闭去重；展示前错误、取消或超时不计成功，明确观察到展示后的异常结束仍消耗冷却和次数。
+新增 Golf > TikTok TD > Run Interstitial Lifecycle Checks，6 项通过；其中覆盖无 TD show 时真实关闭后普通/Club CD 为 30/45 秒、频控只累加一次。
+69 项配置/策略检查及 TikTok WebGL 34 个程序集编译通过。本修复需要完整重新出包，当前真机旧包不会自动更新。

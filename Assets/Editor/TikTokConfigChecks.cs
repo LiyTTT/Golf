@@ -251,21 +251,39 @@ public static class TikTokConfigChecks
 		Func<string, object[], object> call = (method, args) => type.GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(policy, args);
 		var settings = new TikTokInterstitialSettings();
 		object i1 = Enum.Parse(placement, "I1"), i2 = Enum.Parse(placement, "I2"), i3 = Enum.Parse(placement, "I3");
+		Func<int, double, double, double, int, object> debug = (shots, now, fg, reward, day) =>
+			call("GetDebugState", new object[] {settings, shots, now, fg, reward, day});
+		Func<object, string, double> number = (state, name) => Convert.ToDouble(state.GetType().GetField(name).GetValue(state));
+		var initial = debug(0, 0, 0, double.NegativeInfinity, 20261130);
+		Check(!(bool)initial.GetType().GetField("lobbyClockStarted").GetValue(initial) && number(initial,"protectedRounds")==6,
+			"debug HUD waits for lobby and six completed rounds without consuming opportunities");
 		call("MarkLobbyReady", new object[] { 0d });
+		var startup = debug(6, 10, 10, double.NegativeInfinity, 20261130);
+		Check(number(startup,"seconds")==50 && number(startup,"clubSeconds")==50, "HUD countdown includes foreground startup protection");
+		Check(number(startup,"nextSettlementShot")==6 && number(debug(6,10,10,double.NegativeInfinity,20261130),"nextSettlementShot")==6,
+			"repeated HUD reads retain current settlement opportunity");
 		Func<object, int, double, double, double, int, bool> can = (p, shots, now, fg, reward, day) => (bool)call("CanShow", new object[] { p, settings, shots, now, fg, reward, day });
 		Check(!can(i1, 5, 100, 100, -100, 20261130), "five protected shots");
 		Check(!can(i1, 6, 100, 59, -100, 20261130), "startup foreground protection");
 		Check((bool)call("TakeSettlementOpportunity", new object[] { i1, 6, settings }), "existing I1 opportunity at shot six");
+		Check(number(debug(6,100,100,-100,20261130),"nextSettlementShot")==9, "HUD next I1 advances after opportunity was consumed");
 		Check(!(bool)call("TakeSettlementOpportunity", new object[] { i1, 7, settings }), "existing I1 interval retained");
 		Check((bool)call("TakeSettlementOpportunity", new object[] { i1, 9, settings }), "next existing I1 opportunity");
 		Check(can(i2, 10, 100, 100, -100, 20261130), "eligible unlock placement");
 		settings.i2Enabled = false;
 		Check(!can(i2, 10, 100, 100, -100, 20261130), "independent I2 switch");
 		call("RecordImpression", new object[] { 100d, 20261130 });
+		var cooling = debug(10, 110, 110, 105, 20261130);
+		Check(number(cooling,"seconds")==20 && number(cooling,"clubSeconds")==35, "HUD shows real global and Club cooldowns using largest overlapping timer");
+		Check(number(debug(10,150,150,149,20261130),"seconds")==19, "HUD includes latest rewarded completion cooldown");
+		call("TakeClubReturnOpportunity", new object[] {settings});
+		Check(number(debug(10,150,150,-100,20261130),"clubReturns")==2, "HUD reports remaining Club returns without consuming a visit");
 		Check(!can(i1, 10, 129, 129, -100, 20261130) && can(i1, 10, 130, 130, -100, 20261130), "30 second cooldown boundary");
 		Check(!can(i3, 10, 140, 140, -100, 20261130), "club return longer cooldown");
 		Check(!can(i1, 10, 150, 150, 140, 20261130), "rewarded cooldown");
 		settings.dailyLimit = 1;
+		Check((bool)debug(10,200,200,-100,20261130).GetType().GetField("capped").GetValue(debug(10,200,200,-100,20261130)), "HUD exposes daily cap instead of promising ad at CD zero");
+		Check(!(bool)debug(10,200,200,-100,20261201).GetType().GetField("capped").GetValue(debug(10,200,200,-100,20261201)), "HUD daily cap resets on the same day boundary as policy");
 		Check(!can(i1, 10, 200, 200, -100, 20261130) && can(i1, 10, 200, 200, -100, 20261201), "daily cap and next local day");
 		settings.sessionLimit = 1;
 		Check(!can(i1, 10, 200, 200, -100, 20261201), "session cap survives midnight");

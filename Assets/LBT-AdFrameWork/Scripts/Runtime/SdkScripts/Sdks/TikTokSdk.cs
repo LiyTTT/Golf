@@ -223,7 +223,6 @@ namespace LBT.AdFrame
 					return false;
 				}
 
-				m_interstitialShown = false;
 				m_interstitialTD = Game.TikTokAnalytics.BeginAd(placement, "interstitial");
 				TTInterstitialAd ad = TT.CreateInterstitialAd(new CreateInterstitialAdParam { InterstitialAdId = InsertId });
 				if (ad == null)
@@ -233,22 +232,7 @@ namespace LBT.AdFrame
 					return false;
 				}
 
-				m_interstitial = ad;
-				m_interstitialCompleted = onCompleted;
-				m_interstitialClose = () => { Game.TikTokAnalytics.Pump(); CompleteInterstitial(ad, m_interstitialShown, false); };
-				m_interstitialError = (code, message) =>
-				{
-					Debug.LogWarning($"[TikTokSdk] Interstitial failed ({code}): {message}");
-					CompleteInterstitial(ad, false, false);
-				};
-				ad.OnClose += m_interstitialClose;
-				ad.OnError += m_interstitialError;
-				Game.TikTokAnalytics.ObserveAd(m_interstitialTD, (type, ended, shown) => {
-					if (!ReferenceEquals(m_interstitial, ad)) return;
-					if (type == "show") m_interstitialShown = true;
-					else if (type == "error") CompleteInterstitial(ad, false, true);
-					else if (type == "close") CompleteInterstitial(ad, shown, false);
-				});
+				BindInterstitialCallbacks(ad, onCompleted);
 				onRequestStarted();
 				ad.Show();
 				if (ReferenceEquals(m_interstitial, ad))
@@ -267,6 +251,29 @@ namespace LBT.AdFrame
 				return false;
 			}
 #endif
+		}
+
+		private void BindInterstitialCallbacks(TTInterstitialAd ad, Action<bool> onCompleted)
+		{
+			m_interstitial = ad;
+			m_interstitialShown = false;
+			m_interstitialCompleted = onCompleted;
+			// Verified in the bundled SDK: this fires after native onClose succeeds;
+			// request/show errors use OnError. Cooldown must not depend on TD hooks.
+			m_interstitialClose = () => CompleteInterstitial(ad, true, false);
+			m_interstitialError = (code, message) =>
+			{
+				Debug.LogWarning($"[TikTokSdk] Interstitial failed ({code}): {message}");
+				CompleteInterstitial(ad, false, false);
+			};
+			ad.OnClose += m_interstitialClose;
+			ad.OnError += m_interstitialError;
+			Game.TikTokAnalytics.ObserveAd(m_interstitialTD, (type, ended, shown) => {
+				if (!ReferenceEquals(m_interstitial, ad)) return;
+				if (type == "show") m_interstitialShown = true;
+				else if (type == "error") CompleteInterstitial(ad, false, true);
+				else if (type == "close") CompleteInterstitial(ad, true, false);
+			});
 		}
 
 		internal void CancelInterstitial()
@@ -297,6 +304,10 @@ namespace LBT.AdFrame
 				return;
 			}
 
+			// A confirmed display still consumes frequency quota if a later error or
+			// watchdog ends the request. Never count a request with no display/close.
+			shown |= m_interstitialShown;
+			m_interstitialShown = false;
 			m_interstitial = null;
 			Game.TikTokAnalytics.EndAd(m_interstitialTD, false, destroy);
 			m_interstitialTD = null;
