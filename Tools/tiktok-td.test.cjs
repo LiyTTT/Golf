@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const {createRuntime}=require('../Assets/TikTokTD/golf-td.js');
-const config={game:'Golf King',gameId:'KLT-1010',channel:19,channelName:'TikTok',version:'1.0.0',platformAppId:'7713758210221606913',
+const config={game:'Golf Master',gameId:'KLT-1010',channel:19,channelName:'TikTok',version:'1.0.0',platformAppId:'7713758210221606913',
  backendUrl:'https://www.kltct.com/kltgame',appId:'651402d82a254e1096444a144df78f74',serverUrl:'https://global-receiver-ta.thinkingdata.cn'};
 const settle=async()=>{for(let i=0;i<15;i++) await Promise.resolve();};
 function harness(options={}) {
@@ -46,6 +46,17 @@ function harness(options={}) {
 const track=(r,name,props={})=>r.command({op:'track',name,props});
 const login=(r,id='server-B')=>r.command({op:'identity',success:true,openid:id,isNew:false});
 const named=(h,n)=>h.events.filter(e=>e['#event_name']===n);
+
+for(const game of ['Golf King','Golf Master'])test('skin identity is present before login and retained after login: '+game,async()=>{
+ const h=harness({real:true}),app=game==='Golf King'?'king-fixture':'master-fixture';
+ const r=h.start({game,platformAppId:app});await h.completeSystem();await settle();
+ const first=named(h,'load_start')[0];assert.ok(first);
+ assert.equal(first.properties.game,game);assert.equal(first.properties.platform_app_id,app);
+ assert.equal(first.properties.is_new_user,undefined);
+ login(r);track(r,'shot_end');await settle();
+ const last=named(h,'shot_end')[0];assert.equal(last.properties.game,game);assert.equal(last.properties.platform_app_id,app);
+ assert.equal(last.properties.channel,19);
+});
 
 for(const delay of [12000,18000,25000]) test('events upload before delayed identity '+delay,async()=>{
  const h=harness(),r=h.start();await settle();track(r,'upgrade',{source:'coin'});await h.advance(delay);
@@ -132,7 +143,7 @@ test('native hide during ad does not emit session_end; real background does once
 test('load milestones, first_shot and ready are once-only',async()=>{
  const h=harness();const r=h.start();await settle();for(let i=0;i<2;i++){[25,50,75].forEach(r.milestone);r.command({op:'load_done'});r.command({op:'track',name:'first_shot',first:true});}
  assert.equal(named(h,'load_progress').length,3);assert.equal(named(h,'load_done').length,1);assert.equal(named(h,'first_shot').length,1);
- assert.equal(named(h,'load_done')[0].properties.game,'Golf King');assert.equal(named(h,'load_done')[0].properties.channel,19);
+ assert.equal(named(h,'load_done')[0].properties.game,'Golf Master');assert.equal(named(h,'load_done')[0].properties.channel,19);
 });
 test('WebGL bridge transports commands and frees polled event buffers',()=>{
  const memory=new Map(),commands=[];let freed,allocation=100;

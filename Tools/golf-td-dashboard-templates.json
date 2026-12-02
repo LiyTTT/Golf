@@ -1,0 +1,140 @@
+{
+  "project": 2109,
+  "reports": [
+    {
+      "name": "Golf · 近7天核心指标",
+      "desc": "仅 Golf King / TikTok 渠道19。设备数按访客ID去重，不将每日UV相加；未上报时为0。",
+      "definition": {
+        "sql": "SELECT count(DISTINCT CASE WHEN \"$part_event\" = 'load_start' THEN \"#distinct_id\" END) AS \"启动设备数\", count_if(\"$part_event\" = 'load_start') AS \"启动次数\", count(DISTINCT CASE WHEN \"$part_event\" = 'shot_end' THEN \"#distinct_id\" END) AS \"击球设备数\", count_if(\"$part_event\" = 'shot_end') AS \"完成局数\", count_if(\"$part_event\" = 'upgrade') AS \"升级次数\", count_if(\"$part_event\" = 'ad_show') AS \"广告展示次数\", count_if(\"$part_event\" = 'ad_reward') AS \"实际发奖次数\"\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · 启动与首次击球日趋势",
+      "desc": "使用 Golf 的 load_start、load_done、first_shot；次数是事件次数，不是严格用户漏斗。",
+      "definition": {
+        "sql": "SELECT date_format(\"#event_time\",'%Y-%m-%d') AS \"日期\",\ncount_if(\"$part_event\" = 'load_start') AS \"启动次数\",\ncount_if(\"$part_event\" = 'load_done') AS \"大厅就绪次数\",\ncount_if(\"$part_event\" = 'first_shot') AS \"首次击球事件数\"\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19\nGROUP BY 1 ORDER BY 1",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · OpenID身份阶段下的业务上报",
+      "desc": "只统计 shot_end、upgrade、golfer_select、ad_request，排除仅有启动事件的情况。pending/failed仍有业务事件可用于匿名链路验收；不代表每台测试设备均已验收。",
+      "definition": {
+        "sql": "WITH states(status,label,ord) AS (VALUES ('pending','等待本次登录',1),('cached','可信缓存身份',2),('identified','本次登录确认',3),('failed','无缓存且登录失败',4),('unknown','缺少身份状态',5)), actual AS (SELECT coalesce(\"identity_status\",'unknown') AS status, count(*) AS n, count(DISTINCT \"#distinct_id\") AS devices\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19 AND \"$part_event\" IN ('shot_end','upgrade','golfer_select','ad_request') GROUP BY 1) SELECT states.status AS \"身份状态\", states.label AS \"含义\", coalesce(actual.n,0) AS \"业务事件数\", coalesce(actual.devices,0) AS \"业务设备数\" FROM states LEFT JOIN actual ON states.status=actual.status ORDER BY states.ord",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · 击球纪录与角色日趋势",
+      "desc": "完成局数为整局 shot_end，包含推杆结束，不按每次点击出杆计数。纪录、角色永久解锁、角色选择分别统计。",
+      "definition": {
+        "sql": "SELECT date_format(\"#event_time\",'%Y-%m-%d') AS \"日期\",\ncount_if(\"$part_event\" = 'shot_end') AS \"完成局数\",\ncount(DISTINCT CASE WHEN \"$part_event\" = 'shot_end' THEN \"#distinct_id\" END) AS \"击球设备数\",\ncount_if(\"$part_event\" = 'record_break') AS \"破纪录次数\",\ncount_if(\"$part_event\" = 'golfer_unlock') AS \"角色解锁次数\",\ncount_if(\"$part_event\" = 'golfer_select') AS \"角色选择次数\"\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19\nGROUP BY 1 ORDER BY 1",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · 升级来源分布",
+      "desc": "只读取 upgrade 事件的 source：coin金币、ad广告、free首次免费。该事件的source是升级来源，不当作买量归因。",
+      "definition": {
+        "sql": "WITH sources(source,label,ord) AS (VALUES ('coin','金币升级',1),('ad','广告升级',2),('free','首次免费升级',3)), actual AS (SELECT \"source\", count(*) AS n, count(DISTINCT \"#distinct_id\") AS devices\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19 AND \"$part_event\"='upgrade' GROUP BY 1) SELECT sources.label AS \"升级来源\", coalesce(actual.n,0) AS \"升级次数\", coalesce(actual.devices,0) AS \"升级设备数\" FROM sources LEFT JOIN actual ON sources.source=actual.source ORDER BY sources.ord",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · 广告请求到发奖阶段统计",
+      "desc": "各阶段按各自事件发生时间计数，不是按request_id关联的严格转化漏斗。ad_show来自真实展示成功，ad_reward来自业务奖励到账；当前不统计广告收入。",
+      "definition": {
+        "sql": "WITH stages(event,label,ord) AS (VALUES ('ad_request','请求',1),('ad_fill','填充',2),('ad_show','展示成功',3),('ad_click','真实广告点击',4),('ad_close','关闭',5),('ad_reward','业务奖励到账',6)), actual AS (SELECT \"$part_event\" AS event, count(*) AS n, count(DISTINCT \"#distinct_id\") AS devices\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19 AND \"$part_event\" IN ('ad_request','ad_fill','ad_show','ad_click','ad_close','ad_reward') GROUP BY 1) SELECT stages.label AS \"广告阶段\", coalesce(actual.n,0) AS \"事件次数\", coalesce(actual.devices,0) AS \"设备数\" FROM stages LEFT JOIN actual ON stages.event=actual.event ORDER BY stages.ord",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · 广告异常与跳过日趋势",
+      "desc": "ad_nofill填充前失败；ad_error填充后错误；ad_skip因频控、保护、未就绪等跳过。三者不混为广告播放失败。",
+      "definition": {
+        "sql": "SELECT date_format(\"#event_time\",'%Y-%m-%d') AS \"日期\",\ncount_if(\"$part_event\" = 'ad_nofill') AS \"填充前失败\",\ncount_if(\"$part_event\" = 'ad_error') AS \"填充后错误\",\ncount_if(\"$part_event\" = 'ad_skip') AS \"主动跳过\"\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19\nGROUP BY 1 ORDER BY 1",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · 激励入口曝光与点击日趋势",
+      "desc": "rewarded_entry_show按入口持续可见区间去重；rewarded_entry_click为真实操作。入口与确认按钮合计，不当作广告点击。",
+      "definition": {
+        "sql": "SELECT date_format(\"#event_time\",'%Y-%m-%d') AS \"日期\",\ncount_if(\"$part_event\" = 'rewarded_entry_show') AS \"入口曝光次数\",\ncount_if(\"$part_event\" = 'rewarded_entry_click') AS \"入口点击次数\"\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19\nGROUP BY 1 ORDER BY 1",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Golf · 上报版本与最近业务时间",
+      "desc": "用于检查新包是否进入后台。仅 Golf King / TikTok19；最后业务时间为击球或升级，时间跟随TD当前时间设置。",
+      "definition": {
+        "sql": "SELECT coalesce(\"game_version\",'未提供版本') AS \"游戏版本\", count(*) AS \"事件数\", count_if(\"$part_event\" = 'shot_end') AS \"完成局数\", count_if(\"$part_event\" = 'upgrade') AS \"升级次数\", max(\"#event_time\") AS \"最近上报事件时间\", max(CASE WHEN \"$part_event\" IN ('shot_end','upgrade') THEN \"#event_time\" END) AS \"最近业务事件时间\"\nFROM \"hive\".\"ta\".\"v_event_2109\"\nWHERE ${PartDate:ds} AND \"game\" = 'Golf King' AND \"channel\" = 19 GROUP BY 1 ORDER BY 5 DESC",
+        "params": [
+          {
+            "name": "ds",
+            "type": "part_date",
+            "recent_day": "0-7",
+            "use_timezone": true
+          }
+        ]
+      }
+    }
+  ]
+}

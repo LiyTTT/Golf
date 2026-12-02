@@ -46,8 +46,8 @@ MonoBehaviour:
   delayAfterLaunchInHours: 0.033333335
   postponeCooldownInHours: 8
   requireInternetConnection: 1
-  title: Do you like Golf King ?
-  message: Would you like to rate Golf King ?
+  title: Do you like Golf Master ?
+  message: Would you like to rate Golf Master ?
   rateButton: YES
   postponeButton: NO
   rejectButton: NO

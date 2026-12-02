@@ -17,4 +17,8 @@ TD after game.js/game.json/framework have been stable for 3 seconds while idle.
 It refuses packages missing the rebuilt GolfTD native bridge. Gameplay continues
 with a one-time warning if an exported package has no early TD bootstrap.
 An old compiled package must be rebuilt to include new C# events and WebGL bridge.
+Skin identification: the export reads Unity Player Settings > Product Name into
+the TD game property (Golf King or Golf Master); it is no longer hardcoded.
+platform_app_id is the TikTok export App ID, included in events before login.
+Use the matching Product Name and TikTok App ID for each skin when exporting.
 Node checks: node --test Tools/tiktok-td.test.cjs

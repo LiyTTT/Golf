@@ -48,7 +48,8 @@ public static class TikTokTDExport
         if (!text.Contains(needle)) throw new InvalidOperationException("Unknown TikTok game.js loader template; nothing written.");
         if (string.IsNullOrWhiteSpace(platformAppId) || !text.Contains(platformAppId)) throw new InvalidOperationException("Export App ID differs from TikTok settings; nothing written.");
         RequireNativeBridge(project);
-        var config = new {game="Golf King", gameId="KLT-1010", channel=19, channelName="TikTok", version,
+        string gameName = ResolveGameName(PlayerSettings.productName);
+        var config = new {game=gameName, gameId="KLT-1010", channel=19, channelName="TikTok", version,
             platformAppId, backendUrl="https://www.kltct.com/kltgame", appId="651402d82a254e1096444a144df78f74", serverUrl="https://global-receiver-ta.thinkingdata.cn"};
         string header = Begin + "\ntry { require('./golf-td/golf-td.js').start(" + JsonConvert.SerializeObject(config) + "); } catch (_) { console.warn('[GolfTD] Early startup failed; game continues'); }\n" + End + "\n";
         string progress = "\n/* <golf-td-progress> */\ntry { var r = typeof GameGlobal !== 'undefined' ? GameGlobal : globalThis; var pct = e.type === launchEventType.loadWasm ? 25 : e.type === launchEventType.compileWasm ? 50 : e.type === launchEventType.loadAssets ? 75 : 0; if (r.__golfTD && pct) r.__golfTD.milestone(pct); } catch (_) {}\n/* </golf-td-progress> */\n";
@@ -68,9 +69,19 @@ public static class TikTokTDExport
         string text=File.ReadAllText(Path.Combine(project,"game.js"));
         if (Regex.Matches(text, Regex.Escape(Begin)).Count != 1 || !text.StartsWith(Begin) ||
             Regex.Matches(text,"/\\* <golf-td-progress> \\*/").Count != 1) throw new InvalidOperationException("TD loader validation failed.");
+        var configMatch = Regex.Match(text, @"\.start\((\{[^\r\n]*\})\);");
+        if (!configMatch.Success) throw new InvalidOperationException("TD export configuration missing.");
+        var config = Newtonsoft.Json.Linq.JObject.Parse(configMatch.Groups[1].Value);
+        if ((string)config["game"] != ResolveGameName(PlayerSettings.productName))
+            throw new InvalidOperationException("TD export game differs from Unity Product Name; reinstall TD for this skin.");
         foreach (string file in new[] {"golf-td.js","tdanalytics.mg.tt.min.js","LICENSE.txt"})
             if (File.ReadAllText(Path.Combine(project,"golf-td",file)) != File.ReadAllText(Path.Combine(Application.dataPath,"TikTokTD",file)))
                 throw new InvalidOperationException("TD runtime differs from project source: " + file);
+    }
+    public static string ResolveGameName(string productName)
+    {
+        if (string.IsNullOrWhiteSpace(productName)) throw new InvalidOperationException("Set Unity Product Name before exporting TD.");
+        return productName.Trim();
     }
     public static void RequireNativeBridge(string project)
     {

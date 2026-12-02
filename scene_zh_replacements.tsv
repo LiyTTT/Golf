@@ -1,4 +1,4 @@
-m_Text: Welcome to Golf King !	m_Text: 欢迎来到 Golf King！
+m_Text: Welcome to Golf Master !	m_Text: 欢迎来到 Golf Master！
 m_Text: START	m_Text: 开始
 m_Text: SETTINGS	m_Text: 设置
 m_Text: SHOP	m_Text: 商店
@@ -29,7 +29,7 @@ m_Text: FREE TRY	m_Text: 免费试用
 m_Text: Free Try	m_Text: 免费试用
 m_Text: STRENGTH	m_Text: 力量
 m_Text: Free Golden Ball	m_Text: 免费金球
-m_Text: Do you like Golf King ?	m_Text: 你喜欢 Golf King 吗？
+m_Text: Do you like Golf Master ?	m_Text: 你喜欢 Golf Master 吗？
 m_Text: Network error	m_Text: 网络错误
 m_Text: Want to go to the Lava world ?	m_Text: 想前往熔岩世界吗？
 m_Text: Ok, thanks!	m_Text: 好的，谢谢！
@@ -94,7 +94,7 @@ m_Text: Vibrations on	m_Text: 开启震动
 m_Text: VIP GOLDEN BALL	m_Text: VIP 金球
 m_Text: Welcome to the {[new_planet]}!	m_Text: 欢迎来到 {[new_planet]}！
 m_Text: WORK IN PROGRESS	m_Text: 处理中
-m_Text: Would you like to rate Golf King ?	m_Text: 愿意给 Golf King 评分吗？
+m_Text: Would you like to rate Golf Master ?	m_Text: 愿意给 Golf Master 评分吗？
 m_Text: x3 Gold Earnings	m_Text: 金币收益 x3
 m_Text: 5 Exclusive Golfers	m_Text: 5 位专属球手
 m_Text: 3 days free trial then {[WEEKLY_PRICE]} per week	m_Text: 免费试用 3 天，之后每周 {[WEEKLY_PRICE]}

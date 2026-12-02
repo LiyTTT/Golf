@@ -1,0 +1,49 @@
+Golf King / Golf Master：游戏标识、看板与用户分群
+2026-12-01
+
+当前完成状态
+代码和报表定义已实现；线上看板尚未修改或创建。
+TD CLI 返回 CLI_COMPANY_DAILY_LIMIT_EXCEEDED，100/100；北京时间 2026-12-02 00:00 重置。
+不能将本地生成或 SQLite 样例验证当成 TD 线上发布及查询验收通过。
+
+一、出包标识
+TD game 读取 Unity Player Settings > Product Name，并去除首尾空格；禁止空名称。
+Golf King 包填写 Golf King，Golf Master 包填写 Golf Master；TikTok App ID 使用各自实际出包配置。
+platform_app_id 由 TikTok 导出配置传入，启动和登录后的事件都带该属性。
+保留 game_id=KLT-1010、channel=19 和现有 TD 项目 2109；不更改登录或等待 OpenID 的逻辑。
+本次未重写现有导出包：请正常重新导出，或核对其原所属游戏后手动 Install TD into selected export。
+历史事件保留原 game 值，不按当前项目改名推测重分历史数据。
+
+二、看板结构
+Golf King｜TikTok 运营与埋点验收：沿用原看板 517895，保留链接；原 9 张报表用于活跃区。
+Golf Master｜TikTok 运营与埋点验收：待创建新看板。
+每个看板固定 game 和 channel=19；活跃用户（全部）在前，新增用户在后，每区 9 张报表。
+保留核心指标、启动趋势、身份阶段、击球与角色、升级来源、广告阶段、广告异常、入口行为、版本与最近时间这 9 组口径。
+两款游戏及两个区域使用独立报表；不改变权限，不扩大分享范围。
+
+三、用户口径
+活跃用户：全部事件，包含新增、老用户、未取得 OpenID 和匿名用户。
+新增用户：在所选日期内，同游戏 / 同渠道 / 同 distinct_id / 同事件日期存在 is_new_user=true，则纳入该访客当天全部事件。
+因此该用户登录前的 load_start、加载进度也属于新增区，即使这些事件本身没有 is_new_user 标记。
+new_user_days 先去重，再关联事件，重复 true 不会放大事件数；身份不跨日期、游戏或渠道传递。
+false 或缺失标记的访客，如果当天从未明确上报 true，仅进入活跃区；不猜测为新增。
+默认近 7 天含今天，沿用原 SQL 的事件日期口径。设备数按 distinct_id 去重，不把每日 UV 相加，也不将设备数改名为账号用户数。
+SQL 报表不受看板级统一筛选作用，范围与时间必须由每张 SQL 自身的 game / channel 条件和 ds 参数控制。
+
+四、本地生成与检查
+生成：node Tools/golf-td-dashboards.cjs --write-plan
+输出：Temp/TDCli/golf-skins/plan.json（prepared_not_published，两个看板、36 张完整 SQL 定义）。
+SQL 样例：node --test Tools/golf-td-dashboards.test.cjs（Node 需支持内置 node:sqlite；当前 Node 26）。
+运行检查：node --test Tools/tiktok-td.test.cjs
+Unity 检查：Golf > TikTok TD > Run Third Batch Checks。
+SQL 样例使用本地 SQLite 执行生成 SQL，覆盖登录前纳入、重复标记去重、次日/换游戏/换渠道隔离，不能替代 TD Trino 实际执行。
+
+五、额度恢复后的待办
+1. 回读原看板详情和 9 张源报表当前定义、版本、引用关系；确认无其他人工改动，不盲用本地旧版本覆盖。
+2. 核验两款游戏实际入库的 game / is_new_user；取得最新字段列表，确认 platform_app_id 是否已在新包上报后登记。
+3. 将原看板改为 Golf King 名称；按当前报表版本更新原 9 张报表的活跃区名称及口径说明，保留原指标公式。
+4. 创建 King 新增区 9 张报表；创建 Master 看板及 18 张报表。使用 plan.json 中的独立定义，不共用 King 的报表 ID。
+5. 排列同页两个区域并更新看板说明，移除过时的“未入库”和“字段尚未登记”结论；保留实际能力边界。
+6. 每次成功创建后记录返回 ID；中断后凭回执继续，不能重建已成功的同名资源。
+7. 对全部 36 张报表进行真实查询，回读两看板布局、筛选和权限，并交付两个看板链接。
+遇公司额度上限立即停止远端调用，保留已完成回执，不切换账号绕过限制。

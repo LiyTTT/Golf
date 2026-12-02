@@ -1,5 +1,5 @@
 // <golf-td-bootstrap>
-try { require('./golf-td/golf-td.js').start({"game":"Golf King","gameId":"KLT-1010","channel":19,"channelName":"TikTok","version":"1.0.0","platformAppId":"7713758210221606913","backendUrl":"https://www.kltct.com/kltgame","appId":"651402d82a254e1096444a144df78f74","serverUrl":"https://global-receiver-ta.thinkingdata.cn"}); } catch (_) { console.warn('[GolfTD] Early startup failed; game continues'); }
+try { require('./golf-td/golf-td.js').start({"game":"Golf Master","gameId":"KLT-1010","channel":19,"channelName":"TikTok","version":"1.0.0","platformAppId":"7713758210221606913","backendUrl":"https://www.kltct.com/kltgame","appId":"651402d82a254e1096444a144df78f74","serverUrl":"https://global-receiver-ta.thinkingdata.cn"}); } catch (_) { console.warn('[GolfTD] Early startup failed; game continues'); }
 // </golf-td-bootstrap>
 // 使用高性能文件读写
 tt._setAbSettings && tt._setAbSettings({
@@ -16,11 +16,11 @@ require('./plugin-config.js');
 
 const managerConfig = {
      DATA_CDN: "",
-     DATA_FILE_MD5: "dba3d04cac4864d2", 
-     CODE_FILE_MD5: "b79f3d682968c381",
+     DATA_FILE_MD5: "4bcbf9eae4b1cb7a", 
+     CODE_FILE_MD5: "cdff7034bf31e49b",
      GAME_NAME: "webgl",
      APPID: "7713758210221606913",
-     DATA_FILE_SIZE: "32788574",
+     DATA_FILE_SIZE: "31126690",
      OPT_DATA_FILE_SIZE: "$OPT_DATA_FILE_SIZE",
      useDataCDNAsStreamingAssetsUrl: false,
 	 

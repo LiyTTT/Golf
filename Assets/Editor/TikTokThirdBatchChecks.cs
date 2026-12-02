@@ -60,6 +60,11 @@ public static class TikTokThirdBatchChecks
             TikTokTDExport.Install(folder,"7713758210221606913",PlayerSettings.bundleVersion);string once=File.ReadAllText(Path.Combine(folder,"game.js"));
             TikTokTDExport.Install(folder,"7713758210221606913",PlayerSettings.bundleVersion);
             Check(once==File.ReadAllText(Path.Combine(folder,"game.js")),"export install idempotent");
+            Check(TikTokTDExport.ResolveGameName(" Golf King ")=="Golf King" && TikTokTDExport.ResolveGameName("Golf Master")=="Golf Master","skin game names follow product name");
+            bool emptyNameRejected=false;try { TikTokTDExport.ResolveGameName(" "); } catch(InvalidOperationException) {emptyNameRejected=true;}
+            Check(emptyNameRejected,"empty product name cannot silently create unlabeled events");
+            var exportMatch=System.Text.RegularExpressions.Regex.Match(once,@"\.start\((\{[^\r\n]*\})\);");
+            Check(exportMatch.Success && (string)JObject.Parse(exportMatch.Groups[1].Value)["game"]==PlayerSettings.productName.Trim(),"installed loader uses this product name");
             Check(File.ReadAllText(existing)==original,"existing planner test package untouched");
             string bad=Path.Combine(folder,"invalid");Directory.CreateDirectory(bad);File.WriteAllText(Path.Combine(bad,"game.js"),"bad template");File.WriteAllText(Path.Combine(bad,"game.json"),"{}");
             bool rejected=false;try { TikTokTDExport.Install(bad,"7713758210221606913","test"); } catch(InvalidOperationException){rejected=true;}

@@ -1315,7 +1315,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c84229479a72a9b4fa3b0d53d7b85a06, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b3a58b8ffc964854590a904fb677cc79, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1409,8 +1409,8 @@ MonoBehaviour:
   delayAfterLaunchInHours: 0.00001
   postponeCooldownInHours: 0.00001
   requireInternetConnection: 1
-  title: Do you like Golf King ?
-  message: Would you like to rate Golf King ?
+  title: Do you like Golf Master ?
+  message: Would you like to rate Golf Master ?
   rateButton: YES
   postponeButton: NO
   rejectButton: NO
@@ -2402,7 +2402,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6bbf6519811d26249ad2d1cbadc74ee6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f80e666a7f9996341b686de73b6df395, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

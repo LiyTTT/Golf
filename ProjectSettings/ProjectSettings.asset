@@ -13,7 +13,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 0
   companyName: NULL
-  productName: Golf King
+  productName: Golf Master
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.21176472, g: 0.72156864, b: 0.6431373, a: 1}
@@ -787,7 +787,7 @@ PlayerSettings:
   cloudProjectId: 
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Golf King
+  projectName: Golf Master
   organizationId: 
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 1

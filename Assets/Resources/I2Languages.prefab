@@ -252,7 +252,7 @@ MonoBehaviour:
     TermType: 0
     Description:
     Languages:
-    - "Enjoying Golf King?"
+    - "Enjoying Golf Master?"
     Flags: 00
     Languages_Touch: []
   - Term: eagle
@@ -1001,7 +1001,7 @@ MonoBehaviour:
     TermType: 0
     Description:
     Languages:
-    - "Welcome to Golf King!"
+    - "Welcome to Golf Master!"
     Flags: 00
     Languages_Touch: []
   - Term: wheel_popup_title
@@ -1022,7 +1022,7 @@ MonoBehaviour:
     TermType: 0
     Description:
     Languages:
-    - "Rate Golf King?"
+    - "Rate Golf Master?"
     Flags: 00
     Languages_Touch: []
   - Term: yearly

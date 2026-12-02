@@ -24,7 +24,7 @@ TD App ID、接收地址、游戏和渠道信息由导出器固定写入，不�
 平台请求域名配置需允许 global-receiver-ta.thinkingdata.cn，以及现有 www.kltct.com 登录域名。
 
 二、身份与公共属性
-game=Golf King；game_id=KLT-1010；channel=19；channel_name=TikTok。
+game=导出时 Unity Product Name（Golf King 或 Golf Master）；platform_app_id=该包 TikTok App ID；game_id=KLT-1010；channel=19；channel_name=TikTok。
 app_version/game_version=出包时 PlayerSettings.bundleVersion。
 source=启动 query.source，或 query.link，否则字符串 0。
 ab_group=default，暂未实现真实后台 AB 分组。
@@ -124,7 +124,7 @@ TikTok 源码启动路径已停用这一初始化；14:36 已完成完整重新�
 若后续发现某个音效缺失，再结合具体资源和完整日志定位，不能把这些音频日志直接认定为 TD 故障。
 
 七、2026-12-01 插屏调用检查
-TD 新鲜查询：Golf King / channel=19，I1 有 3 次 ad_skip(reason=not_ready)，没有 interstitial 类型 ad_request；击球记录达到第 16 局。
+TD 新鲜查询：Golf Master / channel=19，I1 有 3 次 ad_skip(reason=not_ready)，没有 interstitial 类型 ad_request；击球记录达到第 16 局。
 核对当前 ttsdk.dll 与导出的 plugin.js：CanIUse.CreateInterstitialAd 查询静态能力表，但表中没有 createInterstitialAd；插件实际已实现该 API。
 已将 TikTok 插屏前置检查改为通过 WebGL 桥接检查实际 tt.createInterstitialAd 函数，再使用原 TT.CreateInterstitialAd / Show 流程。
 不修改 SDK 二进制或导出插件，不放宽频控、新手保护、去广告和广告位屏蔽；宿主没有该接口时继续跳过。

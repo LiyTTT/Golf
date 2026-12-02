@@ -18,7 +18,7 @@ function createRuntime(cfg, root, sdkFactory, clock) {
   });
   var status = cached ? 'cached' : 'pending', account = cached;
   var source = safe(function () { var q=api.getLaunchOptionsSync().query; return q.source || q.link; }) || '0';
-  var common = {game: cfg.game, game_id: cfg.gameId, channel: cfg.channel, channel_name: cfg.channelName,
+  var common = {game: cfg.game, game_id: cfg.gameId, platform_app_id: cfg.platformAppId, channel: cfg.channel, channel_name: cfg.channelName,
     app_version: cfg.version, game_version: cfg.version, source: String(source), ab_group: 'default',
     cfg_version: 'local', cfg_version_source: 'local', identity_status: status};
   function applyIdentity() {
